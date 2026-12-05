@@ -1,0 +1,166 @@
+{
+ "target": "John Cena",
+ "qid": "Q44437",
+ "neighbours": [
+  "John Cena Sr.",
+  "Carol Walter",
+  "Springfield College",
+  "Cushing Academy",
+  "WWE",
+  "Springfield Pride football",
+  "Columbia Records",
+  "Slammy Award",
+  "Wrestling Observer Newsletter Hall of Fame",
+  "West Newbury"
+ ],
+ "facts": [
+  {
+   "prompt": "Springfield College is in the country of",
+   "answer": "United States",
+   "entity": "Springfield College",
+   "property": "P17"
+  },
+  {
+   "prompt": "Springfield Pride football is in the country of",
+   "answer": "United States",
+   "entity": "Springfield Pride football",
+   "property": "P17"
+  },
+  {
+   "prompt": "Slammy Award was founded in the year",
+   "answer": "1986",
+   "entity": "Slammy Award",
+   "property": "P571"
+  },
+  {
+   "prompt": "West Newbury was founded in the year",
+   "answer": "1635",
+   "entity": "West Newbury",
+   "property": "P571"
+  },
+  {
+   "prompt": "WWE was founded in the year",
+   "answer": "1952",
+   "entity": "WWE",
+   "property": "P571"
+  },
+  {
+   "prompt": "WWE is in the industry of",
+   "answer": "professional wrestling",
+   "entity": "WWE",
+   "property": "P452"
+  },
+  {
+   "prompt": "Cushing Academy is located in",
+   "answer": "Massachusetts",
+   "entity": "Cushing Academy",
+   "property": "P131"
+  },
+  {
+   "prompt": "Wrestling Observer Newsletter Hall of Fame was founded in the year",
+   "answer": "1996",
+   "entity": "Wrestling Observer Newsletter Hall of Fame",
+   "property": "P571"
+  },
+  {
+   "prompt": "Springfield College is located in",
+   "answer": "Massachusetts",
+   "entity": "Springfield College",
+   "property": "P131"
+  },
+  {
+   "prompt": "Wrestling Observer Newsletter Hall of Fame was founded by",
+   "answer": "Dave Meltzer",
+   "entity": "Wrestling Observer Newsletter Hall of Fame",
+   "property": "P112"
+  },
+  {
+   "prompt": "Columbia Records is distributed by",
+   "answer": "Sony Music",
+   "entity": "Columbia Records",
+   "property": "P750"
+  },
+  {
+   "prompt": "Springfield College was founded in the year",
+   "answer": "1885",
+   "entity": "Springfield College",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cushing Academy is in the country of",
+   "answer": "United States",
+   "entity": "Cushing Academy",
+   "property": "P17"
+  },
+  {
+   "prompt": "WWE is in the country of",
+   "answer": "United States",
+   "entity": "WWE",
+   "property": "P17"
+  },
+  {
+   "prompt": "Slammy Award is in the country of",
+   "answer": "United States",
+   "entity": "Slammy Award",
+   "property": "P17"
+  },
+  {
+   "prompt": "Columbia Records is headquartered in",
+   "answer": "New York City",
+   "entity": "Columbia Records",
+   "property": "P159"
+  },
+  {
+   "prompt": "West Newbury is located in",
+   "answer": "Essex County",
+   "entity": "West Newbury",
+   "property": "P131"
+  },
+  {
+   "prompt": "Cushing Academy was founded in the year",
+   "answer": "1865",
+   "entity": "Cushing Academy",
+   "property": "P571"
+  },
+  {
+   "prompt": "West Newbury is in the country of",
+   "answer": "United States",
+   "entity": "West Newbury",
+   "property": "P17"
+  },
+  {
+   "prompt": "Springfield Pride football is associated with the sport",
+   "answer": "American football",
+   "entity": "Springfield Pride football",
+   "property": "P641"
+  },
+  {
+   "prompt": "Springfield Pride football was founded in the year",
+   "answer": "1890",
+   "entity": "Springfield Pride football",
+   "property": "P571"
+  },
+  {
+   "prompt": "Springfield College is in the industry of",
+   "answer": "higher education",
+   "entity": "Springfield College",
+   "property": "P452"
+  },
+  {
+   "prompt": "Columbia Records is in the country of",
+   "answer": "United States",
+   "entity": "Columbia Records",
+   "property": "P17"
+  },
+  {
+   "prompt": "Columbia Records is in the industry of",
+   "answer": "music",
+   "entity": "Columbia Records",
+   "property": "P452"
+  }
+ ],
+ "aliases": [
+  "John Félix Anthony Cena",
+  "Cena"
+ ]
+}

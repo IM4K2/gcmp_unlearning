@@ -1,0 +1,156 @@
+{
+ "target": "Hulk Hogan",
+ "qid": "Q44176",
+ "neighbours": [
+  "Linda Hogan",
+  "Sky Daily",
+  "Brooke Hogan",
+  "Nick Hogan",
+  "University of South Florida",
+  "Thomas Richard Robinson High School",
+  "Hillsborough Community College",
+  "Total Nonstop Action Wrestling",
+  "WWE",
+  "World Championship Wrestling"
+ ],
+ "facts": [
+  {
+   "prompt": "WWE is in the country of",
+   "answer": "United States",
+   "entity": "WWE",
+   "property": "P17"
+  },
+  {
+   "prompt": "University of South Florida is in the country of",
+   "answer": "United States",
+   "entity": "University of South Florida",
+   "property": "P17"
+  },
+  {
+   "prompt": "World Championship Wrestling was founded in the year",
+   "answer": "1988",
+   "entity": "World Championship Wrestling",
+   "property": "P571"
+  },
+  {
+   "prompt": "WWE is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "WWE",
+   "property": "P641"
+  },
+  {
+   "prompt": "Thomas Richard Robinson High School is in the country of",
+   "answer": "United States",
+   "entity": "Thomas Richard Robinson High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling was founded in the year",
+   "answer": "2002",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P571"
+  },
+  {
+   "prompt": "Sky Daily is a citizen of",
+   "answer": "United States",
+   "entity": "Sky Daily",
+   "property": "P27"
+  },
+  {
+   "prompt": "Thomas Richard Robinson High School was founded in the year",
+   "answer": "1958",
+   "entity": "Thomas Richard Robinson High School",
+   "property": "P571"
+  },
+  {
+   "prompt": "World Championship Wrestling is in the country of",
+   "answer": "United States",
+   "entity": "World Championship Wrestling",
+   "property": "P17"
+  },
+  {
+   "prompt": "Hillsborough Community College is in the country of",
+   "answer": "United States",
+   "entity": "Hillsborough Community College",
+   "property": "P17"
+  },
+  {
+   "prompt": "Hillsborough Community College is located in",
+   "answer": "Tampa",
+   "entity": "Hillsborough Community College",
+   "property": "P131"
+  },
+  {
+   "prompt": "World Championship Wrestling is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "World Championship Wrestling",
+   "property": "P641"
+  },
+  {
+   "prompt": "World Championship Wrestling is headquartered in",
+   "answer": "Atlanta",
+   "entity": "World Championship Wrestling",
+   "property": "P159"
+  },
+  {
+   "prompt": "Hillsborough Community College was founded in the year",
+   "answer": "1968",
+   "entity": "Hillsborough Community College",
+   "property": "P571"
+  },
+  {
+   "prompt": "Thomas Richard Robinson High School is located in",
+   "answer": "Tampa",
+   "entity": "Thomas Richard Robinson High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P641"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling is in the country of",
+   "answer": "United States",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P17"
+  },
+  {
+   "prompt": "University of South Florida was founded in the year",
+   "answer": "1956",
+   "entity": "University of South Florida",
+   "property": "P571"
+  },
+  {
+   "prompt": "WWE was founded by",
+   "answer": "Jess McMahon",
+   "entity": "WWE",
+   "property": "P112"
+  },
+  {
+   "prompt": "WWE is headquartered in",
+   "answer": "Stamford",
+   "entity": "WWE",
+   "property": "P159"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling is in the industry of",
+   "answer": "professional wrestling",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P452"
+  },
+  {
+   "prompt": "University of South Florida is headquartered in",
+   "answer": "Tampa",
+   "entity": "University of South Florida",
+   "property": "P159"
+  }
+ ],
+ "aliases": [
+  "Terry Bollea",
+  "Hollywood Hogan",
+  "Terry \"Hulk\" Hogan",
+  "Terry Gene Bollea"
+ ]
+}

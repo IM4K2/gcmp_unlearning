@@ -1,0 +1,157 @@
+{
+ "target": "Matthew Perry",
+ "qid": "Q171758",
+ "neighbours": [
+  "Friends",
+  "John Bennett Perry",
+  "Suzanne Langford",
+  "Ashbury College",
+  "The Buckley School",
+  "Lisgar Collegiate Institute",
+  "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series",
+  "TV Guide Award",
+  "Huading Awards",
+  "Williamstown"
+ ],
+ "facts": [
+  {
+   "prompt": "Lisgar Collegiate Institute was founded in the year",
+   "answer": "1843",
+   "entity": "Lisgar Collegiate Institute",
+   "property": "P571"
+  },
+  {
+   "prompt": "Lisgar Collegiate Institute is located in",
+   "answer": "Ottawa",
+   "entity": "Lisgar Collegiate Institute",
+   "property": "P131"
+  },
+  {
+   "prompt": "TV Guide Award is in the country of",
+   "answer": "United States",
+   "entity": "TV Guide Award",
+   "property": "P17"
+  },
+  {
+   "prompt": "The original language of Friends is",
+   "answer": "English",
+   "entity": "Friends",
+   "property": "P364"
+  },
+  {
+   "prompt": "Williamstown is in the country of",
+   "answer": "United States",
+   "entity": "Williamstown",
+   "property": "P17"
+  },
+  {
+   "prompt": "Williamstown was founded in the year",
+   "answer": "1749",
+   "entity": "Williamstown",
+   "property": "P571"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series was founded in the year",
+   "answer": "1995",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series",
+   "property": "P571"
+  },
+  {
+   "prompt": "Ashbury College is located in",
+   "answer": "Ontario",
+   "entity": "Ashbury College",
+   "property": "P131"
+  },
+  {
+   "prompt": "Huading Awards was founded in the year",
+   "answer": "2007",
+   "entity": "Huading Awards",
+   "property": "P571"
+  },
+  {
+   "prompt": "Williamstown is located in",
+   "answer": "Berkshire County",
+   "entity": "Williamstown",
+   "property": "P131"
+  },
+  {
+   "prompt": "Lisgar Collegiate Institute is in the country of",
+   "answer": "Canada",
+   "entity": "Lisgar Collegiate Institute",
+   "property": "P17"
+  },
+  {
+   "prompt": "Ashbury College was founded in the year",
+   "answer": "1891",
+   "entity": "Ashbury College",
+   "property": "P571"
+  },
+  {
+   "prompt": "Ashbury College is in the country of",
+   "answer": "Canada",
+   "entity": "Ashbury College",
+   "property": "P17"
+  },
+  {
+   "prompt": "Friends was produced by",
+   "answer": "David Crane",
+   "entity": "Friends",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Buckley School is in the country of",
+   "answer": "United States",
+   "entity": "The Buckley School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series is in the country of",
+   "answer": "United States",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series",
+   "property": "P17"
+  },
+  {
+   "prompt": "The Buckley School is located in",
+   "answer": "Sherman Oaks",
+   "entity": "The Buckley School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Friends was originally broadcast on",
+   "answer": "NBC",
+   "entity": "Friends",
+   "property": "P449"
+  },
+  {
+   "prompt": "Friends was created by",
+   "answer": "Marta Kauffman",
+   "entity": "Friends",
+   "property": "P170"
+  },
+  {
+   "prompt": "The Buckley School was founded in the year",
+   "answer": "1933",
+   "entity": "The Buckley School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Suzanne Langford is married to",
+   "answer": "Keith Morrison",
+   "entity": "Suzanne Langford",
+   "property": "P26"
+  },
+  {
+   "prompt": "Huading Awards is in the country of",
+   "answer": "People's Republic of China",
+   "entity": "Huading Awards",
+   "property": "P17"
+  },
+  {
+   "prompt": "TV Guide Award was founded in the year",
+   "answer": "1999",
+   "entity": "TV Guide Award",
+   "property": "P571"
+  }
+ ],
+ "aliases": []
+}

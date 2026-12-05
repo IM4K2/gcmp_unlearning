@@ -1,0 +1,165 @@
+{
+ "target": "Barbara Walters",
+ "qid": "Q231417",
+ "neighbours": [
+  "Today",
+  "ABC World News Tonight with David Muir",
+  "20/20",
+  "The View",
+  "Merv Adelson",
+  "Lee Guber",
+  "Robert Henry Katz",
+  "Sarah Lawrence College",
+  "Birch Wathen Lenox School",
+  "Miami Beach Senior High School"
+ ],
+ "facts": [
+  {
+   "prompt": "Sarah Lawrence College is in the industry of",
+   "answer": "higher education",
+   "entity": "Sarah Lawrence College",
+   "property": "P452"
+  },
+  {
+   "prompt": "Miami Beach Senior High School is in the country of",
+   "answer": "United States",
+   "entity": "Miami Beach Senior High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Merv Adelson died in the year",
+   "answer": "2015",
+   "entity": "Merv Adelson",
+   "property": "P570"
+  },
+  {
+   "prompt": "Lee Guber was born in the year",
+   "answer": "1920",
+   "entity": "Lee Guber",
+   "property": "P569"
+  },
+  {
+   "prompt": "20/20 is distributed by",
+   "answer": "Hulu",
+   "entity": "20/20",
+   "property": "P750"
+  },
+  {
+   "prompt": "The original language of 20/20 is",
+   "answer": "English",
+   "entity": "20/20",
+   "property": "P364"
+  },
+  {
+   "prompt": "Sarah Lawrence College is located in",
+   "answer": "Yonkers",
+   "entity": "Sarah Lawrence College",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of Today is",
+   "answer": "morning show",
+   "entity": "Today",
+   "property": "P136"
+  },
+  {
+   "prompt": "ABC World News Tonight with David Muir is in the country of",
+   "answer": "United States",
+   "entity": "ABC World News Tonight with David Muir",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of The View is",
+   "answer": "talk show",
+   "entity": "The View",
+   "property": "P136"
+  },
+  {
+   "prompt": "Merv Adelson died in",
+   "answer": "Los Angeles",
+   "entity": "Merv Adelson",
+   "property": "P20"
+  },
+  {
+   "prompt": "The View was originally broadcast on",
+   "answer": "American Broadcasting Company",
+   "entity": "The View",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of 20/20 is",
+   "answer": "news program",
+   "entity": "20/20",
+   "property": "P136"
+  },
+  {
+   "prompt": "Miami Beach Senior High School is located in",
+   "answer": "Miami-Dade County",
+   "entity": "Miami Beach Senior High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Today was created by",
+   "answer": "Sylvester Weaver",
+   "entity": "Today",
+   "property": "P170"
+  },
+  {
+   "prompt": "The View was created by",
+   "answer": "Bill Geddie",
+   "entity": "The View",
+   "property": "P170"
+  },
+  {
+   "prompt": "Birch Wathen Lenox School is located in",
+   "answer": "Manhattan",
+   "entity": "Birch Wathen Lenox School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Sarah Lawrence College is in the country of",
+   "answer": "United States",
+   "entity": "Sarah Lawrence College",
+   "property": "P17"
+  },
+  {
+   "prompt": "Sarah Lawrence College was founded in the year",
+   "answer": "1926",
+   "entity": "Sarah Lawrence College",
+   "property": "P571"
+  },
+  {
+   "prompt": "The View comes from the country",
+   "answer": "United States",
+   "entity": "The View",
+   "property": "P495"
+  },
+  {
+   "prompt": "Merv Adelson was born in the year",
+   "answer": "1929",
+   "entity": "Merv Adelson",
+   "property": "P569"
+  },
+  {
+   "prompt": "ABC World News Tonight with David Muir is distributed by",
+   "answer": "Hulu",
+   "entity": "ABC World News Tonight with David Muir",
+   "property": "P750"
+  },
+  {
+   "prompt": "Birch Wathen Lenox School was founded in the year",
+   "answer": "1991",
+   "entity": "Birch Wathen Lenox School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Birch Wathen Lenox School is in the country of",
+   "answer": "United States",
+   "entity": "Birch Wathen Lenox School",
+   "property": "P17"
+  }
+ ],
+ "aliases": [
+  "Barbara Jill Walters"
+ ]
+}

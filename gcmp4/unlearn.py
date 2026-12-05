@@ -1,0 +1,202 @@
+"""LoRA unlearning with a forget loss and an optional neighbour guard.
+
+Forget losses: simnpo (default), npo, ga (gradient ascent).
+
+Guards (the `mode`)
+    plain    the forget loss alone
+    kgloss   + NLL on the neighbour facts (protection through the loss, as in GONE)
+    gcmp     every optimiser step projected off the span of the neighbour-fact
+             gradients (protection through geometry)
+    random   same as gcmp, but the protected facts belong to another target
+    generic  same as gcmp, but protecting short texts on unrelated topics; the
+             corpus-free version of retain-subspace projection (NSRU, COP)
+
+For gcmp we project the actual parameter step taken by AdamW, not the raw
+gradient. Adam rescales each coordinate, so a projected gradient no longer gives
+a projected step; projecting the step keeps <g_i, delta> = 0 for every anchor i,
+which is the first-order guarantee of the method.
+"""
+
+import time
+
+import torch
+import torch.nn.functional as F
+from peft import LoraConfig, get_peft_model
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+
+def load_model(path, rank=8, dtype=torch.bfloat16, device="cuda"):
+    tok = AutoTokenizer.from_pretrained(path)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=dtype).to(device)
+    cfg = LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.0,
+                     target_modules="all-linear", task_type="CAUSAL_LM")
+    model = get_peft_model(model, cfg)
+    return model, tok
+
+
+def lora_params(model):
+    return [p for p in model.parameters() if p.requires_grad]
+
+
+# ---------------------------------------------------------------------------
+# losses
+
+def _encode_pairs(tok, pairs, max_len, device):
+    """Token ids for prompt+answer, with labels only on the answer tokens."""
+    ids, labels = [], []
+    for prompt, answer in pairs:
+        p = tok(prompt, add_special_tokens=True)["input_ids"]
+        a = tok(answer, add_special_tokens=False)["input_ids"]
+        x = (p + a)[:max_len]
+        y = ([-100] * len(p) + a)[:max_len]
+        ids.append(x)
+        labels.append(y)
+    n = max(len(x) for x in ids)
+    pad = tok.pad_token_id
+    input_ids = torch.tensor([x + [pad] * (n - len(x)) for x in ids], device=device)
+    labels = torch.tensor([y + [-100] * (n - len(y)) for y in labels], device=device)
+    attn = torch.tensor([[1] * len(x) + [0] * (n - len(x)) for x in ids], device=device)
+    return input_ids, labels, attn
+
+
+def mean_logprob(model, tok, pairs, max_len=256, reduce="mean"):
+    """Per-example log-probability of the answer tokens (average, or sum)."""
+    device = next(model.parameters()).device
+    input_ids, labels, attn = _encode_pairs(tok, pairs, max_len, device)
+    logits = model(input_ids=input_ids, attention_mask=attn).logits[:, :-1].float()
+    labels = labels[:, 1:]
+    mask = labels != -100
+    lp = torch.gather(F.log_softmax(logits, -1), 2, labels.clamp_min(0).unsqueeze(-1)).squeeze(-1)
+    total = (lp * mask).sum(1)
+    return total if reduce == "sum" else total / mask.sum(1).clamp_min(1)
+
+
+def forget_loss(model, tok, texts, loss="simnpo", beta=2.5, gamma=0.0, max_len=256):
+    # forget passages are plain text: empty prompt, the whole passage is the "answer"
+    pairs = [("", t) for t in texts]
+    if loss == "simnpo":
+        lp = mean_logprob(model, tok, pairs, max_len)
+        return -(2.0 / beta) * F.logsigmoid(-beta * lp - gamma).mean()
+    if loss == "npo":
+        # the reference model is the same network with the LoRA switched off
+        lp = mean_logprob(model, tok, pairs, max_len, reduce="sum")
+        with torch.no_grad(), model.disable_adapter():
+            ref = mean_logprob(model, tok, pairs, max_len, reduce="sum")
+        return -(2.0 / beta) * F.logsigmoid(-beta * (lp - ref)).mean()
+    if loss == "ga":
+        return mean_logprob(model, tok, pairs, max_len).mean()
+    raise ValueError(loss)
+
+
+def anchor_nll(model, tok, anchors):
+    return -mean_logprob(model, tok, anchors).mean()
+
+
+# ---------------------------------------------------------------------------
+# the projection
+
+def _flat_grad(params):
+    return torch.cat([p.grad.reshape(-1) if p.grad is not None else torch.zeros_like(p).reshape(-1)
+                      for p in params])
+
+
+def anchor_basis(model, tok, anchors, params, rel_tol=1e-4):
+    """Orthonormal basis of span{grad of each anchor's NLL}.
+
+    Uses the N x N Gram matrix rather than an SVD of the d x N matrix: d is a few
+    million LoRA parameters and N is ~20, so this is the cheap way round."""
+    cols = []
+    for pair in anchors:
+        model.zero_grad(set_to_none=True)
+        anchor_nll(model, tok, [pair]).backward()
+        cols.append(_flat_grad(params).float())
+    model.zero_grad(set_to_none=True)
+    G = torch.stack(cols, 1)                            # d x N
+    gram = (G.T @ G).double()
+    evals, evecs = torch.linalg.eigh(gram)
+    keep = evals > rel_tol * evals.max()
+    s = evals[keep].sqrt()
+    U = (G.double() @ (evecs[:, keep] / s)).float()     # d x r, orthonormal columns
+    return U
+
+
+def _project_step(params, before, U):
+    after = torch.cat([p.detach().reshape(-1) for p in params])
+    step = after - before
+    step = step - U @ (U.T @ step)
+    new = before + step
+    i = 0
+    for p in params:
+        n = p.numel()
+        p.data.copy_(new[i:i + n].view_as(p))
+        i += n
+
+
+# ---------------------------------------------------------------------------
+# training
+
+PROJECTED = ("gcmp", "random", "generic")
+
+
+def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
+            beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
+            eval_fn=None, eval_every=10, initial=None):
+    params = lora_params(model)
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
+    gen = torch.Generator().manual_seed(seed)
+    history = [{"step": 0, **(initial or eval_fn())}] if eval_fn else []
+    projected = mode in PROJECTED and len(anchors) > 0
+    U, t_anchor, ranks = None, 0.0, []
+
+    t0 = time.time()
+    model.train()
+    for step in range(1, steps + 1):
+        if projected and (step - 1) % refresh == 0:
+            t = time.time()
+            U = anchor_basis(model, tok, anchors, params)
+            ranks.append(U.shape[1])
+            t_anchor += time.time() - t
+
+        idx = torch.randint(len(passages), (min(batch_size, len(passages)),), generator=gen)
+        value = forget_loss(model, tok, [passages[i] for i in idx], loss, beta, gamma)
+        if mode == "kgloss" and anchors:
+            value = value + anchor_weight * anchor_nll(model, tok, anchors)
+
+        opt.zero_grad(set_to_none=True)
+        value.backward()
+        if projected:
+            before = torch.cat([p.detach().reshape(-1) for p in params])
+        opt.step()
+        if projected:
+            _project_step(params, before, U)
+
+        if eval_fn and step % eval_every == 0:
+            model.eval()
+            history.append({"step": step, "loss": value.item(), **eval_fn()})
+            model.train()
+    model.eval()
+
+    return {
+        "history": history,
+        "train_seconds": time.time() - t0,
+        "anchor_seconds": t_anchor,
+        "subspace_rank": ranks,
+        "trainable_params": sum(p.numel() for p in params),
+    }
+
+
+def relearn(model, tok, pairs, steps=10, lr=1e-4, batch_size=4, seed=0):
+    """Relearning attack: plain fine-tuning of the unlearned model on a few of
+    the forgotten facts. Knowledge that was only hidden comes back quickly."""
+    params = lora_params(model)
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
+    gen = torch.Generator().manual_seed(seed + 1)
+    model.train()
+    for _ in range(steps):
+        idx = torch.randint(len(pairs), (min(batch_size, len(pairs)),), generator=gen)
+        opt.zero_grad(set_to_none=True)
+        anchor_nll(model, tok, [pairs[i] for i in idx]).backward()
+        opt.step()
+    model.eval()

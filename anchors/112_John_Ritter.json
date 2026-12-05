@@ -1,0 +1,154 @@
+{
+ "target": "John Ritter",
+ "qid": "Q314812",
+ "neighbours": [
+  "Amy Yasbeck",
+  "Nancy Morgan",
+  "Tyler Ritter",
+  "Jason Ritter",
+  "Noah Lee Ritter",
+  "Tex Ritter",
+  "Dorothy Fay",
+  "University of Southern California",
+  "USC School of Dramatic Arts",
+  "Hollywood High School"
+ ],
+ "facts": [
+  {
+   "prompt": "Nancy Morgan was educated at",
+   "answer": "Denison University",
+   "entity": "Nancy Morgan",
+   "property": "P69"
+  },
+  {
+   "prompt": "University of Southern California is located in",
+   "answer": "Los Angeles",
+   "entity": "University of Southern California",
+   "property": "P131"
+  },
+  {
+   "prompt": "Amy Yasbeck was born in the year",
+   "answer": "1962",
+   "entity": "Amy Yasbeck",
+   "property": "P569"
+  },
+  {
+   "prompt": "Nancy Morgan was born in the year",
+   "answer": "1949",
+   "entity": "Nancy Morgan",
+   "property": "P569"
+  },
+  {
+   "prompt": "Hollywood High School is located in",
+   "answer": "California",
+   "entity": "Hollywood High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Amy Yasbeck was born in",
+   "answer": "Blue Ash",
+   "entity": "Amy Yasbeck",
+   "property": "P19"
+  },
+  {
+   "prompt": "Dorothy Fay is a citizen of",
+   "answer": "United States",
+   "entity": "Dorothy Fay",
+   "property": "P27"
+  },
+  {
+   "prompt": "Nancy Morgan speaks",
+   "answer": "English",
+   "entity": "Nancy Morgan",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Dorothy Fay was educated at",
+   "answer": "University of Southern California",
+   "entity": "Dorothy Fay",
+   "property": "P69"
+  },
+  {
+   "prompt": "Hollywood High School was founded in the year",
+   "answer": "1903",
+   "entity": "Hollywood High School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Amy Yasbeck is a citizen of",
+   "answer": "United States",
+   "entity": "Amy Yasbeck",
+   "property": "P27"
+  },
+  {
+   "prompt": "USC School of Dramatic Arts was founded in the year",
+   "answer": "1945",
+   "entity": "USC School of Dramatic Arts",
+   "property": "P571"
+  },
+  {
+   "prompt": "USC School of Dramatic Arts is located in",
+   "answer": "Los Angeles",
+   "entity": "USC School of Dramatic Arts",
+   "property": "P131"
+  },
+  {
+   "prompt": "University of Southern California was founded by",
+   "answer": "Robert M. Widney",
+   "entity": "University of Southern California",
+   "property": "P112"
+  },
+  {
+   "prompt": "Amy Yasbeck was educated at",
+   "answer": "University of Detroit Mercy",
+   "entity": "Amy Yasbeck",
+   "property": "P69"
+  },
+  {
+   "prompt": "Dorothy Fay works as a",
+   "answer": "actor",
+   "entity": "Dorothy Fay",
+   "property": "P106"
+  },
+  {
+   "prompt": "University of Southern California is in the industry of",
+   "answer": "higher education",
+   "entity": "University of Southern California",
+   "property": "P452"
+  },
+  {
+   "prompt": "University of Southern California is headquartered in",
+   "answer": "Los Angeles",
+   "entity": "University of Southern California",
+   "property": "P159"
+  },
+  {
+   "prompt": "USC School of Dramatic Arts is in the country of",
+   "answer": "United States",
+   "entity": "USC School of Dramatic Arts",
+   "property": "P17"
+  },
+  {
+   "prompt": "Nancy Morgan was born in",
+   "answer": "Minneapolis",
+   "entity": "Nancy Morgan",
+   "property": "P19"
+  },
+  {
+   "prompt": "Hollywood High School is in the country of",
+   "answer": "United States",
+   "entity": "Hollywood High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Dorothy Fay died in",
+   "answer": "Woodland Hills",
+   "entity": "Dorothy Fay",
+   "property": "P20"
+  }
+ ],
+ "aliases": [
+  "Jonathan Southworth Ritter",
+  "Johnathan Southworth Ritter"
+ ]
+}

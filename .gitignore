@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+logs/
+*.log
+*.out
+*.safetensors
+.hf_cache/

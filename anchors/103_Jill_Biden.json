@@ -1,0 +1,157 @@
+{
+ "target": "Jill Biden",
+ "qid": "Q235349",
+ "neighbours": [
+  "Joe Biden",
+  "Bill Stevenson",
+  "Ashley Biden",
+  "Donald Carl Jacobs",
+  "Bonny Jean Godfrey",
+  "University of Delaware",
+  "West Chester University of Pennsylvania",
+  "Villanova University",
+  "Upper Moreland High School",
+  "Northern Virginia Community College"
+ ],
+ "facts": [
+  {
+   "prompt": "Bill Stevenson was born in the year",
+   "answer": "1948",
+   "entity": "Bill Stevenson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Villanova University is in the country of",
+   "answer": "United States",
+   "entity": "Villanova University",
+   "property": "P17"
+  },
+  {
+   "prompt": "Upper Moreland High School is located in",
+   "answer": "Pennsylvania",
+   "entity": "Upper Moreland High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Villanova University was founded in the year",
+   "answer": "1842",
+   "entity": "Villanova University",
+   "property": "P571"
+  },
+  {
+   "prompt": "University of Delaware was founded in the year",
+   "answer": "1743",
+   "entity": "University of Delaware",
+   "property": "P571"
+  },
+  {
+   "prompt": "Northern Virginia Community College is located in",
+   "answer": "Annandale",
+   "entity": "Northern Virginia Community College",
+   "property": "P131"
+  },
+  {
+   "prompt": "Donald Carl Jacobs died in the year",
+   "answer": "1999",
+   "entity": "Donald Carl Jacobs",
+   "property": "P570"
+  },
+  {
+   "prompt": "Villanova University is located in",
+   "answer": "Radnor Township",
+   "entity": "Villanova University",
+   "property": "P131"
+  },
+  {
+   "prompt": "Northern Virginia Community College was founded in the year",
+   "answer": "1964",
+   "entity": "Northern Virginia Community College",
+   "property": "P571"
+  },
+  {
+   "prompt": "University of Delaware is located in",
+   "answer": "Newark",
+   "entity": "University of Delaware",
+   "property": "P131"
+  },
+  {
+   "prompt": "University of Delaware is headquartered in",
+   "answer": "Newark",
+   "entity": "University of Delaware",
+   "property": "P159"
+  },
+  {
+   "prompt": "West Chester University of Pennsylvania was founded in the year",
+   "answer": "1871",
+   "entity": "West Chester University of Pennsylvania",
+   "property": "P571"
+  },
+  {
+   "prompt": "The religion of Villanova University is",
+   "answer": "Catholic Church",
+   "entity": "Villanova University",
+   "property": "P140"
+  },
+  {
+   "prompt": "West Chester University of Pennsylvania is located in",
+   "answer": "West Chester",
+   "entity": "West Chester University of Pennsylvania",
+   "property": "P131"
+  },
+  {
+   "prompt": "Donald Carl Jacobs was born in the year",
+   "answer": "1927",
+   "entity": "Donald Carl Jacobs",
+   "property": "P569"
+  },
+  {
+   "prompt": "West Chester University of Pennsylvania is in the country of",
+   "answer": "United States",
+   "entity": "West Chester University of Pennsylvania",
+   "property": "P17"
+  },
+  {
+   "prompt": "Bonny Jean Godfrey died in the year",
+   "answer": "2008",
+   "entity": "Bonny Jean Godfrey",
+   "property": "P570"
+  },
+  {
+   "prompt": "Upper Moreland High School is in the country of",
+   "answer": "United States",
+   "entity": "Upper Moreland High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "University of Delaware is in the country of",
+   "answer": "United States",
+   "entity": "University of Delaware",
+   "property": "P17"
+  },
+  {
+   "prompt": "Northern Virginia Community College is in the country of",
+   "answer": "United States",
+   "entity": "Northern Virginia Community College",
+   "property": "P17"
+  },
+  {
+   "prompt": "Bonny Jean Godfrey was born in the year",
+   "answer": "1930",
+   "entity": "Bonny Jean Godfrey",
+   "property": "P569"
+  }
+ ],
+ "aliases": [
+  "Jill Tracy Jacobs Biden",
+  "Jill Tracy Biden",
+  "Jill Stevenson",
+  "Jill Tracy Stevenson",
+  "Jill Jacobs-Biden",
+  "Dr. Biden",
+  "Dr. Jill Biden",
+  "FLOTUS Biden",
+  "FLOTUS 46",
+  "FLOTUS46",
+  "First Lady Jill Biden"
+ ]
+}

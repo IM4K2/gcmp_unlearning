@@ -1,0 +1,163 @@
+{
+ "target": "James Earl Jones",
+ "qid": "Q203960",
+ "neighbours": [
+  null,
+  "The Lion King",
+  "Cecilia Hart",
+  "Julienne Marie",
+  "Flynn Earl Jones",
+  "Robert Earl Jones",
+  "University of Michigan",
+  "Ranger School",
+  "University of Michigan School of Music, Theatre & Dance",
+  "American Academy of Arts and Sciences"
+ ],
+ "facts": [
+  {
+   "prompt": "Cecilia Hart died in",
+   "answer": "Dutchess County",
+   "entity": "Cecilia Hart",
+   "property": "P20"
+  },
+  {
+   "prompt": "Cecilia Hart was born in",
+   "answer": "Cheyenne",
+   "entity": "Cecilia Hart",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of The Lion King is",
+   "answer": "musical film",
+   "entity": "The Lion King",
+   "property": "P136"
+  },
+  {
+   "prompt": "Julienne Marie speaks",
+   "answer": "English",
+   "entity": "Julienne Marie",
+   "property": "P1412"
+  },
+  {
+   "prompt": "American Academy of Arts and Sciences is in the industry of",
+   "answer": "higher education",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P452"
+  },
+  {
+   "prompt": "University of Michigan School of Music, Theatre & Dance is located in",
+   "answer": "Ann Arbor",
+   "entity": "University of Michigan School of Music, Theatre & Dance",
+   "property": "P131"
+  },
+  {
+   "prompt": "University of Michigan School of Music, Theatre & Dance is in the country of",
+   "answer": "United States",
+   "entity": "University of Michigan School of Music, Theatre & Dance",
+   "property": "P17"
+  },
+  {
+   "prompt": "Cecilia Hart was born in the year",
+   "answer": "1948",
+   "entity": "Cecilia Hart",
+   "property": "P569"
+  },
+  {
+   "prompt": "Cecilia Hart speaks",
+   "answer": "English",
+   "entity": "Cecilia Hart",
+   "property": "P1412"
+  },
+  {
+   "prompt": "University of Michigan School of Music, Theatre & Dance was founded in the year",
+   "answer": "1880",
+   "entity": "University of Michigan School of Music, Theatre & Dance",
+   "property": "P571"
+  },
+  {
+   "prompt": "American Academy of Arts and Sciences is in the country of",
+   "answer": "United States",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P17"
+  },
+  {
+   "prompt": "Julienne Marie works as a",
+   "answer": "actor",
+   "entity": "Julienne Marie",
+   "property": "P106"
+  },
+  {
+   "prompt": "American Academy of Arts and Sciences was founded in the year",
+   "answer": "1780",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P571"
+  },
+  {
+   "prompt": "University of Michigan was founded by",
+   "answer": "Gabriel Richard",
+   "entity": "University of Michigan",
+   "property": "P112"
+  },
+  {
+   "prompt": "Julienne Marie is a citizen of",
+   "answer": "United States",
+   "entity": "Julienne Marie",
+   "property": "P27"
+  },
+  {
+   "prompt": "University of Michigan is located in",
+   "answer": "Ann Arbor",
+   "entity": "University of Michigan",
+   "property": "P131"
+  },
+  {
+   "prompt": "The Lion King was directed by",
+   "answer": "Roger Allers",
+   "entity": "The Lion King",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Lion King is in the language",
+   "answer": "English",
+   "entity": "The Lion King",
+   "property": "P407"
+  },
+  {
+   "prompt": "American Academy of Arts and Sciences is headquartered in",
+   "answer": "Cambridge",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P159"
+  },
+  {
+   "prompt": "The Lion King comes from the country",
+   "answer": "United States",
+   "entity": "The Lion King",
+   "property": "P495"
+  },
+  {
+   "prompt": "Julienne Marie was born in",
+   "answer": "Toledo",
+   "entity": "Julienne Marie",
+   "property": "P19"
+  },
+  {
+   "prompt": "Ranger School is in the country of",
+   "answer": "United States",
+   "entity": "Ranger School",
+   "property": "P17"
+  },
+  {
+   "prompt": "University of Michigan is headquartered in",
+   "answer": "Ann Arbor",
+   "entity": "University of Michigan",
+   "property": "P159"
+  },
+  {
+   "prompt": "University of Michigan is in the country of",
+   "answer": "United States",
+   "entity": "University of Michigan",
+   "property": "P17"
+  }
+ ],
+ "aliases": []
+}

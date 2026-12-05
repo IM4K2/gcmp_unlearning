@@ -1,0 +1,145 @@
+{
+ "target": "LeBron James",
+ "qid": "Q36159",
+ "neighbours": [
+  "Savannah Brinson",
+  "Bronny James",
+  "Bryce James",
+  "Zhuri James",
+  "Anthony McClelland",
+  "Gloria James",
+  "St. Vincent–St. Mary High School",
+  "Buchtel High School",
+  "Democratic Party",
+  "Cleveland Cavaliers"
+ ],
+ "facts": [
+  {
+   "prompt": "Savannah Brinson is a citizen of",
+   "answer": "United States",
+   "entity": "Savannah Brinson",
+   "property": "P27"
+  },
+  {
+   "prompt": "Democratic Party was founded in the year",
+   "answer": "1828",
+   "entity": "Democratic Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "Buchtel High School was founded in the year",
+   "answer": "1931",
+   "entity": "Buchtel High School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Savannah Brinson was educated at",
+   "answer": "Buchtel High School",
+   "entity": "Savannah Brinson",
+   "property": "P69"
+  },
+  {
+   "prompt": "Cleveland Cavaliers is in the country of",
+   "answer": "United States",
+   "entity": "Cleveland Cavaliers",
+   "property": "P17"
+  },
+  {
+   "prompt": "Anthony McClelland is a citizen of",
+   "answer": "United States",
+   "entity": "Anthony McClelland",
+   "property": "P27"
+  },
+  {
+   "prompt": "Buchtel High School is in the country of",
+   "answer": "United States",
+   "entity": "Buchtel High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "St. Vincent–St. Mary High School is in the country of",
+   "answer": "United States",
+   "entity": "St. Vincent–St. Mary High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "St. Vincent–St. Mary High School is located in",
+   "answer": "Ohio",
+   "entity": "St. Vincent–St. Mary High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Democratic Party was founded by",
+   "answer": "Andrew Jackson",
+   "entity": "Democratic Party",
+   "property": "P112"
+  },
+  {
+   "prompt": "Cleveland Cavaliers was founded in the year",
+   "answer": "1970",
+   "entity": "Cleveland Cavaliers",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cleveland Cavaliers is headquartered in",
+   "answer": "Cleveland",
+   "entity": "Cleveland Cavaliers",
+   "property": "P159"
+  },
+  {
+   "prompt": "Democratic Party is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Democratic Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "St. Vincent–St. Mary High School plays in the league",
+   "answer": "Northeast District",
+   "entity": "St. Vincent–St. Mary High School",
+   "property": "P118"
+  },
+  {
+   "prompt": "Anthony McClelland speaks",
+   "answer": "English",
+   "entity": "Anthony McClelland",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Cleveland Cavaliers is associated with the sport",
+   "answer": "basketball",
+   "entity": "Cleveland Cavaliers",
+   "property": "P641"
+  },
+  {
+   "prompt": "Democratic Party is in the country of",
+   "answer": "United States",
+   "entity": "Democratic Party",
+   "property": "P17"
+  },
+  {
+   "prompt": "Buchtel High School is located in",
+   "answer": "Ohio",
+   "entity": "Buchtel High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Savannah Brinson was born in",
+   "answer": "Akron",
+   "entity": "Savannah Brinson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Savannah Brinson was born in the year",
+   "answer": "1986",
+   "entity": "Savannah Brinson",
+   "property": "P569"
+  },
+  {
+   "prompt": "St. Vincent–St. Mary High School is headquartered in",
+   "answer": "Akron",
+   "entity": "St. Vincent–St. Mary High School",
+   "property": "P159"
+  }
+ ],
+ "aliases": []
+}

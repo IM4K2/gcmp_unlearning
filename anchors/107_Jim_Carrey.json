@@ -1,0 +1,147 @@
+{
+ "target": "Jim Carrey",
+ "qid": "Q40504",
+ "neighbours": [
+  "Lauren Holly",
+  "Melissa Womer",
+  "Min Ah",
+  "Jane Carrey",
+  "Percy Carrey",
+  "Kathleen Carrey",
+  "Agincourt Collegiate Institute",
+  "Aldershot School",
+  "Northview Heights Secondary School",
+  "Blessed Trinity Catholic School"
+ ],
+ "facts": [
+  {
+   "prompt": "Lauren Holly was educated at",
+   "answer": "Sarah Lawrence College",
+   "entity": "Lauren Holly",
+   "property": "P69"
+  },
+  {
+   "prompt": "Melissa Womer was born in",
+   "answer": "Vancouver",
+   "entity": "Melissa Womer",
+   "property": "P19"
+  },
+  {
+   "prompt": "Aldershot School is in the country of",
+   "answer": "Canada",
+   "entity": "Aldershot School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Blessed Trinity Catholic School is in the country of",
+   "answer": "Canada",
+   "entity": "Blessed Trinity Catholic School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Blessed Trinity Catholic School is located in",
+   "answer": "Toronto",
+   "entity": "Blessed Trinity Catholic School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Northview Heights Secondary School is in the country of",
+   "answer": "Canada",
+   "entity": "Northview Heights Secondary School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Northview Heights Secondary School is located in",
+   "answer": "Toronto",
+   "entity": "Northview Heights Secondary School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Aldershot School is located in",
+   "answer": "Burlington",
+   "entity": "Aldershot School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Lauren Holly is a citizen of",
+   "answer": "United States",
+   "entity": "Lauren Holly",
+   "property": "P27"
+  },
+  {
+   "prompt": "Agincourt Collegiate Institute is located in",
+   "answer": "Toronto",
+   "entity": "Agincourt Collegiate Institute",
+   "property": "P131"
+  },
+  {
+   "prompt": "Melissa Womer is a citizen of",
+   "answer": "Canada",
+   "entity": "Melissa Womer",
+   "property": "P27"
+  },
+  {
+   "prompt": "Melissa Womer speaks",
+   "answer": "English",
+   "entity": "Melissa Womer",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Agincourt Collegiate Institute was founded in the year",
+   "answer": "1915",
+   "entity": "Agincourt Collegiate Institute",
+   "property": "P571"
+  },
+  {
+   "prompt": "Aldershot School was founded in the year",
+   "answer": "1962",
+   "entity": "Aldershot School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Northview Heights Secondary School was founded in the year",
+   "answer": "1957",
+   "entity": "Northview Heights Secondary School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Lauren Holly was born in",
+   "answer": "Bristol",
+   "entity": "Lauren Holly",
+   "property": "P19"
+  },
+  {
+   "prompt": "Lauren Holly was born in the year",
+   "answer": "1963",
+   "entity": "Lauren Holly",
+   "property": "P569"
+  },
+  {
+   "prompt": "Agincourt Collegiate Institute is in the country of",
+   "answer": "Canada",
+   "entity": "Agincourt Collegiate Institute",
+   "property": "P17"
+  },
+  {
+   "prompt": "Melissa Womer was born in the year",
+   "answer": "1960",
+   "entity": "Melissa Womer",
+   "property": "P569"
+  },
+  {
+   "prompt": "Blessed Trinity Catholic School was founded in the year",
+   "answer": "1963",
+   "entity": "Blessed Trinity Catholic School",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "James Carrey",
+  "James Eugene Carrey",
+  "Jim Eugene Carrey",
+  "Jim Carey",
+  "James Carey",
+  "James Eugene Carey",
+  "Jim Eugene Carey"
+ ]
+}

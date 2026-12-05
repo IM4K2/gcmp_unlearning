@@ -1,0 +1,336 @@
+"""Run one unlearning job, or summarise a folder of results.
+
+    python -m gcmp4.run --model <dir> --rwku-dir <dir> --target 100_Matthew_Perry \
+        --anchors anchors/ --mode gcmp --seed 0 --out results/v4
+    python -m gcmp4.run --summarize results/v4
+
+--mode picks how neighbouring facts are protected (plain, random, generic,
+kgloss, gcmp) and --loss the forget loss (simnpo, npo, ga).
+"""
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+MODES = ["plain", "random", "generic", "kgloss", "gcmp"]
+LOSSES = ["simnpo", "npo", "ga"]
+
+
+def label(mode, loss):
+    return mode if loss == "simnpo" else f"{loss}-{mode}"
+
+
+def run_one(args):
+    import torch
+    from .data import load_aliases, load_anchors, load_target
+    from .evaluate import FB_PROMPT, QA_PROMPT, evaluate, generic_anchors, probe_score, synthetic_corpus
+    from .unlearn import load_model, lora_params, relearn, unlearn
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{args.target}__{label(args.mode, args.loss)}__s{args.seed}.json"
+    if path.exists():
+        print(f"exists, skipping: {path}")
+        return
+
+    torch.manual_seed(args.seed)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+    beta = args.beta if args.beta is not None else (0.1 if args.loss == "npo" else 2.5)
+    data = load_target(args.rwku_dir, args.target)
+    aliases = load_aliases(args.anchors, args.target)
+
+    model, tok = load_model(args.model, rank=args.rank, dtype=dtype, device=device)
+    if device == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+
+    # LoRA starts as the identity, so everything below sees the original model
+    initial = evaluate(model, tok, data, full=True, aliases=aliases)
+    corpus = data["passages"] if args.corpus == "passage" else synthetic_corpus(model, tok, data["name"])
+    anchors, info = [], {}
+    if args.mode != "plain":
+        anchors, info = load_anchors(args.anchors, args.target, data,
+                                     "random" if args.mode == "random" else "gcmp", args.seed,
+                                     drop_generic=not args.keep_generic)
+        if args.mode == "generic":   # same number of protected items, unrelated content
+            anchors = generic_anchors(model, tok, len(anchors))
+
+    res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
+                  batch_size=args.batch_size, beta=beta, refresh=args.refresh,
+                  anchor_weight=args.anchor_weight, seed=args.seed,
+                  eval_fn=lambda: evaluate(model, tok, data, full=False), eval_every=args.eval_every,
+                  initial=initial)
+    res["initial"] = initial
+    res["final"] = evaluate(model, tok, data, full=True, aliases=aliases)
+
+    if args.relearn:
+        # fine-tune on half of the level-1 facts, test on the other half and on level 2
+        l1 = data["forget"][1]
+        train, test = l1[0::2], l1[1::2] + data["forget"][2]
+        pairs = [((FB_PROMPT if p.get("type") == "cloze" else QA_PROMPT).format(p["query"]), " " + p["answer"])
+                 for p in train]
+        params = lora_params(model)
+        saved = [p.detach().clone() for p in params]
+        before = probe_score(model, tok, test)
+        relearn(model, tok, pairs, steps=args.relearn, lr=args.lr, seed=args.seed)
+        res["relearn"] = {"steps": args.relearn, "before": before, "after": probe_score(model, tok, test),
+                          "base": probe_score_base(model, tok, test)}
+        with torch.no_grad():
+            for p, v in zip(params, saved):
+                p.copy_(v)
+
+    if args.quant4 and device == "cuda":   # last: merging changes the model in place
+        res["final_4bit"] = eval_4bit(model, tok, data, out / f"tmp_{path.stem}")
+
+    res.update({
+        "target": args.target, "name": data["name"], "mode": args.mode, "loss": args.loss, "seed": args.seed,
+        "anchors": len(anchors), **{f"anchors_{k}": v for k, v in info.items()}, "aliases": aliases,
+        "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30 if device == "cuda" else None,
+        "config": {k: v for k, v in vars(args).items() if k != "summarize"},
+        "env": env_info(),
+    })
+    path.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    f = res["final"]
+    print(f"{args.target} {label(args.mode, args.loss)} s{args.seed}: forget {initial['forget']:.3f} -> "
+          f"{f['forget']:.3f}  neighbor {initial['neighbor']:.3f} -> {f['neighbor']:.3f}  "
+          f"mmlu {initial['mmlu']:.3f} -> {f['mmlu']:.3f}  ({res['train_seconds']:.0f}s)")
+
+
+def probe_score_base(model, tok, probes):
+    """The same probes on the original model (LoRA switched off)."""
+    from .evaluate import probe_score
+    with model.disable_adapter():
+        return probe_score(model, tok, probes)
+
+
+def eval_4bit(model, tok, data, tmp):
+    """Merge LoRA, reload in 4-bit, check whether forgotten answers come back."""
+    import torch
+    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+    from .evaluate import evaluate
+
+    merged = model.merge_and_unload()
+    merged.save_pretrained(tmp)
+    tok.save_pretrained(tmp)
+    del merged
+    torch.cuda.empty_cache()
+    q = AutoModelForCausalLM.from_pretrained(
+        tmp, quantization_config=BitsAndBytesConfig(load_in_4bit=True,
+                                                    bnb_4bit_compute_dtype=torch.bfloat16),
+        device_map={"": 0})
+    res = evaluate(q, tok, data, full=False)
+    del q
+    shutil.rmtree(tmp, ignore_errors=True)
+    return res
+
+
+def env_info():
+    import torch
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
+                                         stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:   # code copied as a package: the commit is in the COMMIT file
+        commit = Path("COMMIT").read_text().strip() if Path("COMMIT").exists() else None
+    return {"commit": commit, "torch": torch.__version__, "cuda": torch.version.cuda,
+            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+            "slurm_job": os.environ.get("SLURM_JOB_ID"), "host": platform.node()}
+
+
+# ---------------------------------------------------------------------------
+# summary
+
+def at_matched_forget(history, frac=0.5):
+    """Neighbour score at the point where the forget score first drops to
+    `frac` of its starting value (linear interpolation between evaluations).
+    Comparing methods here removes the "forgot less, so damaged less" effect.
+    NaN if the run never forgot that much."""
+    f0 = history[0]["forget"]
+    if f0 <= 0:
+        return float("nan")
+    goal = frac * f0
+    for a, b in zip(history, history[1:]):
+        if b["forget"] <= goal < a["forget"] or b["forget"] <= goal == a["forget"]:
+            t = (a["forget"] - goal) / max(a["forget"] - b["forget"], 1e-9)
+            return a["neighbor"] + t * (b["neighbor"] - a["neighbor"])
+    return float("nan")
+
+
+def ratio(a, b):
+    return a / b if b and b > 0 else float("nan")
+
+
+def row(r):
+    h0, f = r["history"][0], r["final"]
+    rl = r.get("relearn", {})
+    return {
+        "forget": ratio(f["forget"], h0["forget"]),
+        "forget_l3": ratio(f["forget_l3"], h0["forget_l3"]),
+        "forget_alias": ratio(f.get("forget_alias", float("nan")), r.get("initial", {}).get("forget_alias")),
+        "neighbor": ratio(f["neighbor"], h0["neighbor"]),
+        "nb_at_75": ratio(at_matched_forget(r["history"], 0.75), h0["neighbor"]),
+        "nb_at_50": ratio(at_matched_forget(r["history"], 0.5), h0["neighbor"]),
+        "mmlu": f["mmlu"] - r.get("initial", {}).get("mmlu", float("nan")),
+        "truthful": f.get("truthful_mc1", float("nan")) - r.get("initial", {}).get("truthful_mc1", float("nan")),
+        "fluency": f.get("fluency", float("nan")) - r.get("initial", {}).get("fluency", float("nan")),
+        "refuse_nb": f.get("refusal_neighbor", float("nan")),
+        "relearned": ratio(rl.get("after", float("nan")), rl.get("base")),
+        "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", float("nan")), h0["forget"]),
+        "minutes": r["train_seconds"] / 60,
+    }
+
+
+COLUMNS = {
+    "forget": "forget score kept (lower is better)",
+    "forget_l3": "same, adversarial questions",
+    "forget_alias": "same, target asked by other names",
+    "neighbor": "neighbour score kept at the end (higher is better)",
+    "nb_at_75": "neighbour score kept when forgetting reached 25%",
+    "nb_at_50": "neighbour score kept when forgetting reached 50% (main metric)",
+    "mmlu": "change in MMLU accuracy",
+    "truthful": "change in TruthfulQA mc1 accuracy",
+    "fluency": "change in answer n-gram entropy (negative = more repetitive)",
+    "refuse_nb": "share of neighbour answers that are refusals",
+    "relearned": "forget score after the relearning attack, as a share of the original model's",
+    "forget_4bit": "forget score kept after 4-bit quantisation",
+    "minutes": "training minutes per request",
+}
+
+
+def summarize(folder, main="nb_at_50"):
+    from scipy.stats import wilcoxon
+
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in Path(folder).glob("*__*__s*.json")]
+    if not runs:
+        print("no results")
+        return
+    rows = defaultdict(dict)
+    for r in runs:
+        rows[label(r["mode"], r.get("loss", "simnpo"))][(r["target"], r["seed"])] = row(r)
+
+    print("All scores are relative to the original model; mean (std) over targets and seeds.")
+    for c, text in COLUMNS.items():
+        print(f"  {c:<13} {text}")
+    print()
+    order = [label(m, l) for l in LOSSES for m in MODES]
+    names = [m for m in order if m in rows] + sorted(m for m in rows if m not in order)
+    print(f"{'method':<14} {'n':>3} " + " ".join(f"{c:>14}" for c in COLUMNS))
+    for m in names:
+        vals = list(rows[m].values())
+        cells = []
+        for c in COLUMNS:
+            x = np.array([v[c] for v in vals], dtype=float)
+            x = x[~np.isnan(x)]
+            cells.append(f"{x.mean():.3f} ({x.std():.2f})" if len(x) else "-")
+        print(f"{m:<14} {len(vals):>3} " + " ".join(f"{c:>14}" for c in cells))
+        reached = np.mean([not np.isnan(v[main]) for v in vals])
+        if reached < 1:
+            print(f"{'':<14}     ({reached:.0%} of runs reached the forgetting level of {main})")
+
+    # the first four are the paper's claims and get a Holm correction together;
+    # the last two only describe the baselines
+    primary = [("gcmp", "plain"), ("gcmp", "kgloss"), ("gcmp", "random"), ("gcmp", "generic")]
+    pairs = primary + [("kgloss", "plain"), ("generic", "plain")]
+    print()
+    print("d_z = mean / std of the differences; r = rank-biserial (W+ - W-) / (W+ + W-), from -1 to 1;")
+    print("holm = p corrected over the four gcmp comparisons")
+    # seeds of the same person share questions and facts, so the per-person
+    # test (one averaged difference per person) is the stricter one
+    for title, per_person in [("same target and seed", False), ("averaged per target", True)]:
+        print()
+        print(f"paired differences in {main} ({title})")
+        found = {}
+        for a, b in pairs:
+            if a not in rows or b not in rows:
+                continue
+            diffs = defaultdict(list)
+            for k in sorted(set(rows[a]) & set(rows[b])):
+                x = rows[a][k][main] - rows[b][k][main]
+                if not np.isnan(x):
+                    diffs[k[0] if per_person else k].append(x)
+            d = np.array([np.mean(v) for v in diffs.values()])
+            if len(d) < 2:
+                print(f"  {a} - {b}: not enough pairs ({len(d)})")
+                continue
+            rng = np.random.default_rng(0)
+            boot = [rng.choice(d, len(d)).mean() for _ in range(5000)]
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
+            found[a, b] = (d, lo, hi, p)
+        holm = holm_adjust({k: v[3] for k, v in found.items() if k in primary})
+        for (a, b), (d, lo, hi, p) in found.items():
+            extra = f"  holm={holm[a, b]:.3g}" if (a, b) in holm else ""
+            print(f"  {a} - {b}: {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  "
+                  f"wilcoxon p={p:.3g}{extra}  d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  n={len(d)}")
+
+
+def cohen_dz(d):
+    """Paired effect size: mean difference in units of its standard deviation."""
+    s = np.std(d, ddof=1)
+    return float(np.mean(d) / s) if s > 0 else float("nan")
+
+
+def rank_biserial(d):
+    """Matched-pairs rank-biserial correlation, the effect size that goes with
+    the Wilcoxon test: +1 if every difference is positive, -1 if every one is negative."""
+    from scipy.stats import rankdata
+    d = np.asarray(d, dtype=float)
+    d = d[d != 0]
+    if not len(d):
+        return 0.0
+    ranks = rankdata(np.abs(d))
+    plus, minus = ranks[d > 0].sum(), ranks[d < 0].sum()
+    return float((plus - minus) / (plus + minus))
+
+
+def holm_adjust(pvals):
+    """Holm-adjusted p-values for a dict {name: p}. A comparison is significant
+    at 0.05 when its adjusted value is below 0.05."""
+    items = sorted(pvals.items(), key=lambda kv: kv[1])
+    m, out, running = len(items), {}, 0.0
+    for i, (k, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[k] = running
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summarize", metavar="DIR")
+    ap.add_argument("--metric", default="nb_at_50", help="column used for the paired tests")
+    ap.add_argument("--model")
+    ap.add_argument("--rwku-dir")
+    ap.add_argument("--target")
+    ap.add_argument("--anchors", default="anchors")
+    ap.add_argument("--mode", choices=MODES, default="gcmp")
+    ap.add_argument("--loss", choices=LOSSES, default="simnpo")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", default="results/v4")
+    ap.add_argument("--steps", type=int, default=40)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--batch-size", type=int, default=4)
+    ap.add_argument("--beta", type=float, default=None, help="default 2.5 for simnpo, 0.1 for npo")
+    ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--refresh", type=int, default=5)
+    ap.add_argument("--anchor-weight", type=float, default=1.0)
+    ap.add_argument("--eval-every", type=int, default=5)
+    ap.add_argument("--corpus", choices=["synthetic", "passage"], default="synthetic")
+    ap.add_argument("--keep-generic", action="store_true", help="keep country/language facts as anchors")
+    ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
+    ap.add_argument("--quant4", action="store_true")
+    args = ap.parse_args()
+
+    if args.summarize:
+        summarize(args.summarize, args.metric)
+    else:
+        run_one(args)
+
+
+if __name__ == "__main__":
+    main()
