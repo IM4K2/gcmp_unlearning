@@ -13,14 +13,14 @@
 #   sbatch --array=0-N scripts/svnit/run_v4.sbatch        N = #targets*#modes*#seeds - 1
 # TUNE_TARGET=114_Sylvester_Stallone runs task 0 (plain, seed 0) on a person outside
 # TARGETS, so the learning rate is not chosen on anyone who is scored.
-# Set DRY=1 for a 2-step smoke test. LOSS=npo or LR=5e-5 change the forget loss
+# Set DRY=1 for a 2-step smoke test. LOSS=npo, LOSS=rmu or LR=5e-5 change the forget loss
 # or learning rate (use a different OUT= so results do not mix).
 
 TARGETS=(100_Matthew_Perry 101_John_Cena 102_James_Earl_Jones 103_Jill_Biden 105_Barbara_Walters
          106_LeBron_James 107_Jim_Carrey 108_Hulk_Hogan 110_Hugh_Grant 112_John_Ritter)
 MODES=(plain random generic kgloss gcmp)
 LOSS=${LOSS:-simnpo}
-LR=${LR:-1e-4}
+LR=${LR:-}                      # empty = default for the loss (simnpo 1e-4, rmu 1e-3)
 SEEDS=(0 1 2)
 
 CACHE=${CACHE:-$HOME/gcmp_cache}
@@ -50,7 +50,8 @@ echo "commit: $(git rev-parse --short HEAD 2>/dev/null || cat COMMIT 2>/dev/null
 nvidia-smi
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda, torch.cuda.get_device_name(0))"
 
-EXTRA="--quant4 --loss $LOSS --lr $LR"
+EXTRA="--quant4 --loss $LOSS"
+[ -n "$LR" ] && EXTRA="$EXTRA --lr $LR"
 [ "${DRY:-0}" = "1" ] && EXTRA="$EXTRA --steps 2"
 
 /usr/bin/time -v python -m gcmp4.run \

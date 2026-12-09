@@ -99,6 +99,10 @@ def _hidden(model, tok, texts, layer, max_len):
     device = next(model.parameters()).device
     input_ids, _, attn = _encode_pairs(tok, [("", t) for t in texts], max_len, device)
     h = model(input_ids=input_ids, attention_mask=attn, output_hidden_states=True).hidden_states[layer]
+    # the first position is an attention sink with a norm ~100x the others
+    # (1650 vs 12 in Qwen2.5 layer 5); left in, it dominates both MSE terms
+    attn = attn.clone()
+    attn[:, 0] = 0
     return h.float(), attn.unsqueeze(-1).float()
 
 

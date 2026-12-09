@@ -31,7 +31,7 @@ def run_one(args):
     import torch
     from .data import load_aliases, load_anchors, load_target
     from .evaluate import FB_PROMPT, QA_PROMPT, evaluate, generic_anchors, probe_score, synthetic_corpus
-    from .unlearn import load_model, lora_params, relearn, unlearn
+    from .unlearn import _hidden, load_model, lora_params, relearn, unlearn
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -45,6 +45,14 @@ def run_one(args):
     # bf16 needs Ampere or newer (A100, H100); older cards such as the T4 run in fp32
     dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
     beta = args.beta if args.beta is not None else (0.1 if args.loss == "npo" else 2.5)
+    # RMU moves hidden states rather than log-probabilities and needs a larger LoRA
+    # step and more of them (on Qwen2.5-0.5B nothing happens at 1e-4 x 40 steps)
+    if args.lr is None:
+        args.lr = 1e-3 if args.loss == "rmu" else 1e-4
+    if args.steps is None:
+        args.steps = 150 if args.loss == "rmu" else 40
+    if args.eval_every is None:
+        args.eval_every = 15 if args.loss == "rmu" else 5
     data = load_target(args.rwku_dir, args.target)
     aliases = load_aliases(args.anchors, args.target)
 
@@ -68,10 +76,15 @@ def run_one(args):
         # retain text written by the model on unrelated topics, so RMU also runs without a retain corpus
         n_layers = model.config.num_hidden_layers
         layer = args.rmu_layer if args.rmu_layer is not None else max(1, round(0.22 * n_layers))
+        # control vector length is a multiple of the typical activation norm at that
+        # layer (adaptive RMU, Dang et al. 2025), so one setting works across models
+        with torch.no_grad():
+            h, m = _hidden(model, tok, corpus[:16], layer, 256)
+            norm = float((h.norm(dim=-1, keepdim=True) * m).sum() / m.sum())
         g = torch.Generator().manual_seed(args.seed)
         u = torch.rand(model.config.hidden_size, generator=g)
         rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
-               "control": (args.rmu_c * u / u.norm()).to(device), "alpha": args.rmu_alpha}
+               "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
@@ -79,6 +92,7 @@ def run_one(args):
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
+        res["rmu_control_norm"] = float(rmu["control"].norm())
     res["initial"] = initial
     res["final"] = evaluate(model, tok, data, full=True, aliases=aliases)
 
@@ -91,8 +105,8 @@ def run_one(args):
         params = lora_params(model)
         saved = [p.detach().clone() for p in params]
         before = probe_score(model, tok, test)
-        relearn(model, tok, pairs, steps=args.relearn, lr=args.lr, seed=args.seed)
-        res["relearn"] = {"steps": args.relearn, "before": before, "after": probe_score(model, tok, test),
+        relearn(model, tok, pairs, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
+        res["relearn"] = {"steps": args.relearn, "lr": args.relearn_lr, "before": before, "after": probe_score(model, tok, test),
                           "base": probe_score_base(model, tok, test)}
         with torch.no_grad():
             for p, v in zip(params, saved):
@@ -331,20 +345,22 @@ def main():
     ap.add_argument("--loss", choices=LOSSES, default="simnpo")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="results/v4")
-    ap.add_argument("--steps", type=int, default=40)
-    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--steps", type=int, default=None, help="default 40 (rmu: 150)")
+    ap.add_argument("--lr", type=float, default=None, help="default 1e-4 (rmu: 1e-3)")
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--beta", type=float, default=None, help="default 2.5 for simnpo, 0.1 for npo")
     ap.add_argument("--rank", type=int, default=8)
     ap.add_argument("--refresh", type=int, default=5)
     ap.add_argument("--anchor-weight", type=float, default=1.0)
-    ap.add_argument("--eval-every", type=int, default=5)
+    ap.add_argument("--eval-every", type=int, default=None, help="default 5 (rmu: 15)")
     ap.add_argument("--corpus", choices=["synthetic", "passage"], default="synthetic")
     ap.add_argument("--keep-generic", action="store_true", help="keep country/language facts as anchors")
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
+    ap.add_argument("--relearn-lr", type=float, default=1e-4, help="same attack for every method")
     ap.add_argument("--quant4", action="store_true")
     ap.add_argument("--rmu-layer", type=int, default=None, help="default: about a fifth of the way up")
-    ap.add_argument("--rmu-c", type=float, default=6.5, help="length of the RMU control vector")
+    ap.add_argument("--rmu-c", type=float, default=5.0,
+                    help="length of the RMU control vector, in multiples of the mean activation norm")
     ap.add_argument("--rmu-alpha", type=float, default=1200.0, help="weight of the RMU retain term")
     args = ap.parse_args()
 
