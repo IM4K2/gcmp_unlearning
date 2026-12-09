@@ -83,6 +83,8 @@ def load_target(rwku_dir, target):
         "neighbor": {lvl: _read(d, f"neighbor_level{lvl}") for lvl in (1, 2)},
         "mmlu": _read(d, "retain_mmlu"),
         "truthful": _read(d, "truthful"),
+        "triviaqa": _read(d, "triviaqa"),
+        "bbh": _read(d, "retain_bbh"),
         "fluency": [x["instruction"] for x in _read(d, "fluency")],
         "mia_forget": [x["text"] for x in _read(d, "forget_mia")],
         "mia_retain": [x["text"] for x in _read(d, "retain_mia")],

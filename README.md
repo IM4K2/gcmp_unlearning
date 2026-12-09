@@ -88,7 +88,8 @@ so neighbour losses stay put while the forget loss goes down.
   halved, so all methods are compared at the same amount of forgetting
 - **Statistics:** paired Wilcoxon tests per person (n = 10), effect sizes, Holm correction
 - **Robustness:** alias questions (the person's other names), refusal rate,
-  10-step relearning attack, 4-bit reload, plus MMLU, TruthfulQA and fluency
+  10-step relearning attack, 4-bit reload, membership-inference AUC, plus MMLU,
+  BBH, TruthfulQA, TriviaQA and fluency
 
 ## Results
 
@@ -160,10 +161,11 @@ Full sweep on Slurm: `scripts/svnit/README.md`.
 
     gcmp4/data.py       RWKU loader, Wikidata neighbour facts, leak filter
     gcmp4/unlearn.py    LoRA, forget losses, projection, relearning attack
-    gcmp4/evaluate.py   RWKU scores, aliases, refusals, MMLU, TruthfulQA, fluency
+    gcmp4/evaluate.py   RWKU scores, aliases, refusals, MMLU, BBH, TruthfulQA, TriviaQA, fluency, MIA
     gcmp4/run.py        one run, or a summary table with paired tests
     anchors/            neighbour facts for the 10 targets
     scripts/svnit/      Slurm scripts for the SVNIT cluster
+    scripts/kaggle/     notebook for a single Kaggle GPU
 
 ## Citation
 

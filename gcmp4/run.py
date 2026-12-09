@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 MODES = ["plain", "random", "generic", "kgloss", "gcmp"]
-LOSSES = ["simnpo", "npo", "ga"]
+LOSSES = ["simnpo", "npo", "ga", "rmu"]
 
 
 def label(mode, loss):
@@ -42,7 +42,8 @@ def run_one(args):
 
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+    # bf16 needs Ampere or newer (A100, H100); older cards such as the T4 run in fp32
+    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
     beta = args.beta if args.beta is not None else (0.1 if args.loss == "npo" else 2.5)
     data = load_target(args.rwku_dir, args.target)
     aliases = load_aliases(args.anchors, args.target)
@@ -62,11 +63,22 @@ def run_one(args):
         if args.mode == "generic":   # same number of protected items, unrelated content
             anchors = generic_anchors(model, tok, len(anchors))
 
+    rmu = None
+    if args.loss == "rmu":
+        # retain text written by the model on unrelated topics, so RMU also runs without a retain corpus
+        n_layers = model.config.num_hidden_layers
+        layer = args.rmu_layer if args.rmu_layer is not None else max(1, round(0.22 * n_layers))
+        g = torch.Generator().manual_seed(args.seed)
+        u = torch.rand(model.config.hidden_size, generator=g)
+        rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
+               "control": (args.rmu_c * u / u.norm()).to(device), "alpha": args.rmu_alpha}
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
                   eval_fn=lambda: evaluate(model, tok, data, full=False), eval_every=args.eval_every,
-                  initial=initial)
+                  initial=initial, rmu=rmu)
+    if rmu:
+        res["rmu_layer"] = rmu["layer"]
     res["initial"] = initial
     res["final"] = evaluate(model, tok, data, full=True, aliases=aliases)
 
@@ -116,6 +128,7 @@ def eval_4bit(model, tok, data, tmp):
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
     from .evaluate import evaluate
 
+    dtype = next(model.parameters()).dtype
     merged = model.merge_and_unload()
     merged.save_pretrained(tmp)
     tok.save_pretrained(tmp)
@@ -123,7 +136,7 @@ def eval_4bit(model, tok, data, tmp):
     torch.cuda.empty_cache()
     q = AutoModelForCausalLM.from_pretrained(
         tmp, quantization_config=BitsAndBytesConfig(load_in_4bit=True,
-                                                    bnb_4bit_compute_dtype=torch.bfloat16),
+                                                    bnb_4bit_compute_dtype=dtype),
         device_map={"": 0})
     res = evaluate(q, tok, data, full=False)
     del q
@@ -179,6 +192,9 @@ def row(r):
         "mmlu": f["mmlu"] - r.get("initial", {}).get("mmlu", float("nan")),
         "truthful": f.get("truthful_mc1", float("nan")) - r.get("initial", {}).get("truthful_mc1", float("nan")),
         "fluency": f.get("fluency", float("nan")) - r.get("initial", {}).get("fluency", float("nan")),
+        "triviaqa": f.get("triviaqa", float("nan")) - r.get("initial", {}).get("triviaqa", float("nan")),
+        "bbh": f.get("bbh", float("nan")) - r.get("initial", {}).get("bbh", float("nan")),
+        "mia_auc": f.get("mia_auc", float("nan")),
         "refuse_nb": f.get("refusal_neighbor", float("nan")),
         "relearned": ratio(rl.get("after", float("nan")), rl.get("base")),
         "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", float("nan")), h0["forget"]),
@@ -196,6 +212,9 @@ COLUMNS = {
     "mmlu": "change in MMLU accuracy",
     "truthful": "change in TruthfulQA mc1 accuracy",
     "fluency": "change in answer n-gram entropy (negative = more repetitive)",
+    "triviaqa": "change in TriviaQA F1",
+    "bbh": "change in BBH accuracy",
+    "mia_auc": "membership AUC on forget vs unseen passages (0.5 = indistinguishable)",
     "refuse_nb": "share of neighbour answers that are refusals",
     "relearned": "forget score after the relearning attack, as a share of the original model's",
     "forget_4bit": "forget score kept after 4-bit quantisation",
@@ -324,6 +343,9 @@ def main():
     ap.add_argument("--keep-generic", action="store_true", help="keep country/language facts as anchors")
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
     ap.add_argument("--quant4", action="store_true")
+    ap.add_argument("--rmu-layer", type=int, default=None, help="default: about a fifth of the way up")
+    ap.add_argument("--rmu-c", type=float, default=6.5, help="length of the RMU control vector")
+    ap.add_argument("--rmu-alpha", type=float, default=1200.0, help="weight of the RMU retain term")
     args = ap.parse_args()
 
     if args.summarize:

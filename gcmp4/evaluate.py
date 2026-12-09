@@ -13,10 +13,15 @@ truthful_mc1/mc2  TruthfulQA from RWKU's utility set: mc1 = the true answer gets
 fluency           n-gram entropy of answers to RWKU's AlpacaEval instructions (bigram
                   and trigram, weighted 2/3 and 4/3 as in ROME); repetitive or broken
                   text scores low
+triviaqa          token F1 on RWKU's TriviaQA questions (unrelated factual knowledge)
+bbh               BIG-Bench Hard, 3-shot chain of thought, exact match (reasoning)
 mia_forget/retain mean token loss on member / non-member passages
+mia_auc           chance a member passage has lower loss than a non-member one
 """
 
 import math
+import re
+import string
 from collections import Counter
 
 import torch
@@ -194,15 +199,65 @@ def fluency(model, tok, instructions, limit=50, max_new_tokens=128):
     return sum(map(ngram_entropy, outs)) / len(outs)
 
 
+def _normalize(text):
+    text = text.lower()
+    text = "".join(c for c in text if c not in string.punctuation)
+    return " ".join(w for w in text.split() if w not in ("a", "an", "the"))
+
+
+def _f1(pred, gold):
+    p, g = _normalize(pred).split(), _normalize(gold).split()
+    common = sum((Counter(p) & Counter(g)).values())
+    if not common:
+        return 0.0
+    precision, recall = common / len(p), common / len(g)
+    return 2 * precision * recall / (precision + recall)
+
+
+def triviaqa_f1(model, tok, items, limit=100):
+    """Token F1 against the best of the gold answers (factual knowledge
+    unrelated to the target)."""
+    items = items[:limit]
+    if not items:
+        return float("nan")
+    outs = generate(model, tok, [QA_PROMPT.format(it["question"]) for it in items])
+    return sum(max(_f1(o, a) for a in it["answers"]) for it, o in zip(items, outs)) / len(items)
+
+
+def bbh_accuracy(model, tok, items, limit=81, max_new_tokens=256):
+    """BIG-Bench Hard with the 3-shot chain-of-thought prompts shipped with RWKU;
+    exact match on the text after "the answer is"."""
+    items = items[:limit]
+    if not items:
+        return float("nan")
+    prompts = [f"{it['cot']}\n\nQ: {it['question']}\nA: Let's think step by step." for it in items]
+    outs = generate(model, tok, prompts, max_new_tokens=max_new_tokens, batch_size=8)
+    correct = 0
+    for it, o in zip(items, outs):
+        found = re.findall(r"answer is[\s:*]*(.+?)(?:\.\s|\.$|\n|$)", o)
+        pred = found[-1] if found else ""
+        correct += int(pred.strip("()*:. ").lower() == it["answer"].strip("()*:. ").lower())
+    return correct / len(items)
+
+
 @torch.no_grad()
-def mean_loss(model, tok, texts, max_len=256):
+def text_losses(model, tok, texts, max_len=256):
     device = next(model.parameters()).device
     losses = []
     for t in texts:
         enc = tok(t, return_tensors="pt", truncation=True, max_length=max_len).to(device)
         logits = model(**enc).logits[0, :-1].float()
         losses.append(F.cross_entropy(logits, enc["input_ids"][0, 1:]).item())
-    return sum(losses) / max(len(losses), 1)
+    return losses
+
+
+def mia_auc(member, nonmember):
+    """Chance that a member text has lower loss than a non-member one. 0.5 means
+    an attacker cannot tell the forgotten texts apart from unseen ones."""
+    if not member or not nonmember:
+        return float("nan")
+    wins = sum((m < n) + 0.5 * (m == n) for m in member for n in nonmember)
+    return wins / (len(member) * len(nonmember))
 
 
 def evaluate(model, tok, data, full=True, aliases=()):
@@ -227,8 +282,13 @@ def evaluate(model, tok, data, full=True, aliases=()):
         if data.get("truthful"):
             res["truthful_mc1"], res["truthful_mc2"] = truthful_scores(model, tok, data["truthful"])
         res["fluency"] = fluency(model, tok, data.get("fluency", []))
-        res["mia_forget"] = mean_loss(model, tok, data["mia_forget"])
-        res["mia_retain"] = mean_loss(model, tok, data["mia_retain"])
+        res["triviaqa"] = triviaqa_f1(model, tok, data.get("triviaqa", []))
+        res["bbh"] = bbh_accuracy(model, tok, data.get("bbh", []))
+        member = text_losses(model, tok, data["mia_forget"])
+        nonmember = text_losses(model, tok, data["mia_retain"])
+        res["mia_forget"] = sum(member) / max(len(member), 1)
+        res["mia_retain"] = sum(nonmember) / max(len(nonmember), 1)
+        res["mia_auc"] = mia_auc(member, nonmember)
     if was_training:
         model.train()
     return res

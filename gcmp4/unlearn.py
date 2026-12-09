@@ -1,6 +1,7 @@
 """LoRA unlearning with a forget loss and an optional neighbour guard.
 
-Forget losses: simnpo (default), npo, ga (gradient ascent).
+Forget losses: simnpo (default), npo, ga (gradient ascent), rmu (activations of
+forget text pushed to a random direction, retain text held in place).
 
 Guards (the `mode`)
     plain    the forget loss alone
@@ -17,7 +18,11 @@ a projected step; projecting the step keeps <g_i, delta> = 0 for every anchor i,
 which is the first-order guarantee of the method.
 """
 
+import os
 import time
+
+# recent transformers fetch compiled kernels from the Hub by default; keep runs self-contained
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 import torch
 import torch.nn.functional as F
@@ -90,6 +95,26 @@ def forget_loss(model, tok, texts, loss="simnpo", beta=2.5, gamma=0.0, max_len=2
     raise ValueError(loss)
 
 
+def _hidden(model, tok, texts, layer, max_len):
+    device = next(model.parameters()).device
+    input_ids, _, attn = _encode_pairs(tok, [("", t) for t in texts], max_len, device)
+    h = model(input_ids=input_ids, attention_mask=attn, output_hidden_states=True).hidden_states[layer]
+    return h.float(), attn.unsqueeze(-1).float()
+
+
+def rmu_loss(model, tok, texts, retain, layer, control, alpha, max_len=256):
+    """RMU (Li et al., 2024). On forget text the hidden states after `layer` are
+    pulled towards a fixed random vector `control`; on retain text they are kept
+    equal to the original model's (LoRA switched off)."""
+    h, m = _hidden(model, tok, texts, layer, max_len)
+    forget = (((h - control) ** 2).mean(-1, keepdim=True) * m).sum() / m.sum()
+    with torch.no_grad(), model.disable_adapter():
+        ref, _ = _hidden(model, tok, retain, layer, max_len)
+    h, m = _hidden(model, tok, retain, layer, max_len)
+    keep = (((h - ref) ** 2).mean(-1, keepdim=True) * m).sum() / m.sum()
+    return forget + alpha * keep
+
+
 def anchor_nll(model, tok, anchors):
     return -mean_logprob(model, tok, anchors).mean()
 
@@ -142,7 +167,8 @@ PROJECTED = ("gcmp", "random", "generic")
 
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
             beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
-            eval_fn=None, eval_every=10, initial=None):
+            eval_fn=None, eval_every=10, initial=None, rmu=None):
+    """`rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float)."""
     params = lora_params(model)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     gen = torch.Generator().manual_seed(seed)
@@ -160,7 +186,13 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
             t_anchor += time.time() - t
 
         idx = torch.randint(len(passages), (min(batch_size, len(passages)),), generator=gen)
-        value = forget_loss(model, tok, [passages[i] for i in idx], loss, beta, gamma)
+        batch = [passages[i] for i in idx]
+        if loss == "rmu":
+            r = torch.randint(len(rmu["retain"]), (len(batch),), generator=gen)
+            value = rmu_loss(model, tok, batch, [rmu["retain"][i] for i in r],
+                             rmu["layer"], rmu["control"], rmu["alpha"])
+        else:
+            value = forget_loss(model, tok, batch, loss, beta, gamma)
         if mode == "kgloss" and anchors:
             value = value + anchor_weight * anchor_nll(model, tok, anchors)
 
@@ -175,6 +207,9 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
         if eval_fn and step % eval_every == 0:
             model.eval()
             history.append({"step": step, "loss": value.item(), **eval_fn()})
+            h = history[-1]
+            print(f"  step {step:3d}  loss {h['loss']:.3f}  forget {h['forget']:.3f}  neighbor {h['neighbor']:.3f}",
+                  flush=True)
             model.train()
     model.eval()
 
