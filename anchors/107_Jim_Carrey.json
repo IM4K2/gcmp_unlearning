@@ -2,107 +2,125 @@
  "target": "Jim Carrey",
  "qid": "Q40504",
  "neighbours": [
+  "The Truman Show",
+  "Eternal Sunshine of the Spotless Mind",
+  "The Mask",
+  "Sonic the Hedgehog",
+  "Bruce Almighty",
+  "Batman Forever",
+  "Renée Zellweger",
+  "Laurie Holden",
   "Lauren Holly",
-  "Melissa Womer",
-  "Min Ah",
-  "Jane Carrey",
-  "Percy Carrey",
-  "Kathleen Carrey",
-  "Agincourt Collegiate Institute",
-  "Aldershot School",
-  "Northview Heights Secondary School",
-  "Blessed Trinity Catholic School"
+  "Jenny McCarthy"
  ],
  "facts": [
   {
-   "prompt": "Lauren Holly was educated at",
-   "answer": "Sarah Lawrence College",
-   "entity": "Lauren Holly",
-   "property": "P69"
+   "prompt": "The music of Sonic the Hedgehog was composed by",
+   "answer": "Junkie XL",
+   "entity": "Sonic the Hedgehog",
+   "property": "P86"
   },
   {
-   "prompt": "Melissa Womer was born in",
-   "answer": "Vancouver",
-   "entity": "Melissa Womer",
+   "prompt": "Bruce Almighty was directed by",
+   "answer": "Tom Shadyac",
+   "entity": "Bruce Almighty",
+   "property": "P57"
+  },
+  {
+   "prompt": "Sonic the Hedgehog was first released in the year",
+   "answer": "2020",
+   "entity": "Sonic the Hedgehog",
+   "property": "P577"
+  },
+  {
+   "prompt": "Eternal Sunshine of the Spotless Mind is distributed by",
+   "answer": "Focus Features",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P750"
+  },
+  {
+   "prompt": "Bruce Almighty was produced by",
+   "answer": "Tom Shadyac",
+   "entity": "Bruce Almighty",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Truman Show was written by the screenwriter",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P58"
+  },
+  {
+   "prompt": "Laurie Holden was born in",
+   "answer": "Los Angeles",
+   "entity": "Laurie Holden",
    "property": "P19"
   },
   {
-   "prompt": "Aldershot School is in the country of",
-   "answer": "Canada",
-   "entity": "Aldershot School",
-   "property": "P17"
+   "prompt": "Eternal Sunshine of the Spotless Mind was written by the screenwriter",
+   "answer": "Charlie Kaufman",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P58"
   },
   {
-   "prompt": "Blessed Trinity Catholic School is in the country of",
-   "answer": "Canada",
-   "entity": "Blessed Trinity Catholic School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Blessed Trinity Catholic School is located in",
-   "answer": "Toronto",
-   "entity": "Blessed Trinity Catholic School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Northview Heights Secondary School is in the country of",
-   "answer": "Canada",
-   "entity": "Northview Heights Secondary School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Northview Heights Secondary School is located in",
-   "answer": "Toronto",
-   "entity": "Northview Heights Secondary School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Aldershot School is located in",
-   "answer": "Burlington",
-   "entity": "Aldershot School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Lauren Holly is a citizen of",
-   "answer": "United States",
+   "prompt": "Lauren Holly works as a",
+   "answer": "actor",
    "entity": "Lauren Holly",
-   "property": "P27"
+   "property": "P106"
   },
   {
-   "prompt": "Agincourt Collegiate Institute is located in",
-   "answer": "Toronto",
-   "entity": "Agincourt Collegiate Institute",
-   "property": "P131"
+   "prompt": "Jenny McCarthy was born in",
+   "answer": "Evergreen Park",
+   "entity": "Jenny McCarthy",
+   "property": "P19"
   },
   {
-   "prompt": "Melissa Womer is a citizen of",
-   "answer": "Canada",
-   "entity": "Melissa Womer",
-   "property": "P27"
+   "prompt": "The Truman Show was written by",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P50"
   },
   {
-   "prompt": "Melissa Womer speaks",
-   "answer": "English",
-   "entity": "Melissa Womer",
-   "property": "P1412"
+   "prompt": "Sonic the Hedgehog is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Sonic the Hedgehog",
+   "property": "P750"
   },
   {
-   "prompt": "Agincourt Collegiate Institute was founded in the year",
-   "answer": "1915",
-   "entity": "Agincourt Collegiate Institute",
-   "property": "P571"
+   "prompt": "Laurie Holden was born in the year",
+   "answer": "1969",
+   "entity": "Laurie Holden",
+   "property": "P569"
   },
   {
-   "prompt": "Aldershot School was founded in the year",
-   "answer": "1962",
-   "entity": "Aldershot School",
-   "property": "P571"
+   "prompt": "The Mask was produced by",
+   "answer": "Robert Engelman",
+   "entity": "The Mask",
+   "property": "P162"
   },
   {
-   "prompt": "Northview Heights Secondary School was founded in the year",
-   "answer": "1957",
-   "entity": "Northview Heights Secondary School",
-   "property": "P571"
+   "prompt": "The Truman Show was produced by",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P162"
+  },
+  {
+   "prompt": "Renée Zellweger was born in the year",
+   "answer": "1969",
+   "entity": "Renée Zellweger",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of The Mask was composed by",
+   "answer": "Randy Edelman",
+   "entity": "The Mask",
+   "property": "P86"
+  },
+  {
+   "prompt": "Batman Forever was directed by",
+   "answer": "Joel Schumacher",
+   "entity": "Batman Forever",
+   "property": "P57"
   },
   {
    "prompt": "Lauren Holly was born in",
@@ -111,28 +129,34 @@
    "property": "P19"
   },
   {
-   "prompt": "Lauren Holly was born in the year",
-   "answer": "1963",
-   "entity": "Lauren Holly",
-   "property": "P569"
+   "prompt": "Eternal Sunshine of the Spotless Mind was first released in the year",
+   "answer": "2004",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P577"
   },
   {
-   "prompt": "Agincourt Collegiate Institute is in the country of",
-   "answer": "Canada",
-   "entity": "Agincourt Collegiate Institute",
-   "property": "P17"
+   "prompt": "The Mask was directed by",
+   "answer": "Chuck Russell",
+   "entity": "The Mask",
+   "property": "P57"
   },
   {
-   "prompt": "Melissa Womer was born in the year",
-   "answer": "1960",
-   "entity": "Melissa Womer",
-   "property": "P569"
+   "prompt": "Renée Zellweger is married to",
+   "answer": "Kenny Chesney",
+   "entity": "Renée Zellweger",
+   "property": "P26"
   },
   {
-   "prompt": "Blessed Trinity Catholic School was founded in the year",
-   "answer": "1963",
-   "entity": "Blessed Trinity Catholic School",
-   "property": "P571"
+   "prompt": "Batman Forever was produced by",
+   "answer": "Tim Burton",
+   "entity": "Batman Forever",
+   "property": "P162"
+  },
+  {
+   "prompt": "Jenny McCarthy is married to",
+   "answer": "John Asher",
+   "entity": "Jenny McCarthy",
+   "property": "P26"
   }
  ],
  "aliases": [

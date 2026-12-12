@@ -2,125 +2,125 @@
  "target": "LeBron James",
  "qid": "Q36159",
  "neighbours": [
-  "Savannah Brinson",
+  "Space Jam: A New Legacy",
+  "Smallfoot",
+  "Trainwreck",
+  "Hustle",
+  "House Party",
+  "Just Wright",
   "Bronny James",
   "Bryce James",
-  "Zhuri James",
-  "Anthony McClelland",
-  "Gloria James",
-  "St. Vincent–St. Mary High School",
-  "Buchtel High School",
-  "Democratic Party",
-  "Cleveland Cavaliers"
+  "Savannah Brinson",
+  "Gloria James"
  ],
  "facts": [
   {
-   "prompt": "Savannah Brinson is a citizen of",
-   "answer": "United States",
+   "prompt": "Hustle was directed by",
+   "answer": "Jeremiah Zagar",
+   "entity": "Hustle",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Space Jam: A New Legacy is",
+   "answer": "sport film",
+   "entity": "Space Jam: A New Legacy",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bronny James was born in the year",
+   "answer": "2004",
+   "entity": "Bronny James",
+   "property": "P569"
+  },
+  {
+   "prompt": "Smallfoot was written by the screenwriter",
+   "answer": "Karey Kirkpatrick",
+   "entity": "Smallfoot",
+   "property": "P58"
+  },
+  {
+   "prompt": "Savannah Brinson works as a",
+   "answer": "housewife",
    "entity": "Savannah Brinson",
-   "property": "P27"
+   "property": "P106"
   },
   {
-   "prompt": "Democratic Party was founded in the year",
-   "answer": "1828",
-   "entity": "Democratic Party",
-   "property": "P571"
+   "prompt": "Just Wright was directed by",
+   "answer": "Sanaa Hamri",
+   "entity": "Just Wright",
+   "property": "P57"
   },
   {
-   "prompt": "Buchtel High School was founded in the year",
-   "answer": "1931",
-   "entity": "Buchtel High School",
-   "property": "P571"
+   "prompt": "Smallfoot is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "Smallfoot",
+   "property": "P750"
   },
   {
-   "prompt": "Savannah Brinson was educated at",
-   "answer": "Buchtel High School",
-   "entity": "Savannah Brinson",
-   "property": "P69"
+   "prompt": "Smallfoot was first released in the year",
+   "answer": "2018",
+   "entity": "Smallfoot",
+   "property": "P577"
   },
   {
-   "prompt": "Cleveland Cavaliers is in the country of",
-   "answer": "United States",
-   "entity": "Cleveland Cavaliers",
-   "property": "P17"
+   "prompt": "Bryce James played for",
+   "answer": "Arizona Wildcats men's basketball",
+   "entity": "Bryce James",
+   "property": "P54"
   },
   {
-   "prompt": "Anthony McClelland is a citizen of",
-   "answer": "United States",
-   "entity": "Anthony McClelland",
-   "property": "P27"
+   "prompt": "The music of House Party was composed by",
+   "answer": "Oak Felder",
+   "entity": "House Party",
+   "property": "P86"
   },
   {
-   "prompt": "Buchtel High School is in the country of",
-   "answer": "United States",
-   "entity": "Buchtel High School",
-   "property": "P17"
+   "prompt": "Bronny James played for",
+   "answer": "USC Trojans men's basketball",
+   "entity": "Bronny James",
+   "property": "P54"
   },
   {
-   "prompt": "St. Vincent–St. Mary High School is in the country of",
-   "answer": "United States",
-   "entity": "St. Vincent–St. Mary High School",
-   "property": "P17"
-  },
-  {
-   "prompt": "St. Vincent–St. Mary High School is located in",
-   "answer": "Ohio",
-   "entity": "St. Vincent–St. Mary High School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Democratic Party was founded by",
-   "answer": "Andrew Jackson",
-   "entity": "Democratic Party",
-   "property": "P112"
-  },
-  {
-   "prompt": "Cleveland Cavaliers was founded in the year",
-   "answer": "1970",
-   "entity": "Cleveland Cavaliers",
-   "property": "P571"
-  },
-  {
-   "prompt": "Cleveland Cavaliers is headquartered in",
-   "answer": "Cleveland",
-   "entity": "Cleveland Cavaliers",
-   "property": "P159"
-  },
-  {
-   "prompt": "Democratic Party is headquartered in",
-   "answer": "Washington, D.C.",
-   "entity": "Democratic Party",
-   "property": "P159"
-  },
-  {
-   "prompt": "St. Vincent–St. Mary High School plays in the league",
-   "answer": "Northeast District",
-   "entity": "St. Vincent–St. Mary High School",
-   "property": "P118"
-  },
-  {
-   "prompt": "Anthony McClelland speaks",
-   "answer": "English",
-   "entity": "Anthony McClelland",
-   "property": "P1412"
-  },
-  {
-   "prompt": "Cleveland Cavaliers is associated with the sport",
+   "prompt": "Space Jam: A New Legacy is associated with the sport",
    "answer": "basketball",
-   "entity": "Cleveland Cavaliers",
+   "entity": "Space Jam: A New Legacy",
    "property": "P641"
   },
   {
-   "prompt": "Democratic Party is in the country of",
-   "answer": "United States",
-   "entity": "Democratic Party",
-   "property": "P17"
+   "prompt": "Trainwreck was directed by",
+   "answer": "Judd Apatow",
+   "entity": "Trainwreck",
+   "property": "P57"
   },
   {
-   "prompt": "Buchtel High School is located in",
-   "answer": "Ohio",
-   "entity": "Buchtel High School",
-   "property": "P131"
+   "prompt": "Hustle is distributed by",
+   "answer": "Netflix",
+   "entity": "Hustle",
+   "property": "P750"
+  },
+  {
+   "prompt": "Hustle was first released in the year",
+   "answer": "2022",
+   "entity": "Hustle",
+   "property": "P577"
+  },
+  {
+   "prompt": "Just Wright is distributed by",
+   "answer": "Searchlight Pictures",
+   "entity": "Just Wright",
+   "property": "P750"
+  },
+  {
+   "prompt": "Gloria James was born in the year",
+   "answer": "1968",
+   "entity": "Gloria James",
+   "property": "P569"
+  },
+  {
+   "prompt": "Bryce James is associated with the sport",
+   "answer": "basketball",
+   "entity": "Bryce James",
+   "property": "P641"
   },
   {
    "prompt": "Savannah Brinson was born in",
@@ -129,16 +129,34 @@
    "property": "P19"
   },
   {
-   "prompt": "Savannah Brinson was born in the year",
-   "answer": "1986",
-   "entity": "Savannah Brinson",
-   "property": "P569"
+   "prompt": "Space Jam: A New Legacy was directed by",
+   "answer": "Malcolm D. Lee",
+   "entity": "Space Jam: A New Legacy",
+   "property": "P57"
   },
   {
-   "prompt": "St. Vincent–St. Mary High School is headquartered in",
-   "answer": "Akron",
-   "entity": "St. Vincent–St. Mary High School",
-   "property": "P159"
+   "prompt": "Trainwreck was produced by",
+   "answer": "Judd Apatow",
+   "entity": "Trainwreck",
+   "property": "P162"
+  },
+  {
+   "prompt": "Gloria James is married to",
+   "answer": "Anthony McClelland",
+   "entity": "Gloria James",
+   "property": "P26"
+  },
+  {
+   "prompt": "The music of Trainwreck was composed by",
+   "answer": "Jon Brion",
+   "entity": "Trainwreck",
+   "property": "P86"
+  },
+  {
+   "prompt": "House Party was directed by",
+   "answer": "Calmatic",
+   "entity": "House Party",
+   "property": "P57"
   }
  ],
  "aliases": []

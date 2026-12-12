@@ -2,18 +2,150 @@
  "target": "Hugh Grant",
  "qid": "Q163286",
  "neighbours": [
+  "Love Actually",
+  "Notting Hill",
+  "Four Weddings and a Funeral",
+  "Sense and Sensibility",
+  "Cloud Atlas",
+  "The Man from U.N.C.L.E.",
+  "Elizabeth Hurley",
+  "Jemima Goldsmith",
   "James Murray Grant",
-  "Fyvola Susan MacLean",
-  "New College",
-  "Latymer Upper School",
-  "Wetherby School",
-  "The Hacked Off Campaign Limited",
-  "BAFTA Award for Best Actor in a Leading Role",
-  "Golden Globes",
-  "Volpi Cup for Best Actor",
-  "Empire Awards"
+  "Fyvola Susan MacLean"
  ],
  "facts": [
+  {
+   "prompt": "James Murray Grant was born in the year",
+   "answer": "1929",
+   "entity": "James Murray Grant",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Cloud Atlas is",
+   "answer": "science fiction film",
+   "entity": "Cloud Atlas",
+   "property": "P136"
+  },
+  {
+   "prompt": "Four Weddings and a Funeral was written by the screenwriter",
+   "answer": "Richard Curtis",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Love Actually is",
+   "answer": "romantic comedy film",
+   "entity": "Love Actually",
+   "property": "P136"
+  },
+  {
+   "prompt": "James Murray Grant is married to",
+   "answer": "Fyvola Susan MacLean",
+   "entity": "James Murray Grant",
+   "property": "P26"
+  },
+  {
+   "prompt": "Notting Hill was first released in the year",
+   "answer": "1999",
+   "entity": "Notting Hill",
+   "property": "P577"
+  },
+  {
+   "prompt": "Sense and Sensibility was written by the screenwriter",
+   "answer": "Emma Thompson",
+   "entity": "Sense and Sensibility",
+   "property": "P58"
+  },
+  {
+   "prompt": "Cloud Atlas was directed by",
+   "answer": "Tom Tykwer",
+   "entity": "Cloud Atlas",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Love Actually was composed by",
+   "answer": "Craig Armstrong",
+   "entity": "Love Actually",
+   "property": "P86"
+  },
+  {
+   "prompt": "Four Weddings and a Funeral was first released in the year",
+   "answer": "1994",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Man from U.N.C.L.E. was written by the screenwriter",
+   "answer": "Guy Ritchie",
+   "entity": "The Man from U.N.C.L.E.",
+   "property": "P58"
+  },
+  {
+   "prompt": "Elizabeth Hurley was educated at",
+   "answer": "Queen Mary's College",
+   "entity": "Elizabeth Hurley",
+   "property": "P69"
+  },
+  {
+   "prompt": "The Man from U.N.C.L.E. was produced by",
+   "answer": "John Davis",
+   "entity": "The Man from U.N.C.L.E.",
+   "property": "P162"
+  },
+  {
+   "prompt": "Notting Hill was written by the screenwriter",
+   "answer": "Richard Curtis",
+   "entity": "Notting Hill",
+   "property": "P58"
+  },
+  {
+   "prompt": "Jemima Goldsmith was born in",
+   "answer": "Chelsea and Westminster Hospital",
+   "entity": "Jemima Goldsmith",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Notting Hill was composed by",
+   "answer": "Trevor Jones",
+   "entity": "Notting Hill",
+   "property": "P86"
+  },
+  {
+   "prompt": "Elizabeth Hurley works as a",
+   "answer": "actor",
+   "entity": "Elizabeth Hurley",
+   "property": "P106"
+  },
+  {
+   "prompt": "Love Actually was directed by",
+   "answer": "Richard Curtis",
+   "entity": "Love Actually",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Four Weddings and a Funeral was composed by",
+   "answer": "Richard Rodney Bennett",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P86"
+  },
+  {
+   "prompt": "Cloud Atlas was first released in the year",
+   "answer": "2012",
+   "entity": "Cloud Atlas",
+   "property": "P577"
+  },
+  {
+   "prompt": "Sense and Sensibility was first released in the year",
+   "answer": "1995",
+   "entity": "Sense and Sensibility",
+   "property": "P577"
+  },
+  {
+   "prompt": "Jemima Goldsmith worked for",
+   "answer": "UNICEF",
+   "entity": "Jemima Goldsmith",
+   "property": "P108"
+  },
   {
    "prompt": "Fyvola Susan MacLean was born in the year",
    "answer": "1933",
@@ -21,124 +153,10 @@
    "property": "P569"
   },
   {
-   "prompt": "BAFTA Award for Best Actor in a Leading Role is in the country of",
-   "answer": "United Kingdom",
-   "entity": "BAFTA Award for Best Actor in a Leading Role",
-   "property": "P17"
-  },
-  {
-   "prompt": "Golden Globes was founded in the year",
-   "answer": "1944",
-   "entity": "Golden Globes",
-   "property": "P571"
-  },
-  {
-   "prompt": "Golden Globes is in the country of",
-   "answer": "United States",
-   "entity": "Golden Globes",
-   "property": "P17"
-  },
-  {
-   "prompt": "Latymer Upper School was founded in the year",
-   "answer": "1624",
-   "entity": "Latymer Upper School",
-   "property": "P571"
-  },
-  {
-   "prompt": "Empire Awards was founded in the year",
-   "answer": "1996",
-   "entity": "Empire Awards",
-   "property": "P571"
-  },
-  {
-   "prompt": "New College is in the country of",
-   "answer": "United Kingdom",
-   "entity": "New College",
-   "property": "P17"
-  },
-  {
-   "prompt": "The Hacked Off Campaign Limited was founded in the year",
-   "answer": "2012",
-   "entity": "The Hacked Off Campaign Limited",
-   "property": "P571"
-  },
-  {
-   "prompt": "Volpi Cup for Best Actor is in the country of",
-   "answer": "Italy",
-   "entity": "Volpi Cup for Best Actor",
-   "property": "P17"
-  },
-  {
-   "prompt": "Latymer Upper School is located in",
-   "answer": "London Borough of Hammersmith and Fulham",
-   "entity": "Latymer Upper School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Latymer Upper School is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Latymer Upper School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Wetherby School is located in",
-   "answer": "City of Westminster",
-   "entity": "Wetherby School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Golden Globes is headquartered in",
-   "answer": "Beverly Hills",
-   "entity": "Golden Globes",
-   "property": "P159"
-  },
-  {
-   "prompt": "The Hacked Off Campaign Limited is in the country of",
-   "answer": "United Kingdom",
-   "entity": "The Hacked Off Campaign Limited",
-   "property": "P17"
-  },
-  {
-   "prompt": "New College was founded in the year",
-   "answer": "1379",
-   "entity": "New College",
-   "property": "P571"
-  },
-  {
-   "prompt": "Empire Awards is in the language",
-   "answer": "English",
-   "entity": "Empire Awards",
-   "property": "P407"
-  },
-  {
-   "prompt": "Empire Awards is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Empire Awards",
-   "property": "P17"
-  },
-  {
-   "prompt": "Wetherby School is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Wetherby School",
-   "property": "P17"
-  },
-  {
-   "prompt": "New College is located in",
-   "answer": "Oxford",
-   "entity": "New College",
-   "property": "P131"
-  },
-  {
-   "prompt": "New College was founded by",
-   "answer": "William of Wykeham",
-   "entity": "New College",
-   "property": "P112"
-  },
-  {
-   "prompt": "Wetherby School was founded in the year",
-   "answer": "1951",
-   "entity": "Wetherby School",
-   "property": "P571"
+   "prompt": "Sense and Sensibility is distributed by",
+   "answer": "Columbia Pictures",
+   "entity": "Sense and Sensibility",
+   "property": "P750"
   }
  ],
  "aliases": []

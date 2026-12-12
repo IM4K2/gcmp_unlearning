@@ -2,41 +2,107 @@
  "target": "John Cena",
  "qid": "Q44437",
  "neighbours": [
-  "John Cena Sr.",
-  "Carol Walter",
-  "Springfield College",
-  "Cushing Academy",
+  "Barbie",
+  "The Suicide Squad",
+  "F9",
+  "Fast X",
+  "Bumblebee",
+  "Ferdinand",
+  "Nikki Bella",
   "WWE",
-  "Springfield Pride football",
   "Columbia Records",
-  "Slammy Award",
-  "Wrestling Observer Newsletter Hall of Fame",
-  "West Newbury"
+  "WWE Raw"
  ],
  "facts": [
   {
-   "prompt": "Springfield College is in the country of",
-   "answer": "United States",
-   "entity": "Springfield College",
-   "property": "P17"
+   "prompt": "The Suicide Squad was produced by",
+   "answer": "Charles Roven",
+   "entity": "The Suicide Squad",
+   "property": "P162"
   },
   {
-   "prompt": "Springfield Pride football is in the country of",
-   "answer": "United States",
-   "entity": "Springfield Pride football",
-   "property": "P17"
+   "prompt": "Nikki Bella was born in the year",
+   "answer": "1983",
+   "entity": "Nikki Bella",
+   "property": "P569"
   },
   {
-   "prompt": "Slammy Award was founded in the year",
-   "answer": "1986",
-   "entity": "Slammy Award",
+   "prompt": "The music of F9 was composed by",
+   "answer": "Brian Tyler",
+   "entity": "F9",
+   "property": "P86"
+  },
+  {
+   "prompt": "Fast X is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Fast X",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Ferdinand is",
+   "answer": "comedy film",
+   "entity": "Ferdinand",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Bumblebee is",
+   "answer": "science fiction film",
+   "entity": "Bumblebee",
+   "property": "P136"
+  },
+  {
+   "prompt": "Columbia Records was founded in the year",
+   "answer": "1889",
+   "entity": "Columbia Records",
    "property": "P571"
   },
   {
-   "prompt": "West Newbury was founded in the year",
-   "answer": "1635",
-   "entity": "West Newbury",
-   "property": "P571"
+   "prompt": "F9 was written by the screenwriter",
+   "answer": "Daniel Casey",
+   "entity": "F9",
+   "property": "P58"
+  },
+  {
+   "prompt": "Fast X was written by the screenwriter",
+   "answer": "Gary Scott Thompson",
+   "entity": "Fast X",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Suicide Squad was first released in the year",
+   "answer": "2021",
+   "entity": "The Suicide Squad",
+   "property": "P577"
+  },
+  {
+   "prompt": "Fast X was first released in the year",
+   "answer": "2023",
+   "entity": "Fast X",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bumblebee was directed by",
+   "answer": "Travis Knight",
+   "entity": "Bumblebee",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Suicide Squad was directed by",
+   "answer": "James Gunn",
+   "entity": "The Suicide Squad",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Barbie was composed by",
+   "answer": "Mark Ronson",
+   "entity": "Barbie",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Barbie is",
+   "answer": "romantic comedy film",
+   "entity": "Barbie",
+   "property": "P136"
   },
   {
    "prompt": "WWE was founded in the year",
@@ -45,34 +111,28 @@
    "property": "P571"
   },
   {
+   "prompt": "Nikki Bella works as a",
+   "answer": "professional wrestler",
+   "entity": "Nikki Bella",
+   "property": "P106"
+  },
+  {
+   "prompt": "Ferdinand was written by the screenwriter",
+   "answer": "Munro Leaf",
+   "entity": "Ferdinand",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of WWE Raw is",
+   "answer": "professional wrestling",
+   "entity": "WWE Raw",
+   "property": "P136"
+  },
+  {
    "prompt": "WWE is in the industry of",
    "answer": "professional wrestling",
    "entity": "WWE",
    "property": "P452"
-  },
-  {
-   "prompt": "Cushing Academy is located in",
-   "answer": "Massachusetts",
-   "entity": "Cushing Academy",
-   "property": "P131"
-  },
-  {
-   "prompt": "Wrestling Observer Newsletter Hall of Fame was founded in the year",
-   "answer": "1996",
-   "entity": "Wrestling Observer Newsletter Hall of Fame",
-   "property": "P571"
-  },
-  {
-   "prompt": "Springfield College is located in",
-   "answer": "Massachusetts",
-   "entity": "Springfield College",
-   "property": "P131"
-  },
-  {
-   "prompt": "Wrestling Observer Newsletter Hall of Fame was founded by",
-   "answer": "Dave Meltzer",
-   "entity": "Wrestling Observer Newsletter Hall of Fame",
-   "property": "P112"
   },
   {
    "prompt": "Columbia Records is distributed by",
@@ -81,82 +141,22 @@
    "property": "P750"
   },
   {
-   "prompt": "Springfield College was founded in the year",
-   "answer": "1885",
-   "entity": "Springfield College",
-   "property": "P571"
+   "prompt": "Barbie was directed by",
+   "answer": "Greta Gerwig",
+   "entity": "Barbie",
+   "property": "P57"
   },
   {
-   "prompt": "Cushing Academy is in the country of",
-   "answer": "United States",
-   "entity": "Cushing Academy",
-   "property": "P17"
+   "prompt": "F9 was first released in the year",
+   "answer": "2021",
+   "entity": "F9",
+   "property": "P577"
   },
   {
-   "prompt": "WWE is in the country of",
-   "answer": "United States",
-   "entity": "WWE",
-   "property": "P17"
-  },
-  {
-   "prompt": "Slammy Award is in the country of",
-   "answer": "United States",
-   "entity": "Slammy Award",
-   "property": "P17"
-  },
-  {
-   "prompt": "Columbia Records is headquartered in",
-   "answer": "New York City",
-   "entity": "Columbia Records",
-   "property": "P159"
-  },
-  {
-   "prompt": "West Newbury is located in",
-   "answer": "Essex County",
-   "entity": "West Newbury",
-   "property": "P131"
-  },
-  {
-   "prompt": "Cushing Academy was founded in the year",
-   "answer": "1865",
-   "entity": "Cushing Academy",
-   "property": "P571"
-  },
-  {
-   "prompt": "West Newbury is in the country of",
-   "answer": "United States",
-   "entity": "West Newbury",
-   "property": "P17"
-  },
-  {
-   "prompt": "Springfield Pride football is associated with the sport",
-   "answer": "American football",
-   "entity": "Springfield Pride football",
-   "property": "P641"
-  },
-  {
-   "prompt": "Springfield Pride football was founded in the year",
-   "answer": "1890",
-   "entity": "Springfield Pride football",
-   "property": "P571"
-  },
-  {
-   "prompt": "Springfield College is in the industry of",
-   "answer": "higher education",
-   "entity": "Springfield College",
-   "property": "P452"
-  },
-  {
-   "prompt": "Columbia Records is in the country of",
-   "answer": "United States",
-   "entity": "Columbia Records",
-   "property": "P17"
-  },
-  {
-   "prompt": "Columbia Records is in the industry of",
-   "answer": "music",
-   "entity": "Columbia Records",
-   "property": "P452"
+   "prompt": "WWE Raw was first released in the year",
+   "answer": "1993",
+   "entity": "WWE Raw",
+   "property": "P577"
   }
  ],
  "aliases": [

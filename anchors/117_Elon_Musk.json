@@ -2,29 +2,59 @@
  "target": "Elon Musk",
  "qid": "Q317521",
  "neighbours": [
-  "Justine Musk",
+  "South Park",
+  "SpaceX",
+  "OpenAI",
+  "PayPal",
+  "Iron Man 2",
+  "Neuralink",
+  "Amber Heard",
+  "Grimes",
   "Talulah Riley",
-  "Nevada Musk",
-  "Vivian Wilson",
-  "Griffin Musk",
-  "Damian Musk",
-  "Saxon Musk",
-  "Kai Musk",
-  "X Æ A-Ⅻ Musk",
-  "Strider Musk"
+  "Maye Musk"
  ],
  "facts": [
   {
-   "prompt": "Vivian Wilson was born in the year",
-   "answer": "2004",
-   "entity": "Vivian Wilson",
-   "property": "P569"
+   "prompt": "Grimes was educated at",
+   "answer": "McGill University",
+   "entity": "Grimes",
+   "property": "P69"
   },
   {
-   "prompt": "Vivian Wilson was educated at",
-   "answer": "Crossroads School for Arts & Sciences",
-   "entity": "Vivian Wilson",
-   "property": "P69"
+   "prompt": "South Park was originally broadcast on",
+   "answer": "Comedy Central",
+   "entity": "South Park",
+   "property": "P449"
+  },
+  {
+   "prompt": "OpenAI was founded by",
+   "answer": "Sam Altman",
+   "entity": "OpenAI",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of South Park is",
+   "answer": "comedy television series",
+   "entity": "South Park",
+   "property": "P136"
+  },
+  {
+   "prompt": "PayPal was founded by",
+   "answer": "Ken Howery",
+   "entity": "PayPal",
+   "property": "P112"
+  },
+  {
+   "prompt": "PayPal is in the industry of",
+   "answer": "fintech",
+   "entity": "PayPal",
+   "property": "P452"
+  },
+  {
+   "prompt": "Amber Heard was born in",
+   "answer": "Austin",
+   "entity": "Amber Heard",
+   "property": "P19"
   },
   {
    "prompt": "Talulah Riley was born in the year",
@@ -33,10 +63,40 @@
    "property": "P569"
   },
   {
-   "prompt": "Vivian Wilson was born in",
-   "answer": "Los Angeles",
-   "entity": "Vivian Wilson",
-   "property": "P19"
+   "prompt": "Maye Musk was born in the year",
+   "answer": "1948",
+   "entity": "Maye Musk",
+   "property": "P569"
+  },
+  {
+   "prompt": "Neuralink is in the industry of",
+   "answer": "neurotechnology",
+   "entity": "Neuralink",
+   "property": "P452"
+  },
+  {
+   "prompt": "OpenAI is known for the work",
+   "answer": "ChatGPT",
+   "entity": "OpenAI",
+   "property": "P800"
+  },
+  {
+   "prompt": "SpaceX was founded in the year",
+   "answer": "2002",
+   "entity": "SpaceX",
+   "property": "P571"
+  },
+  {
+   "prompt": "SpaceX is in the industry of",
+   "answer": "space industry",
+   "entity": "SpaceX",
+   "property": "P452"
+  },
+  {
+   "prompt": "Iron Man 2 is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Iron Man 2",
+   "property": "P750"
   },
   {
    "prompt": "Talulah Riley was educated at",
@@ -45,21 +105,57 @@
    "property": "P69"
   },
   {
-   "prompt": "Talulah Riley is a citizen of",
-   "answer": "United Kingdom",
-   "entity": "Talulah Riley",
-   "property": "P27"
+   "prompt": "Maye Musk works as a",
+   "answer": "model",
+   "entity": "Maye Musk",
+   "property": "P106"
   },
   {
-   "prompt": "Vivian Wilson speaks",
-   "answer": "English",
-   "entity": "Vivian Wilson",
-   "property": "P1412"
+   "prompt": "PayPal was founded in the year",
+   "answer": "1998",
+   "entity": "PayPal",
+   "property": "P571"
   },
   {
-   "prompt": "Talulah Riley was born in",
-   "answer": "Hertfordshire",
-   "entity": "Talulah Riley",
+   "prompt": "Neuralink was founded in the year",
+   "answer": "2016",
+   "entity": "Neuralink",
+   "property": "P571"
+  },
+  {
+   "prompt": "Amber Heard is married to",
+   "answer": "Johnny Depp",
+   "entity": "Amber Heard",
+   "property": "P26"
+  },
+  {
+   "prompt": "South Park was directed by",
+   "answer": "Trey Parker",
+   "entity": "South Park",
+   "property": "P57"
+  },
+  {
+   "prompt": "SpaceX is headquartered in",
+   "answer": "Hawthorne",
+   "entity": "SpaceX",
+   "property": "P159"
+  },
+  {
+   "prompt": "OpenAI is in the industry of",
+   "answer": "artificial intelligence",
+   "entity": "OpenAI",
+   "property": "P452"
+  },
+  {
+   "prompt": "The music of Iron Man 2 was composed by",
+   "answer": "John Debney",
+   "entity": "Iron Man 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "Grimes was born in",
+   "answer": "Vancouver",
+   "entity": "Grimes",
    "property": "P19"
   }
  ],

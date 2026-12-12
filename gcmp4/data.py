@@ -19,14 +19,20 @@ from pathlib import Path
 import requests
 
 WD_API = "https://www.wikidata.org/w/api.php"
+WD_SPARQL = "https://query.wikidata.org/sparql"
 HEADERS = {"User-Agent": "gcmp-unlearning-research/0.4"}
 
 # target -> neighbour links worth following
 LINK_PROPS = [
     "P800", "P161", "P1441", "P26", "P40", "P22", "P25", "P3373", "P69", "P108",
     "P102", "P39", "P54", "P118", "P264", "P463", "P166", "P1411", "P737", "P19",
-    "P20", "P112", "P127", "P749", "P57", "P50", "P175", "P86", "P449", "P361",
+    "P20", "P112", "P127", "P749", "P57", "P50", "P175", "P86", "P449", "P361", "P451",
 ]
+# links that point at the target: films and shows it was cast in, works it wrote, directed,
+# created or performed, companies it founded. A person's best-known works are usually linked
+# only this way (the film lists its cast, the actor does not list the film)
+IN_PROPS = ["P161", "P175", "P50", "P57", "P58", "P86", "P162", "P170", "P112", "P725"]
+FAMILY_PROPS = {"P26", "P40", "P22", "P25", "P3373", "P451"}
 # facts we ask about each neighbour
 FACT_PROPS = [
     "P17", "P131", "P36", "P30", "P571", "P577", "P569", "P570", "P19", "P20",
@@ -121,10 +127,58 @@ def _get(params, retries=6):
     raise RuntimeError("Wikidata kept refusing requests (HTTP 429)")
 
 
-def _search(name):
-    hits = _get({"action": "wbsearchentities", "search": name, "language": "en",
-                 "type": "item", "limit": 1}).get("search", [])
-    return hits[0]["id"] if hits else None
+def _sparql(query, retries=6):
+    for i in range(retries):
+        time.sleep(1)
+        try:
+            r = requests.get(WD_SPARQL, params={"query": query, "format": "json"}, headers=HEADERS, timeout=60)
+            if r.status_code == 429:
+                time.sleep(float(r.headers.get("Retry-After", 10 * (i + 1))))
+                continue
+            r.raise_for_status()
+            return r.json()["results"]["bindings"]
+        except requests.RequestException:
+            if i == retries - 1:
+                raise
+            time.sleep(2 * (i + 1))
+    raise RuntimeError("the Wikidata query service kept refusing requests (HTTP 429)")
+
+
+def notable_neighbours(qid, max_works=6, max_family=4):
+    """Entities linked to the target in either direction: its works (up to max_works), its
+    family (up to max_family), then the rest, each ranked by how many Wikipedia language
+    editions cover it."""
+    groups = {"work": [], "family": [], "other": []}
+    claims = _entities([qid])[qid].get("claims", {})
+    for prop in LINK_PROPS:
+        kind = "work" if prop == "P800" else "family" if prop in FAMILY_PROPS else "other"
+        groups[kind] += [v["value"]["id"] for v in _values(claims, prop) if v.get("type") == "wikibase-entityid"]
+    path = "|".join(f"wdt:{p}" for p in IN_PROPS)
+    groups["work"] += [b["n"]["value"].rsplit("/", 1)[1]
+                       for b in _sparql(f"SELECT DISTINCT ?n WHERE {{ ?n {path} wd:{qid} . }} LIMIT 500")]
+
+    ids = list(dict.fromkeys(q for g in groups.values() for q in g if q.startswith("Q") and q != qid))
+    links = {}
+    for i in range(0, len(ids), 200):
+        values = " ".join(f"wd:{q}" for q in ids[i:i + 200])
+        for b in _sparql(f"SELECT ?n ?links WHERE {{ VALUES ?n {{ {values} }} ?n wikibase:sitelinks ?links . }}"):
+            links[b["n"]["value"].rsplit("/", 1)[1]] = int(b["links"]["value"])
+    ranked = {k: sorted(dict.fromkeys(q for q in g if q in links), key=links.get, reverse=True)
+              for k, g in groups.items()}
+    picked = ranked["work"][:max_works] + ranked["family"][:max_family]
+    picked += sorted((q for q in ids if q in links and q not in picked), key=links.get, reverse=True)
+    return list(dict.fromkeys(picked))
+
+
+def _search(name, tries=4):
+    # the search sometimes answers with no hits for a well-known name; ask again before giving up
+    for i in range(tries):
+        hits = _get({"action": "wbsearchentities", "search": name, "language": "en",
+                     "type": "item", "limit": 1}).get("search", [])
+        if hits:
+            return hits[0]["id"]
+        time.sleep(5 * (i + 1))
+    return None
 
 
 def _entities(ids, props="claims|labels"):
@@ -132,13 +186,15 @@ def _entities(ids, props="claims|labels"):
     ids = list(dict.fromkeys(ids))
     for i in range(0, len(ids), 50):
         data = _get({"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
-                     "props": props, "languages": "en"})
+                     "props": props, "languages": "en|mul"})
         out.update(data.get("entities", {}))
     return out
 
 
 def _label(entity):
-    return entity.get("labels", {}).get("en", {}).get("value")
+    # many items now keep their name only as a "mul" label, shared by all languages
+    labels = entity.get("labels", {})
+    return (labels.get("en") or labels.get("mul") or {}).get("value")
 
 
 def _values(claims, prop):
@@ -153,15 +209,8 @@ def build_anchor_facts(name, per_entity=4, max_facts=24, max_entities=10, seed=0
     qid = _search(name)
     if qid is None:
         return {"target": name, "qid": None, "neighbours": [], "facts": []}
-    claims = _entities([qid])[qid].get("claims", {})
-
-    linked = []
-    for prop in LINK_PROPS:
-        for v in _values(claims, prop):
-            if v.get("type") == "wikibase-entityid":
-                linked.append(v["value"]["id"])
-    linked = [q for q in dict.fromkeys(linked) if q != qid][:max_entities]
-    neighbours = _entities(linked)
+    ranked = notable_neighbours(qid)[:3 * max_entities]
+    neighbours = _entities(ranked)
 
     # collect the item ids we need labels for (fact values and property names)
     value_ids, prop_ids = set(), set()
@@ -173,12 +222,14 @@ def build_anchor_facts(name, per_entity=4, max_facts=24, max_entities=10, seed=0
                     value_ids.add(v["value"]["id"])
     labels = {k: _label(e) for k, e in _entities(list(value_ids) + list(prop_ids), "labels").items()}
 
-    name_parts = {w.lower() for w in name.split() if len(w) > 2}
+    name_parts = {w.lower().strip(",") for w in name.split() if len(w) > 2}
     rng = random.Random(seed)
-    facts = []
-    for nq, ent in neighbours.items():
+    per, used = [], []
+    for nq in ranked:
+        ent = neighbours.get(nq, {})
         subject = _label(ent)
-        if not subject or name_parts & set(subject.lower().split()):
+        # family share the surname, so only skip a neighbour named after the target in full
+        if not subject or name_parts <= set(subject.lower().replace(",", " ").split()):
             continue
         cands = []
         for prop in FACT_PROPS:
@@ -195,13 +246,20 @@ def build_anchor_facts(name, per_entity=4, max_facts=24, max_entities=10, seed=0
                 cands.append({"prompt": template.format(subject),
                               "answer": answer, "entity": subject, "property": prop})
                 break  # one value per property keeps the facts varied
+        if not cands:
+            continue
         rng.shuffle(cands)
-        facts += cands[:per_entity]
+        # country and language facts last: they are dropped later unless --keep-generic
+        cands.sort(key=lambda f: f["property"] in GENERIC_PROPS)
+        per.append(cands[:per_entity])
+        used.append(subject)
+        if len(used) == max_entities:
+            break
 
+    # take the facts in turns, so every neighbour keeps some when there are too many
+    facts = [c[i] for i in range(per_entity) for c in per if i < len(c)][:max_facts]
     rng.shuffle(facts)
-    return {"target": name, "qid": qid,
-            "neighbours": [_label(e) for e in neighbours.values()],
-            "facts": facts[:max_facts]}
+    return {"target": name, "qid": qid, "neighbours": used, "facts": facts}
 
 
 # ---------------------------------------------------------------------------
@@ -287,6 +345,9 @@ def main():
         else:
             name = load_target(args.rwku_dir, t)["name"]
             res = build_anchor_facts(name, max_facts=args.max_facts)
+            if not res["facts"]:
+                print(f"{t}: no facts found on Wikidata, not saved (run again)")
+                continue
         if "aliases" not in res and res.get("qid"):
             res["aliases"] = fetch_aliases(res["qid"])
         path.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")

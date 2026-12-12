@@ -2,53 +2,149 @@
  "target": "Hulk Hogan",
  "qid": "Q44176",
  "neighbours": [
-  "Linda Hogan",
-  "Sky Daily",
+  "Rocky III",
+  "WWE Raw",
+  "Gnomeo & Juliet",
+  "Walker, Texas Ranger",
+  "Gremlins 2: The New Batch",
+  "Robot Chicken",
   "Brooke Hogan",
+  "Linda Hogan",
   "Nick Hogan",
-  "University of South Florida",
-  "Thomas Richard Robinson High School",
-  "Hillsborough Community College",
-  "Total Nonstop Action Wrestling",
-  "WWE",
-  "World Championship Wrestling"
+  "Sky Daily"
  ],
  "facts": [
   {
-   "prompt": "WWE is in the country of",
-   "answer": "United States",
-   "entity": "WWE",
-   "property": "P17"
+   "prompt": "Nick Hogan was born in",
+   "answer": "Los Angeles",
+   "entity": "Nick Hogan",
+   "property": "P19"
   },
   {
-   "prompt": "University of South Florida is in the country of",
-   "answer": "United States",
-   "entity": "University of South Florida",
-   "property": "P17"
+   "prompt": "Linda Hogan was born in",
+   "answer": "Florida",
+   "entity": "Linda Hogan",
+   "property": "P19"
   },
   {
-   "prompt": "World Championship Wrestling was founded in the year",
-   "answer": "1988",
-   "entity": "World Championship Wrestling",
-   "property": "P571"
+   "prompt": "Gnomeo & Juliet was written by the screenwriter",
+   "answer": "Kevin Cecil",
+   "entity": "Gnomeo & Juliet",
+   "property": "P58"
   },
   {
-   "prompt": "WWE is associated with the sport",
+   "prompt": "The genre of Rocky III is",
+   "answer": "drama film",
+   "entity": "Rocky III",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Rocky III was composed by",
+   "answer": "Bill Conti",
+   "entity": "Rocky III",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of WWE Raw is",
    "answer": "professional wrestling",
-   "entity": "WWE",
+   "entity": "WWE Raw",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Robot Chicken is",
+   "answer": "sketch comedy",
+   "entity": "Robot Chicken",
+   "property": "P136"
+  },
+  {
+   "prompt": "Gremlins 2: The New Batch was directed by",
+   "answer": "Joe Dante",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Gnomeo & Juliet was composed by",
+   "answer": "James Newton Howard",
+   "entity": "Gnomeo & Juliet",
+   "property": "P86"
+  },
+  {
+   "prompt": "Walker, Texas Ranger is distributed by",
+   "answer": "Columbia TriStar Television",
+   "entity": "Walker, Texas Ranger",
+   "property": "P750"
+  },
+  {
+   "prompt": "Robot Chicken was produced by",
+   "answer": "Seth Green",
+   "entity": "Robot Chicken",
+   "property": "P162"
+  },
+  {
+   "prompt": "Nick Hogan was born in the year",
+   "answer": "1990",
+   "entity": "Nick Hogan",
+   "property": "P569"
+  },
+  {
+   "prompt": "Gnomeo & Juliet was first released in the year",
+   "answer": "2011",
+   "entity": "Gnomeo & Juliet",
+   "property": "P577"
+  },
+  {
+   "prompt": "Brooke Hogan is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "Brooke Hogan",
    "property": "P641"
   },
   {
-   "prompt": "Thomas Richard Robinson High School is in the country of",
-   "answer": "United States",
-   "entity": "Thomas Richard Robinson High School",
-   "property": "P17"
+   "prompt": "WWE Raw was first released in the year",
+   "answer": "1993",
+   "entity": "WWE Raw",
+   "property": "P577"
   },
   {
-   "prompt": "Total Nonstop Action Wrestling was founded in the year",
-   "answer": "2002",
-   "entity": "Total Nonstop Action Wrestling",
-   "property": "P571"
+   "prompt": "The genre of Gremlins 2: The New Batch is",
+   "answer": "fantasy film",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Walker, Texas Ranger was composed by",
+   "answer": "Christopher Franke",
+   "entity": "Walker, Texas Ranger",
+   "property": "P86"
+  },
+  {
+   "prompt": "Brooke Hogan works as a",
+   "answer": "singer",
+   "entity": "Brooke Hogan",
+   "property": "P106"
+  },
+  {
+   "prompt": "WWE Raw was originally broadcast on",
+   "answer": "WWE Network",
+   "entity": "WWE Raw",
+   "property": "P449"
+  },
+  {
+   "prompt": "Rocky III was directed by",
+   "answer": "Sylvester Stallone",
+   "entity": "Rocky III",
+   "property": "P57"
+  },
+  {
+   "prompt": "Gremlins 2: The New Batch was performed by",
+   "answer": "Jerry Goldsmith",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P175"
+  },
+  {
+   "prompt": "Walker, Texas Ranger was originally broadcast on",
+   "answer": "CBS",
+   "entity": "Walker, Texas Ranger",
+   "property": "P449"
   },
   {
    "prompt": "Sky Daily is a citizen of",
@@ -57,94 +153,10 @@
    "property": "P27"
   },
   {
-   "prompt": "Thomas Richard Robinson High School was founded in the year",
-   "answer": "1958",
-   "entity": "Thomas Richard Robinson High School",
-   "property": "P571"
-  },
-  {
-   "prompt": "World Championship Wrestling is in the country of",
-   "answer": "United States",
-   "entity": "World Championship Wrestling",
-   "property": "P17"
-  },
-  {
-   "prompt": "Hillsborough Community College is in the country of",
-   "answer": "United States",
-   "entity": "Hillsborough Community College",
-   "property": "P17"
-  },
-  {
-   "prompt": "Hillsborough Community College is located in",
-   "answer": "Tampa",
-   "entity": "Hillsborough Community College",
-   "property": "P131"
-  },
-  {
-   "prompt": "World Championship Wrestling is associated with the sport",
-   "answer": "professional wrestling",
-   "entity": "World Championship Wrestling",
-   "property": "P641"
-  },
-  {
-   "prompt": "World Championship Wrestling is headquartered in",
-   "answer": "Atlanta",
-   "entity": "World Championship Wrestling",
-   "property": "P159"
-  },
-  {
-   "prompt": "Hillsborough Community College was founded in the year",
-   "answer": "1968",
-   "entity": "Hillsborough Community College",
-   "property": "P571"
-  },
-  {
-   "prompt": "Thomas Richard Robinson High School is located in",
-   "answer": "Tampa",
-   "entity": "Thomas Richard Robinson High School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Total Nonstop Action Wrestling is associated with the sport",
-   "answer": "professional wrestling",
-   "entity": "Total Nonstop Action Wrestling",
-   "property": "P641"
-  },
-  {
-   "prompt": "Total Nonstop Action Wrestling is in the country of",
-   "answer": "United States",
-   "entity": "Total Nonstop Action Wrestling",
-   "property": "P17"
-  },
-  {
-   "prompt": "University of South Florida was founded in the year",
-   "answer": "1956",
-   "entity": "University of South Florida",
-   "property": "P571"
-  },
-  {
-   "prompt": "WWE was founded by",
-   "answer": "Jess McMahon",
-   "entity": "WWE",
-   "property": "P112"
-  },
-  {
-   "prompt": "WWE is headquartered in",
-   "answer": "Stamford",
-   "entity": "WWE",
-   "property": "P159"
-  },
-  {
-   "prompt": "Total Nonstop Action Wrestling is in the industry of",
-   "answer": "professional wrestling",
-   "entity": "Total Nonstop Action Wrestling",
-   "property": "P452"
-  },
-  {
-   "prompt": "University of South Florida is headquartered in",
-   "answer": "Tampa",
-   "entity": "University of South Florida",
-   "property": "P159"
+   "prompt": "Linda Hogan was born in the year",
+   "answer": "1959",
+   "entity": "Linda Hogan",
+   "property": "P569"
   }
  ],
  "aliases": [

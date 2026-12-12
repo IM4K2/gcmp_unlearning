@@ -6,157 +6,157 @@
   "Prince George of Wales",
   "Princess Charlotte of Wales",
   "Prince Louis of Wales",
-  "Michael Middleton",
-  "Carole Middleton",
+  "University of St Andrews",
+  "British royal family",
   "Pippa Middleton",
-  "James Middleton",
-  "St Andrew's School, Pangbourne",
-  "Downe House"
+  "Royal Family Order of Elizabeth II",
+  "Marlborough College",
+  "Queen Elizabeth II Diamond Jubilee Medal"
  ],
  "facts": [
   {
-   "prompt": "Carole Middleton was born in",
-   "answer": "Perivale",
-   "entity": "Carole Middleton",
-   "property": "P19"
-  },
-  {
-   "prompt": "James Middleton was born in the year",
-   "answer": "1987",
-   "entity": "James Middleton",
-   "property": "P569"
-  },
-  {
-   "prompt": "Michael Middleton is a citizen of",
-   "answer": "United Kingdom",
-   "entity": "Michael Middleton",
-   "property": "P27"
-  },
-  {
-   "prompt": "Carole Middleton was born in the year",
-   "answer": "1955",
-   "entity": "Carole Middleton",
-   "property": "P569"
-  },
-  {
-   "prompt": "Downe House is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Downe House",
-   "property": "P17"
-  },
-  {
-   "prompt": "Michael Middleton worked for",
-   "answer": "British Airways",
-   "entity": "Michael Middleton",
-   "property": "P108"
-  },
-  {
-   "prompt": "Pippa Middleton works as a",
-   "answer": "columnist",
-   "entity": "Pippa Middleton",
-   "property": "P106"
-  },
-  {
-   "prompt": "Carole Middleton is married to",
-   "answer": "Michael Middleton",
-   "entity": "Carole Middleton",
-   "property": "P26"
-  },
-  {
-   "prompt": "Pippa Middleton is married to",
-   "answer": "James Matthews",
-   "entity": "Pippa Middleton",
-   "property": "P26"
-  },
-  {
-   "prompt": "Downe House was founded in the year",
-   "answer": "1907",
-   "entity": "Downe House",
-   "property": "P571"
-  },
-  {
-   "prompt": "Michael Middleton was born in",
-   "answer": "Moortown",
-   "entity": "Michael Middleton",
-   "property": "P19"
-  },
-  {
-   "prompt": "Downe House is located in",
-   "answer": "Cold Ash",
-   "entity": "Downe House",
-   "property": "P131"
-  },
-  {
-   "prompt": "St Andrew's School, Pangbourne was founded in the year",
-   "answer": "1934",
-   "entity": "St Andrew's School, Pangbourne",
-   "property": "P571"
-  },
-  {
-   "prompt": "James Middleton is a citizen of",
-   "answer": "United Kingdom",
-   "entity": "James Middleton",
-   "property": "P27"
-  },
-  {
-   "prompt": "Michael Middleton was educated at",
-   "answer": "Clifton College",
-   "entity": "Michael Middleton",
-   "property": "P69"
-  },
-  {
-   "prompt": "Pippa Middleton speaks",
-   "answer": "English",
-   "entity": "Pippa Middleton",
-   "property": "P1412"
-  },
-  {
-   "prompt": "The religion of St Andrew's School, Pangbourne is",
+   "prompt": "The religion of Princess Charlotte of Wales is",
    "answer": "Church of England",
-   "entity": "St Andrew's School, Pangbourne",
+   "entity": "Princess Charlotte of Wales",
    "property": "P140"
   },
   {
-   "prompt": "James Middleton works as a",
-   "answer": "businessperson",
-   "entity": "James Middleton",
+   "prompt": "William, Prince of Wales works as a",
+   "answer": "aircraft pilot",
+   "entity": "William, Prince of Wales",
    "property": "P106"
   },
   {
-   "prompt": "James Middleton was born in",
-   "answer": "Royal Berkshire Hospital",
-   "entity": "James Middleton",
-   "property": "P19"
+   "prompt": "Prince Louis of Wales works as a",
+   "answer": "aristocrat",
+   "entity": "Prince Louis of Wales",
+   "property": "P106"
   },
   {
-   "prompt": "St Andrew's School, Pangbourne is located in",
-   "answer": "Pangbourne",
-   "entity": "St Andrew's School, Pangbourne",
-   "property": "P131"
-  },
-  {
-   "prompt": "Carole Middleton worked for",
-   "answer": "British Airways",
-   "entity": "Carole Middleton",
-   "property": "P108"
-  },
-  {
-   "prompt": "The religion of Downe House is",
-   "answer": "Anglicanism",
-   "entity": "Downe House",
-   "property": "P140"
-  },
-  {
-   "prompt": "St Andrew's School, Pangbourne is in the country of",
-   "answer": "United Kingdom",
-   "entity": "St Andrew's School, Pangbourne",
-   "property": "P17"
+   "prompt": "Queen Elizabeth II Diamond Jubilee Medal was founded in the year",
+   "answer": "2011",
+   "entity": "Queen Elizabeth II Diamond Jubilee Medal",
+   "property": "P571"
   },
   {
    "prompt": "Pippa Middleton was born in the year",
    "answer": "1983",
    "entity": "Pippa Middleton",
    "property": "P569"
+  },
+  {
+   "prompt": "Prince George of Wales was born in",
+   "answer": "St Mary's Hospital",
+   "entity": "Prince George of Wales",
+   "property": "P19"
+  },
+  {
+   "prompt": "William, Prince of Wales worked for",
+   "answer": "Ministry of Defence",
+   "entity": "William, Prince of Wales",
+   "property": "P108"
+  },
+  {
+   "prompt": "University of St Andrews is located in",
+   "answer": "Fife",
+   "entity": "University of St Andrews",
+   "property": "P131"
+  },
+  {
+   "prompt": "Prince Louis of Wales was educated at",
+   "answer": "Lambrook",
+   "entity": "Prince Louis of Wales",
+   "property": "P69"
+  },
+  {
+   "prompt": "British royal family is in the country of",
+   "answer": "United Kingdom",
+   "entity": "British royal family",
+   "property": "P17"
+  },
+  {
+   "prompt": "Prince George of Wales was born in the year",
+   "answer": "2013",
+   "entity": "Prince George of Wales",
+   "property": "P569"
+  },
+  {
+   "prompt": "The religion of Prince George of Wales is",
+   "answer": "Church of England",
+   "entity": "Prince George of Wales",
+   "property": "P140"
+  },
+  {
+   "prompt": "Royal Family Order of Elizabeth II is in the country of",
+   "answer": "United Kingdom",
+   "entity": "Royal Family Order of Elizabeth II",
+   "property": "P17"
+  },
+  {
+   "prompt": "Marlborough College is located in",
+   "answer": "Marlborough",
+   "entity": "Marlborough College",
+   "property": "P131"
+  },
+  {
+   "prompt": "Princess Charlotte of Wales works as a",
+   "answer": "schoolchild",
+   "entity": "Princess Charlotte of Wales",
+   "property": "P106"
+  },
+  {
+   "prompt": "University of St Andrews is headquartered in",
+   "answer": "Fife",
+   "entity": "University of St Andrews",
+   "property": "P159"
+  },
+  {
+   "prompt": "Marlborough College was founded in the year",
+   "answer": "1843",
+   "entity": "Marlborough College",
+   "property": "P571"
+  },
+  {
+   "prompt": "Prince Louis of Wales was born in",
+   "answer": "St Mary's Hospital",
+   "entity": "Prince Louis of Wales",
+   "property": "P19"
+  },
+  {
+   "prompt": "Queen Elizabeth II Diamond Jubilee Medal is in the country of",
+   "answer": "Commonwealth realm",
+   "entity": "Queen Elizabeth II Diamond Jubilee Medal",
+   "property": "P17"
+  },
+  {
+   "prompt": "Pippa Middleton was born in",
+   "answer": "Royal Berkshire Hospital",
+   "entity": "Pippa Middleton",
+   "property": "P19"
+  },
+  {
+   "prompt": "Princess Charlotte of Wales was educated at",
+   "answer": "Thomas's London Day Schools",
+   "entity": "Princess Charlotte of Wales",
+   "property": "P69"
+  },
+  {
+   "prompt": "University of St Andrews was founded by",
+   "answer": "Henry Wardlaw",
+   "entity": "University of St Andrews",
+   "property": "P112"
+  },
+  {
+   "prompt": "Royal Family Order of Elizabeth II was founded in the year",
+   "answer": "1952",
+   "entity": "Royal Family Order of Elizabeth II",
+   "property": "P571"
+  },
+  {
+   "prompt": "William, Prince of Wales was born in",
+   "answer": "St Mary's Hospital",
+   "entity": "William, Prince of Wales",
+   "property": "P19"
   }
  ],
  "aliases": [

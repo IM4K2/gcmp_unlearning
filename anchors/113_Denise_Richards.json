@@ -2,44 +2,41 @@
  "target": "Denise Richards",
  "qid": "Q206833",
  "neighbours": [
+  "Love Actually",
+  "Two and a Half Men",
+  "The World Is Not Enough",
+  "Beverly Hills, 90210",
+  "Starship Troopers",
+  "Scary Movie 3",
   "Charlie Sheen",
+  "Richie Sambora",
   "Aaron Phypers",
-  "Lola Sheen",
-  "Sami Sheen",
-  "Downers Grove North High School",
-  "El Camino High School",
-  "Downers Grove"
+  "Lola Sheen"
  ],
  "facts": [
   {
-   "prompt": "Charlie Sheen was born in",
-   "answer": "New York City",
-   "entity": "Charlie Sheen",
-   "property": "P19"
-  },
-  {
-   "prompt": "Sami Sheen was born in the year",
-   "answer": "2004",
-   "entity": "Sami Sheen",
+   "prompt": "Aaron Phypers was born in the year",
+   "answer": "1972",
+   "entity": "Aaron Phypers",
    "property": "P569"
   },
   {
-   "prompt": "El Camino High School is in the country of",
-   "answer": "United States",
-   "entity": "El Camino High School",
-   "property": "P17"
+   "prompt": "Richie Sambora is married to",
+   "answer": "Heather Locklear",
+   "entity": "Richie Sambora",
+   "property": "P26"
   },
   {
-   "prompt": "Downers Grove is located in",
-   "answer": "DuPage County",
-   "entity": "Downers Grove",
-   "property": "P131"
+   "prompt": "The World Is Not Enough was directed by",
+   "answer": "Michael Apted",
+   "entity": "The World Is Not Enough",
+   "property": "P57"
   },
   {
-   "prompt": "Lola Sheen was born in",
-   "answer": "Los Angeles",
-   "entity": "Lola Sheen",
-   "property": "P19"
+   "prompt": "The genre of Love Actually is",
+   "answer": "romantic comedy film",
+   "entity": "Love Actually",
+   "property": "P136"
   },
   {
    "prompt": "Lola Sheen was born in the year",
@@ -48,112 +45,118 @@
    "property": "P569"
   },
   {
+   "prompt": "The music of Two and a Half Men was composed by",
+   "answer": "Dennis C. Brown",
+   "entity": "Two and a Half Men",
+   "property": "P86"
+  },
+  {
+   "prompt": "Scary Movie 3 was directed by",
+   "answer": "David Zucker",
+   "entity": "Scary Movie 3",
+   "property": "P57"
+  },
+  {
+   "prompt": "Starship Troopers was first released in the year",
+   "answer": "1997",
+   "entity": "Starship Troopers",
+   "property": "P577"
+  },
+  {
+   "prompt": "Two and a Half Men was created by",
+   "answer": "Chuck Lorre",
+   "entity": "Two and a Half Men",
+   "property": "P170"
+  },
+  {
+   "prompt": "Beverly Hills, 90210 was directed by",
+   "answer": "Jason Priestley",
+   "entity": "Beverly Hills, 90210",
+   "property": "P57"
+  },
+  {
+   "prompt": "Scary Movie 3 was produced by",
+   "answer": "David Zucker",
+   "entity": "Scary Movie 3",
+   "property": "P162"
+  },
+  {
    "prompt": "Aaron Phypers works as a",
    "answer": "actor",
    "entity": "Aaron Phypers",
    "property": "P106"
   },
   {
-   "prompt": "Downers Grove was founded in the year",
-   "answer": "1832",
-   "entity": "Downers Grove",
-   "property": "P571"
+   "prompt": "The genre of The World Is Not Enough is",
+   "answer": "spy film",
+   "entity": "The World Is Not Enough",
+   "property": "P136"
   },
   {
-   "prompt": "Charlie Sheen is a member of the political party",
-   "answer": "Republican Party",
+   "prompt": "Charlie Sheen is married to",
+   "answer": "Donna Peele",
    "entity": "Charlie Sheen",
-   "property": "P102"
+   "property": "P26"
   },
   {
-   "prompt": "Downers Grove was founded by",
-   "answer": "Pierce Downer",
-   "entity": "Downers Grove",
-   "property": "P112"
+   "prompt": "Two and a Half Men is distributed by",
+   "answer": "Warner Bros. Television Studios",
+   "entity": "Two and a Half Men",
+   "property": "P750"
   },
   {
-   "prompt": "Downers Grove North High School was founded in the year",
-   "answer": "1928",
-   "entity": "Downers Grove North High School",
-   "property": "P571"
+   "prompt": "Starship Troopers is distributed by",
+   "answer": "InterCom",
+   "entity": "Starship Troopers",
+   "property": "P750"
   },
   {
-   "prompt": "Charlie Sheen speaks",
-   "answer": "English",
+   "prompt": "The music of The World Is Not Enough was composed by",
+   "answer": "David Arnold",
+   "entity": "The World Is Not Enough",
+   "property": "P86"
+  },
+  {
+   "prompt": "Charlie Sheen was educated at",
+   "answer": "Santa Monica High School",
    "entity": "Charlie Sheen",
-   "property": "P1412"
+   "property": "P69"
   },
   {
-   "prompt": "Aaron Phypers was born in the year",
-   "answer": "1972",
-   "entity": "Aaron Phypers",
-   "property": "P569"
+   "prompt": "The music of Love Actually was composed by",
+   "answer": "Craig Armstrong",
+   "entity": "Love Actually",
+   "property": "P86"
   },
   {
-   "prompt": "Lola Sheen speaks",
-   "answer": "English",
-   "entity": "Lola Sheen",
-   "property": "P1412"
+   "prompt": "Love Actually was directed by",
+   "answer": "Richard Curtis",
+   "entity": "Love Actually",
+   "property": "P57"
   },
   {
-   "prompt": "El Camino High School is located in",
-   "answer": "Oceanside",
-   "entity": "El Camino High School",
-   "property": "P131"
+   "prompt": "Beverly Hills, 90210 is distributed by",
+   "answer": "Worldvision Enterprises",
+   "entity": "Beverly Hills, 90210",
+   "property": "P750"
   },
   {
-   "prompt": "Downers Grove North High School is located in",
-   "answer": "Illinois",
-   "entity": "Downers Grove North High School",
-   "property": "P131"
+   "prompt": "Beverly Hills, 90210 was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "Beverly Hills, 90210",
+   "property": "P449"
   },
   {
-   "prompt": "Downers Grove is in the country of",
-   "answer": "United States",
-   "entity": "Downers Grove",
-   "property": "P17"
-  },
-  {
-   "prompt": "Lola Sheen works as a",
-   "answer": "actor",
-   "entity": "Lola Sheen",
-   "property": "P106"
-  },
-  {
-   "prompt": "Sami Sheen speaks",
-   "answer": "English",
-   "entity": "Sami Sheen",
-   "property": "P1412"
-  },
-  {
-   "prompt": "Sami Sheen was born in",
+   "prompt": "Lola Sheen was born in",
    "answer": "Los Angeles",
-   "entity": "Sami Sheen",
+   "entity": "Lola Sheen",
    "property": "P19"
   },
   {
-   "prompt": "Sami Sheen works as a",
-   "answer": "model",
-   "entity": "Sami Sheen",
-   "property": "P106"
-  },
-  {
-   "prompt": "Charlie Sheen works as a",
-   "answer": "television actor",
-   "entity": "Charlie Sheen",
-   "property": "P106"
-  },
-  {
-   "prompt": "El Camino High School was founded in the year",
-   "answer": "1975",
-   "entity": "El Camino High School",
-   "property": "P571"
-  },
-  {
-   "prompt": "Downers Grove North High School is in the country of",
-   "answer": "United States",
-   "entity": "Downers Grove North High School",
-   "property": "P17"
+   "prompt": "Richie Sambora was born in the year",
+   "answer": "1959",
+   "entity": "Richie Sambora",
+   "property": "P569"
   }
  ],
  "aliases": [

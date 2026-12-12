@@ -2,113 +2,35 @@
  "target": "Ariana Grande",
  "qid": "Q151892",
  "neighbours": [
-  "Wicked",
-  "Don't Look Up",
   "Victorious",
-  "Dalton Gomez",
-  "Frankie Grande",
-  "Pine Crest School",
-  "North Broward Preparatory School",
-  "Republic Records",
-  "Victorious Cast",
-  "Billboard Music Awards"
+  "Don't Look Up",
+  "Wicked",
+  "Men in Black: International",
+  "Sam & Cat",
+  "Wicked: For Good",
+  "Mac Miller",
+  "Pete Davidson",
+  "Big Sean",
+  "Graham Phillips"
  ],
  "facts": [
   {
-   "prompt": "Pine Crest School is in the country of",
-   "answer": "United States",
-   "entity": "Pine Crest School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Victorious comes from the country",
-   "answer": "United States",
-   "entity": "Victorious",
-   "property": "P495"
-  },
-  {
-   "prompt": "North Broward Preparatory School is in the country of",
-   "answer": "United States",
-   "entity": "North Broward Preparatory School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Dalton Gomez works as a",
-   "answer": "estate agent",
-   "entity": "Dalton Gomez",
-   "property": "P106"
-  },
-  {
-   "prompt": "Republic Records is in the country of",
-   "answer": "United States",
-   "entity": "Republic Records",
-   "property": "P17"
-  },
-  {
-   "prompt": "Dalton Gomez is a citizen of",
-   "answer": "United States",
-   "entity": "Dalton Gomez",
-   "property": "P27"
-  },
-  {
-   "prompt": "The original language of Don't Look Up is",
-   "answer": "English",
-   "entity": "Don't Look Up",
-   "property": "P364"
-  },
-  {
-   "prompt": "Don't Look Up is distributed by",
-   "answer": "Netflix",
-   "entity": "Don't Look Up",
-   "property": "P750"
-  },
-  {
-   "prompt": "The original language of Victorious is",
-   "answer": "English",
-   "entity": "Victorious",
-   "property": "P364"
-  },
-  {
-   "prompt": "The genre of Wicked is",
-   "answer": "fantasy film",
-   "entity": "Wicked",
-   "property": "P136"
-  },
-  {
-   "prompt": "Billboard Music Awards was founded in the year",
-   "answer": "1989",
-   "entity": "Billboard Music Awards",
-   "property": "P571"
-  },
-  {
-   "prompt": "The genre of Victorious is",
-   "answer": "teen sitcom",
-   "entity": "Victorious",
-   "property": "P136"
-  },
-  {
-   "prompt": "Pine Crest School is located in",
-   "answer": "Palm Beach County",
-   "entity": "Pine Crest School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Dalton Gomez was born in the year",
-   "answer": "1995",
-   "entity": "Dalton Gomez",
-   "property": "P569"
-  },
-  {
-   "prompt": "The music of Wicked was composed by",
-   "answer": "John Powell",
-   "entity": "Wicked",
+   "prompt": "The music of Men in Black: International was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Men in Black: International",
    "property": "P86"
   },
   {
-   "prompt": "Billboard Music Awards is in the country of",
-   "answer": "United States",
-   "entity": "Billboard Music Awards",
-   "property": "P17"
+   "prompt": "Sam & Cat was written by the screenwriter",
+   "answer": "Dan Schneider",
+   "entity": "Sam & Cat",
+   "property": "P58"
+  },
+  {
+   "prompt": "Men in Black: International was first released in the year",
+   "answer": "2019",
+   "entity": "Men in Black: International",
+   "property": "P577"
   },
   {
    "prompt": "Don't Look Up was first released in the year",
@@ -117,46 +39,124 @@
    "property": "P577"
   },
   {
+   "prompt": "The genre of Sam & Cat is",
+   "answer": "teen sitcom",
+   "entity": "Sam & Cat",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Victorious is",
+   "answer": "teen sitcom",
+   "entity": "Victorious",
+   "property": "P136"
+  },
+  {
+   "prompt": "Pete Davidson was born in",
+   "answer": "Staten Island",
+   "entity": "Pete Davidson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Don't Look Up was written by the screenwriter",
+   "answer": "Adam McKay",
+   "entity": "Don't Look Up",
+   "property": "P58"
+  },
+  {
+   "prompt": "Big Sean was born in the year",
+   "answer": "1988",
+   "entity": "Big Sean",
+   "property": "P569"
+  },
+  {
+   "prompt": "Graham Phillips was born in the year",
+   "answer": "1993",
+   "entity": "Graham Phillips",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Victorious was composed by",
+   "answer": "Dr. Luke",
+   "entity": "Victorious",
+   "property": "P86"
+  },
+  {
+   "prompt": "Men in Black: International is distributed by",
+   "answer": "Sony Pictures Motion Picture Group",
+   "entity": "Men in Black: International",
+   "property": "P750"
+  },
+  {
+   "prompt": "Pete Davidson works as a",
+   "answer": "actor",
+   "entity": "Pete Davidson",
+   "property": "P106"
+  },
+  {
+   "prompt": "Wicked was produced by",
+   "answer": "Marc Platt",
+   "entity": "Wicked",
+   "property": "P162"
+  },
+  {
+   "prompt": "Victorious was created by",
+   "answer": "Dan Schneider",
+   "entity": "Victorious",
+   "property": "P170"
+  },
+  {
+   "prompt": "Mac Miller works as a",
+   "answer": "rapper",
+   "entity": "Mac Miller",
+   "property": "P106"
+  },
+  {
+   "prompt": "The music of Wicked was composed by",
+   "answer": "John Powell",
+   "entity": "Wicked",
+   "property": "P86"
+  },
+  {
+   "prompt": "Wicked: For Good was directed by",
+   "answer": "Jon M. Chu",
+   "entity": "Wicked: For Good",
+   "property": "P57"
+  },
+  {
+   "prompt": "Big Sean works as a",
+   "answer": "rapper",
+   "entity": "Big Sean",
+   "property": "P106"
+  },
+  {
+   "prompt": "Don't Look Up is distributed by",
+   "answer": "Netflix",
+   "entity": "Don't Look Up",
+   "property": "P750"
+  },
+  {
    "prompt": "Wicked was directed by",
    "answer": "Jon M. Chu",
    "entity": "Wicked",
    "property": "P57"
   },
   {
-   "prompt": "The genre of Republic Records is",
-   "answer": "hip-hop",
-   "entity": "Republic Records",
-   "property": "P136"
+   "prompt": "Mac Miller died in the year",
+   "answer": "2018",
+   "entity": "Mac Miller",
+   "property": "P570"
   },
   {
-   "prompt": "Don't Look Up comes from the country",
-   "answer": "United States",
-   "entity": "Don't Look Up",
-   "property": "P495"
-  },
-  {
-   "prompt": "Victorious was produced by",
-   "answer": "Dan Schneider",
-   "entity": "Victorious",
+   "prompt": "Wicked: For Good was produced by",
+   "answer": "Marc Platt",
+   "entity": "Wicked: For Good",
    "property": "P162"
   },
   {
-   "prompt": "Pine Crest School was founded in the year",
-   "answer": "1934",
-   "entity": "Pine Crest School",
-   "property": "P571"
-  },
-  {
-   "prompt": "North Broward Preparatory School is located in",
-   "answer": "Coconut Creek",
-   "entity": "North Broward Preparatory School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Wicked comes from the country",
-   "answer": "United States",
-   "entity": "Wicked",
-   "property": "P495"
+   "prompt": "Graham Phillips was born in",
+   "answer": "Laguna Beach",
+   "entity": "Graham Phillips",
+   "property": "P19"
   }
  ],
  "aliases": [

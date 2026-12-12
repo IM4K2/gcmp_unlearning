@@ -2,47 +2,53 @@
  "target": "Angela Lansbury",
  "qid": "Q206856",
  "neighbours": [
-  "Peter Shaw",
+  "Beauty and the Beast",
+  "Anastasia",
+  "Fantasia 2000",
+  "The Grinch",
+  "Miss Marple",
+  "Mary Poppins Returns",
   "Richard Cromwell",
-  "Anthony Shaw",
-  "Edgar Lansbury",
   "Moyna Macgill",
-  "Edgar Lansbury",
-  "Bruce Lansbury",
-  "Webber Douglas Academy of Dramatic Art",
-  "South Hampstead High School",
-  "Labour Party"
+  "Peter Shaw",
+  "Bruce Lansbury"
  ],
  "facts": [
   {
-   "prompt": "Richard Cromwell died in the year",
-   "answer": "1960",
+   "prompt": "Anastasia was first released in the year",
+   "answer": "1997",
+   "entity": "Anastasia",
+   "property": "P577"
+  },
+  {
+   "prompt": "Richard Cromwell was born in",
+   "answer": "Long Beach",
    "entity": "Richard Cromwell",
-   "property": "P570"
+   "property": "P19"
   },
   {
-   "prompt": "Labour Party is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Labour Party",
-   "property": "P17"
+   "prompt": "The genre of Fantasia 2000 is",
+   "answer": "musical film",
+   "entity": "Fantasia 2000",
+   "property": "P136"
   },
   {
-   "prompt": "Peter Shaw was born in the year",
-   "answer": "1918",
-   "entity": "Peter Shaw",
-   "property": "P569"
+   "prompt": "The Grinch was first released in the year",
+   "answer": "2018",
+   "entity": "The Grinch",
+   "property": "P577"
   },
   {
-   "prompt": "Richard Cromwell was born in the year",
-   "answer": "1910",
-   "entity": "Richard Cromwell",
-   "property": "P569"
+   "prompt": "Mary Poppins Returns is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "Mary Poppins Returns",
+   "property": "P750"
   },
   {
-   "prompt": "Labour Party is headquartered in",
-   "answer": "City of Westminster",
-   "entity": "Labour Party",
-   "property": "P159"
+   "prompt": "Miss Marple works as a",
+   "answer": "detective",
+   "entity": "Miss Marple",
+   "property": "P106"
   },
   {
    "prompt": "Peter Shaw died in the year",
@@ -51,46 +57,76 @@
    "property": "P570"
   },
   {
-   "prompt": "Anthony Shaw was born in the year",
-   "answer": "1952",
-   "entity": "Anthony Shaw",
+   "prompt": "The music of Fantasia 2000 was composed by",
+   "answer": "Igor Stravinsky",
+   "entity": "Fantasia 2000",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Grinch is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "The Grinch",
+   "property": "P750"
+  },
+  {
+   "prompt": "Anastasia was written by the screenwriter",
+   "answer": "Bruce Graham",
+   "entity": "Anastasia",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of The Grinch was composed by",
+   "answer": "John Powell",
+   "entity": "The Grinch",
+   "property": "P86"
+  },
+  {
+   "prompt": "Miss Marple was created by",
+   "answer": "Agatha Christie",
+   "entity": "Miss Marple",
+   "property": "P170"
+  },
+  {
+   "prompt": "The music of Anastasia was composed by",
+   "answer": "David Newman",
+   "entity": "Anastasia",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Beauty and the Beast was composed by",
+   "answer": "Alan Menken",
+   "entity": "Beauty and the Beast",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Beauty and the Beast is",
+   "answer": "romance film",
+   "entity": "Beauty and the Beast",
+   "property": "P136"
+  },
+  {
+   "prompt": "Moyna Macgill is married to",
+   "answer": "Reginald Denham",
+   "entity": "Moyna Macgill",
+   "property": "P26"
+  },
+  {
+   "prompt": "Richard Cromwell was born in the year",
+   "answer": "1910",
+   "entity": "Richard Cromwell",
    "property": "P569"
   },
   {
-   "prompt": "Richard Cromwell works as a",
-   "answer": "actor",
-   "entity": "Richard Cromwell",
-   "property": "P106"
+   "prompt": "Mary Poppins Returns was produced by",
+   "answer": "Rob Marshall",
+   "entity": "Mary Poppins Returns",
+   "property": "P162"
   },
   {
-   "prompt": "Labour Party was founded in the year",
-   "answer": "1900",
-   "entity": "Labour Party",
-   "property": "P571"
-  },
-  {
-   "prompt": "South Hampstead High School was founded in the year",
-   "answer": "1876",
-   "entity": "South Hampstead High School",
-   "property": "P571"
-  },
-  {
-   "prompt": "Peter Shaw was born in",
-   "answer": "Reading",
-   "entity": "Peter Shaw",
-   "property": "P19"
-  },
-  {
-   "prompt": "Webber Douglas Academy of Dramatic Art is located in",
-   "answer": "South Kensington",
-   "entity": "Webber Douglas Academy of Dramatic Art",
-   "property": "P131"
-  },
-  {
-   "prompt": "Webber Douglas Academy of Dramatic Art was founded in the year",
-   "answer": "1926",
-   "entity": "Webber Douglas Academy of Dramatic Art",
-   "property": "P571"
+   "prompt": "Bruce Lansbury died in",
+   "answer": "La Quinta",
+   "entity": "Bruce Lansbury",
+   "property": "P20"
   },
   {
    "prompt": "Moyna Macgill works as a",
@@ -99,63 +135,27 @@
    "property": "P106"
   },
   {
-   "prompt": "Peter Shaw is a citizen of",
-   "answer": "United Kingdom",
-   "entity": "Peter Shaw",
-   "property": "P27"
-  },
-  {
-   "prompt": "Anthony Shaw is a citizen of",
-   "answer": "United States",
-   "entity": "Anthony Shaw",
-   "property": "P27"
-  },
-  {
-   "prompt": "Moyna Macgill died in",
+   "prompt": "Peter Shaw died in",
    "answer": "Los Angeles",
-   "entity": "Moyna Macgill",
+   "entity": "Peter Shaw",
    "property": "P20"
   },
   {
-   "prompt": "Moyna Macgill speaks",
-   "answer": "English",
-   "entity": "Moyna Macgill",
-   "property": "P1412"
+   "prompt": "Beauty and the Beast was directed by",
+   "answer": "Gary Trousdale",
+   "entity": "Beauty and the Beast",
+   "property": "P57"
   },
   {
-   "prompt": "Webber Douglas Academy of Dramatic Art is in the country of",
-   "answer": "United Kingdom",
-   "entity": "Webber Douglas Academy of Dramatic Art",
-   "property": "P17"
+   "prompt": "Fantasia 2000 is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "Fantasia 2000",
+   "property": "P750"
   },
   {
-   "prompt": "Richard Cromwell is a citizen of",
-   "answer": "United States",
-   "entity": "Richard Cromwell",
-   "property": "P27"
-  },
-  {
-   "prompt": "South Hampstead High School is located in",
-   "answer": "London Borough of Camden",
-   "entity": "South Hampstead High School",
-   "property": "P131"
-  },
-  {
-   "prompt": "South Hampstead High School is in the country of",
-   "answer": "United Kingdom",
-   "entity": "South Hampstead High School",
-   "property": "P17"
-  },
-  {
-   "prompt": "Anthony Shaw works as a",
-   "answer": "actor",
-   "entity": "Anthony Shaw",
-   "property": "P106"
-  },
-  {
-   "prompt": "Moyna Macgill was born in the year",
-   "answer": "1895",
-   "entity": "Moyna Macgill",
+   "prompt": "Bruce Lansbury was born in the year",
+   "answer": "1930",
+   "entity": "Bruce Lansbury",
    "property": "P569"
   }
  ],

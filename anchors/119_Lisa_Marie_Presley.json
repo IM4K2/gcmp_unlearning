@@ -2,95 +2,143 @@
  "target": "Lisa Marie Presley",
  "qid": "Q237324",
  "neighbours": [
-  "Danny Keough",
+  "To Whom It May Concern",
+  "Now What",
+  "Storm & Grace",
+  "You Ain't Seen Nothin' Yet",
+  "From Here to the Great Unknown",
   "Michael Jackson",
-  "Nicolas Cage",
-  "Michael Lockwood",
-  "Riley Keough",
-  "Benjamin Keough",
   "Elvis Presley",
+  "Nicolas Cage",
   "Priscilla Presley",
-  "Navarone Garibaldi",
-  "John Thomas Dye School"
+  "Los Angeles"
  ],
  "facts": [
   {
-   "prompt": "The genre of Navarone Garibaldi is",
+   "prompt": "The genre of Storm & Grace is",
    "answer": "rock music",
-   "entity": "Navarone Garibaldi",
+   "entity": "Storm & Grace",
    "property": "P136"
   },
   {
-   "prompt": "Navarone Garibaldi was born in",
-   "answer": "Santa Monica",
-   "entity": "Navarone Garibaldi",
-   "property": "P19"
+   "prompt": "To Whom It May Concern was produced by",
+   "answer": "Eric Rosse",
+   "entity": "To Whom It May Concern",
+   "property": "P162"
   },
   {
-   "prompt": "Danny Keough works as a",
-   "answer": "singer",
-   "entity": "Danny Keough",
-   "property": "P106"
+   "prompt": "You Ain't Seen Nothin' Yet was first released in the year",
+   "answer": "2012",
+   "entity": "You Ain't Seen Nothin' Yet",
+   "property": "P577"
   },
   {
-   "prompt": "Michael Lockwood is a citizen of",
-   "answer": "United States",
-   "entity": "Michael Lockwood",
-   "property": "P27"
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
   },
   {
-   "prompt": "Nicolas Cage is known for the work",
-   "answer": "Adaptation",
-   "entity": "Nicolas Cage",
-   "property": "P800"
+   "prompt": "Elvis Presley was born in the year",
+   "answer": "1935",
+   "entity": "Elvis Presley",
+   "property": "P569"
   },
   {
-   "prompt": "Danny Keough is a citizen of",
-   "answer": "United States",
-   "entity": "Danny Keough",
-   "property": "P27"
+   "prompt": "Now What was first released in the year",
+   "answer": "2005",
+   "entity": "Now What",
+   "property": "P577"
   },
   {
-   "prompt": "Michael Lockwood was educated at",
-   "answer": "Highland High School",
-   "entity": "Michael Lockwood",
+   "prompt": "To Whom It May Concern was first released in the year",
+   "answer": "2003",
+   "entity": "To Whom It May Concern",
+   "property": "P577"
+  },
+  {
+   "prompt": "Michael Jackson was educated at",
+   "answer": "Montclair College Preparatory School",
+   "entity": "Michael Jackson",
    "property": "P69"
   },
   {
-   "prompt": "Nicolas Cage was born in the year",
-   "answer": "1964",
-   "entity": "Nicolas Cage",
-   "property": "P569"
+   "prompt": "The genre of From Here to the Great Unknown is",
+   "answer": "memoir",
+   "entity": "From Here to the Great Unknown",
+   "property": "P136"
   },
   {
-   "prompt": "Michael Lockwood works as a",
-   "answer": "musician",
-   "entity": "Michael Lockwood",
+   "prompt": "The religion of Michael Jackson is",
+   "answer": "Jehovah's Witnesses",
+   "entity": "Michael Jackson",
+   "property": "P140"
+  },
+  {
+   "prompt": "Now What was produced by",
+   "answer": "Eric Rosse",
+   "entity": "Now What",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Now What is",
+   "answer": "alternative rock",
+   "entity": "Now What",
+   "property": "P136"
+  },
+  {
+   "prompt": "Nicolas Cage works as a",
+   "answer": "actor",
+   "entity": "Nicolas Cage",
    "property": "P106"
   },
   {
-   "prompt": "Benjamin Keough speaks",
-   "answer": "English",
-   "entity": "Benjamin Keough",
-   "property": "P1412"
+   "prompt": "Priscilla Presley works as a",
+   "answer": "actor",
+   "entity": "Priscilla Presley",
+   "property": "P106"
   },
   {
-   "prompt": "Riley Keough was born in the year",
-   "answer": "1989",
-   "entity": "Riley Keough",
-   "property": "P569"
+   "prompt": "Storm & Grace was produced by",
+   "answer": "T Bone Burnett",
+   "entity": "Storm & Grace",
+   "property": "P162"
   },
   {
-   "prompt": "Riley Keough was born in",
-   "answer": "Santa Monica",
-   "entity": "Riley Keough",
+   "prompt": "From Here to the Great Unknown was written by",
+   "answer": "Riley Keough",
+   "entity": "From Here to the Great Unknown",
+   "property": "P50"
+  },
+  {
+   "prompt": "Priscilla Presley was born in",
+   "answer": "Brooklyn",
+   "entity": "Priscilla Presley",
    "property": "P19"
   },
   {
-   "prompt": "Nicolas Cage is a member of the political party",
-   "answer": "Democratic Party",
-   "entity": "Nicolas Cage",
-   "property": "P102"
+   "prompt": "From Here to the Great Unknown is in the language",
+   "answer": "English",
+   "entity": "From Here to the Great Unknown",
+   "property": "P407"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of Elvis Presley is",
+   "answer": "rock and roll",
+   "entity": "Elvis Presley",
+   "property": "P136"
+  },
+  {
+   "prompt": "Storm & Grace was first released in the year",
+   "answer": "2012",
+   "entity": "Storm & Grace",
+   "property": "P577"
   },
   {
    "prompt": "Michael Jackson was born in the year",
@@ -99,64 +147,16 @@
    "property": "P569"
   },
   {
-   "prompt": "Danny Keough was born in the year",
+   "prompt": "Nicolas Cage was born in the year",
    "answer": "1964",
-   "entity": "Danny Keough",
+   "entity": "Nicolas Cage",
    "property": "P569"
   },
   {
-   "prompt": "John Thomas Dye School was founded in the year",
-   "answer": "1929",
-   "entity": "John Thomas Dye School",
-   "property": "P571"
-  },
-  {
-   "prompt": "Michael Lockwood was born in",
-   "answer": "Hawthorne",
-   "entity": "Michael Lockwood",
-   "property": "P19"
-  },
-  {
-   "prompt": "Riley Keough speaks",
-   "answer": "English",
-   "entity": "Riley Keough",
-   "property": "P1412"
-  },
-  {
-   "prompt": "Michael Jackson speaks",
-   "answer": "American English",
-   "entity": "Michael Jackson",
-   "property": "P1412"
-  },
-  {
-   "prompt": "Benjamin Keough died in the year",
-   "answer": "2020",
-   "entity": "Benjamin Keough",
-   "property": "P570"
-  },
-  {
-   "prompt": "John Thomas Dye School is located in",
-   "answer": "Bel Air",
-   "entity": "John Thomas Dye School",
-   "property": "P131"
-  },
-  {
-   "prompt": "Riley Keough is married to",
-   "answer": "Ben Smith-Petersen",
-   "entity": "Riley Keough",
-   "property": "P26"
-  },
-  {
-   "prompt": "Michael Jackson works as a",
-   "answer": "songwriter",
-   "entity": "Michael Jackson",
-   "property": "P106"
-  },
-  {
-   "prompt": "Danny Keough was born in",
-   "answer": "Chicago",
-   "entity": "Danny Keough",
-   "property": "P19"
+   "prompt": "The genre of To Whom It May Concern is",
+   "answer": "alternative rock",
+   "entity": "To Whom It May Concern",
+   "property": "P136"
   }
  ],
  "aliases": []

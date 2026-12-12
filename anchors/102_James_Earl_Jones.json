@@ -2,137 +2,53 @@
  "target": "James Earl Jones",
  "qid": "Q203960",
  "neighbours": [
-  null,
   "The Lion King",
+  "Star Wars: Episode IV – A New Hope",
+  "House M.D.",
+  "Star Wars: Episode III – Revenge of the Sith",
+  "Darth Vader",
+  "Star Wars: Episode V – The Empire Strikes Back",
+  "Robert Earl Jones",
   "Cecilia Hart",
   "Julienne Marie",
-  "Flynn Earl Jones",
-  "Robert Earl Jones",
-  "University of Michigan",
-  "Ranger School",
-  "University of Michigan School of Music, Theatre & Dance",
-  "American Academy of Arts and Sciences"
+  "Flynn Earl Jones"
  ],
  "facts": [
   {
-   "prompt": "Cecilia Hart died in",
-   "answer": "Dutchess County",
-   "entity": "Cecilia Hart",
-   "property": "P20"
+   "prompt": "Star Wars: Episode IV – A New Hope is distributed by",
+   "answer": "InterCom",
+   "entity": "Star Wars: Episode IV – A New Hope",
+   "property": "P750"
   },
   {
-   "prompt": "Cecilia Hart was born in",
-   "answer": "Cheyenne",
-   "entity": "Cecilia Hart",
+   "prompt": "Robert Earl Jones was born in",
+   "answer": "Senatobia",
+   "entity": "Robert Earl Jones",
    "property": "P19"
   },
   {
-   "prompt": "The genre of The Lion King is",
-   "answer": "musical film",
-   "entity": "The Lion King",
-   "property": "P136"
+   "prompt": "House M.D. was written by the screenwriter",
+   "answer": "Garrett Lerner",
+   "entity": "House M.D.",
+   "property": "P58"
   },
   {
-   "prompt": "Julienne Marie speaks",
-   "answer": "English",
-   "entity": "Julienne Marie",
-   "property": "P1412"
+   "prompt": "Star Wars: Episode III – Revenge of the Sith was first released in the year",
+   "answer": "2005",
+   "entity": "Star Wars: Episode III – Revenge of the Sith",
+   "property": "P577"
   },
   {
-   "prompt": "American Academy of Arts and Sciences is in the industry of",
-   "answer": "higher education",
-   "entity": "American Academy of Arts and Sciences",
-   "property": "P452"
+   "prompt": "Star Wars: Episode V – The Empire Strikes Back is distributed by",
+   "answer": "InterCom",
+   "entity": "Star Wars: Episode V – The Empire Strikes Back",
+   "property": "P750"
   },
   {
-   "prompt": "University of Michigan School of Music, Theatre & Dance is located in",
-   "answer": "Ann Arbor",
-   "entity": "University of Michigan School of Music, Theatre & Dance",
-   "property": "P131"
-  },
-  {
-   "prompt": "University of Michigan School of Music, Theatre & Dance is in the country of",
-   "answer": "United States",
-   "entity": "University of Michigan School of Music, Theatre & Dance",
-   "property": "P17"
-  },
-  {
-   "prompt": "Cecilia Hart was born in the year",
-   "answer": "1948",
-   "entity": "Cecilia Hart",
-   "property": "P569"
-  },
-  {
-   "prompt": "Cecilia Hart speaks",
-   "answer": "English",
-   "entity": "Cecilia Hart",
-   "property": "P1412"
-  },
-  {
-   "prompt": "University of Michigan School of Music, Theatre & Dance was founded in the year",
-   "answer": "1880",
-   "entity": "University of Michigan School of Music, Theatre & Dance",
-   "property": "P571"
-  },
-  {
-   "prompt": "American Academy of Arts and Sciences is in the country of",
-   "answer": "United States",
-   "entity": "American Academy of Arts and Sciences",
-   "property": "P17"
-  },
-  {
-   "prompt": "Julienne Marie works as a",
-   "answer": "actor",
-   "entity": "Julienne Marie",
+   "prompt": "Darth Vader works as a",
+   "answer": "mass murderer",
+   "entity": "Darth Vader",
    "property": "P106"
-  },
-  {
-   "prompt": "American Academy of Arts and Sciences was founded in the year",
-   "answer": "1780",
-   "entity": "American Academy of Arts and Sciences",
-   "property": "P571"
-  },
-  {
-   "prompt": "University of Michigan was founded by",
-   "answer": "Gabriel Richard",
-   "entity": "University of Michigan",
-   "property": "P112"
-  },
-  {
-   "prompt": "Julienne Marie is a citizen of",
-   "answer": "United States",
-   "entity": "Julienne Marie",
-   "property": "P27"
-  },
-  {
-   "prompt": "University of Michigan is located in",
-   "answer": "Ann Arbor",
-   "entity": "University of Michigan",
-   "property": "P131"
-  },
-  {
-   "prompt": "The Lion King was directed by",
-   "answer": "Roger Allers",
-   "entity": "The Lion King",
-   "property": "P57"
-  },
-  {
-   "prompt": "The Lion King is in the language",
-   "answer": "English",
-   "entity": "The Lion King",
-   "property": "P407"
-  },
-  {
-   "prompt": "American Academy of Arts and Sciences is headquartered in",
-   "answer": "Cambridge",
-   "entity": "American Academy of Arts and Sciences",
-   "property": "P159"
-  },
-  {
-   "prompt": "The Lion King comes from the country",
-   "answer": "United States",
-   "entity": "The Lion King",
-   "property": "P495"
   },
   {
    "prompt": "Julienne Marie was born in",
@@ -141,22 +57,106 @@
    "property": "P19"
   },
   {
-   "prompt": "Ranger School is in the country of",
-   "answer": "United States",
-   "entity": "Ranger School",
-   "property": "P17"
+   "prompt": "House M.D. was created by",
+   "answer": "David Shore",
+   "entity": "House M.D.",
+   "property": "P170"
   },
   {
-   "prompt": "University of Michigan is headquartered in",
-   "answer": "Ann Arbor",
-   "entity": "University of Michigan",
-   "property": "P159"
+   "prompt": "Star Wars: Episode III – Revenge of the Sith is distributed by",
+   "answer": "InterCom",
+   "entity": "Star Wars: Episode III – Revenge of the Sith",
+   "property": "P750"
   },
   {
-   "prompt": "University of Michigan is in the country of",
-   "answer": "United States",
-   "entity": "University of Michigan",
-   "property": "P17"
+   "prompt": "Star Wars: Episode IV – A New Hope was first released in the year",
+   "answer": "1977",
+   "entity": "Star Wars: Episode IV – A New Hope",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Star Wars: Episode III – Revenge of the Sith was composed by",
+   "answer": "John Williams",
+   "entity": "Star Wars: Episode III – Revenge of the Sith",
+   "property": "P86"
+  },
+  {
+   "prompt": "Darth Vader is married to",
+   "answer": "Padmé Amidala",
+   "entity": "Darth Vader",
+   "property": "P26"
+  },
+  {
+   "prompt": "Star Wars: Episode IV – A New Hope was written by the screenwriter",
+   "answer": "George Lucas",
+   "entity": "Star Wars: Episode IV – A New Hope",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of The Lion King was composed by",
+   "answer": "Hans Zimmer",
+   "entity": "The Lion King",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Lion King was directed by",
+   "answer": "Roger Allers",
+   "entity": "The Lion King",
+   "property": "P57"
+  },
+  {
+   "prompt": "Cecilia Hart died in the year",
+   "answer": "2016",
+   "entity": "Cecilia Hart",
+   "property": "P570"
+  },
+  {
+   "prompt": "Robert Earl Jones works as a",
+   "answer": "boxer",
+   "entity": "Robert Earl Jones",
+   "property": "P106"
+  },
+  {
+   "prompt": "Star Wars: Episode V – The Empire Strikes Back was produced by",
+   "answer": "Gary Kurtz",
+   "entity": "Star Wars: Episode V – The Empire Strikes Back",
+   "property": "P162"
+  },
+  {
+   "prompt": "Flynn Earl Jones works as a",
+   "answer": "actor",
+   "entity": "Flynn Earl Jones",
+   "property": "P106"
+  },
+  {
+   "prompt": "Cecilia Hart is married to",
+   "answer": "Bruce Weitz",
+   "entity": "Cecilia Hart",
+   "property": "P26"
+  },
+  {
+   "prompt": "Julienne Marie was educated at",
+   "answer": "Juilliard School",
+   "entity": "Julienne Marie",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of The Lion King is",
+   "answer": "musical film",
+   "entity": "The Lion King",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of House M.D. is",
+   "answer": "medical drama",
+   "entity": "House M.D.",
+   "property": "P136"
+  },
+  {
+   "prompt": "Flynn Earl Jones was born in the year",
+   "answer": "1982",
+   "entity": "Flynn Earl Jones",
+   "property": "P569"
   }
  ],
  "aliases": []
