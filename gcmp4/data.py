@@ -74,6 +74,9 @@ def _read(d, name):
 
 def load_target(rwku_dir, target):
     d = target_dir(rwku_dir, target)
+    missing = [n for n in ("forget_level1", "neighbor_level1", "passage") if not (d / f"{n}.json").exists()]
+    if missing:
+        raise FileNotFoundError(f"{d} has no {', '.join(missing)}: the RWKU download is incomplete")
     intro = _read(d, "intro") or {}
     return {
         "id": target,

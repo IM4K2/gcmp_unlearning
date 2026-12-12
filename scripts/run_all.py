@@ -45,11 +45,15 @@ def download():
     print("downloading the model (about 5 GB) ...")
     snapshot_download("meta-llama/Llama-3.2-1B-Instruct", token=token, local_dir=MODEL,
                       allow_patterns=["*.json", "*.safetensors", "tokenizer*"])
+    # only the people we use: asking for all ~200 folders gets rate-limited (HTTP 429)
     print("downloading RWKU ...")
+    people = PEOPLE + [TUNE_PERSON]
     snapshot_download("jinzhuoran/RWKU", repo_type="dataset", token=token, local_dir=RWKU,
-                      allow_patterns=["Target/*"])
-    n = len(os.listdir(RWKU / "Target"))
-    print(f"\nDOWNLOAD DONE: model in {MODEL}, {n} RWKU people in {RWKU / 'Target'}")
+                      allow_patterns=[f"Target/{p}/*" for p in people], max_workers=2)
+    missing = [p for p in people if not (RWKU / "Target" / p / "forget_level1.json").exists()]
+    if missing:
+        sys.exit(f"RWKU download incomplete, missing: {' '.join(missing)}. Run the same command again.")
+    print(f"\nDOWNLOAD DONE: model in {MODEL}, {len(people)} RWKU people in {RWKU / 'Target'}")
 
 
 def check_ready():
