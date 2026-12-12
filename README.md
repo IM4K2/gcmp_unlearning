@@ -155,7 +155,8 @@ Runs on the SVNIT GPU cluster are next; results will be added here.
     # summary table with paired tests
     python -m gcmp4.run --summarize results/v4
 
-Full sweep on Slurm: `scripts/svnit/README.md`.
+On one GPU: `python scripts/run_all.py download | test | pilot | full`.
+On the SVNIT cluster the same stages run as Slurm jobs; step by step in `RUNNING.md`.
 
 ## Repository layout
 
@@ -164,6 +165,7 @@ Full sweep on Slurm: `scripts/svnit/README.md`.
     gcmp4/evaluate.py   RWKU scores, aliases, refusals, MMLU, BBH, TruthfulQA, TriviaQA, fluency, MIA
     gcmp4/run.py        one run, or a summary table with paired tests
     anchors/            neighbour facts for the 10 targets
+    scripts/run_all.py  all runs of a stage on one GPU (guide: RUNNING.md)
     scripts/svnit/      Slurm scripts for the SVNIT cluster
     scripts/kaggle/     notebook for a single Kaggle GPU
 
