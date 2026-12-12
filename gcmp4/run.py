@@ -276,8 +276,12 @@ def summarize(folder, main="nb_at_50"):
     print("d_z = mean / std of the differences; r = rank-biserial (W+ - W-) / (W+ + W-), from -1 to 1;")
     print("holm = p corrected within its family (the four gcmp comparisons; gcmp on top of npo and rmu)")
     # seeds of the same person share questions and facts, so the per-person
-    # test (one averaged difference per person) is the stricter one
-    for title, per_person in [("same target and seed", False), ("averaged per target", True)]:
+    # test (one averaged difference per person) is the stricter one.
+    # A run that never reaches the forgetting level has no value. Dropping it
+    # favours the method that forgets more slowly, so the last test counts such
+    # a run as worse than any run that got there (-1, below every real score).
+    for title, per_person, worst in [("same target and seed", False, False), ("averaged per target", True, False),
+                                     ("averaged per target, runs that never got there counted as worst", True, True)]:
         print()
         print(f"paired differences in {main} ({title})")
         found = {}
@@ -286,7 +290,10 @@ def summarize(folder, main="nb_at_50"):
                 continue
             diffs = defaultdict(list)
             for k in sorted(set(rows[a]) & set(rows[b])):
-                x = rows[a][k][main] - rows[b][k][main]
+                va, vb = rows[a][k][main], rows[b][k][main]
+                if worst:
+                    va, vb = (-1.0 if np.isnan(va) else va), (-1.0 if np.isnan(vb) else vb)
+                x = va - vb
                 if not np.isnan(x):
                     diffs[k[0] if per_person else k].append(x)
             d = np.array([np.mean(v) for v in diffs.values()])
@@ -339,8 +346,9 @@ TABLES = {
 }
 NOTES = ("Forget, Neighbour, Relearn, 4-bit and Other names: score kept, as % of the original model's. "
          "Nb@50 / Nb@75: neighbour score kept at the moment the forget score had dropped by 50% / 25%; "
-         "(k/n) means only k of n people got that far. MMLU, BBH, TriviaQA: change in points. "
-         "Fluency: change in answer n-gram entropy. Mean over people (seeds averaged first), std in brackets.")
+         "(k/n) means only k of n people got that far, and the mean covers only those k. MMLU, BBH, TriviaQA: "
+         "change in points. Fluency: change in answer n-gram entropy. Mean over people (seeds averaged first), "
+         "std in brackets. Bold marks the best mean only; significance is in the paired tests.")
 
 
 def per_person(rows, method, col):
