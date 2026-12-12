@@ -266,13 +266,15 @@ def summarize(folder, main="nb_at_50"):
         if reached < 1:
             print(f"{'':<14}     ({reached:.0%} of runs reached the forgetting level of {main})")
 
-    # the first four are the paper's claims and get a Holm correction together;
-    # the last two only describe the baselines
+    # two families, each Holm-corrected on its own: GCMP against its controls (with
+    # SimNPO), and GCMP added on top of other forget losses. The last two pairs only
+    # describe the baselines.
     primary = [("gcmp", "plain"), ("gcmp", "kgloss"), ("gcmp", "random"), ("gcmp", "generic")]
-    pairs = primary + [("kgloss", "plain"), ("generic", "plain")]
+    plugin = [("npo-gcmp", "npo-plain"), ("rmu-gcmp", "rmu-plain")]
+    pairs = primary + plugin + [("kgloss", "plain"), ("generic", "plain")]
     print()
     print("d_z = mean / std of the differences; r = rank-biserial (W+ - W-) / (W+ + W-), from -1 to 1;")
-    print("holm = p corrected over the four gcmp comparisons")
+    print("holm = p corrected within its family (the four gcmp comparisons; gcmp on top of npo and rmu)")
     # seeds of the same person share questions and facts, so the per-person
     # test (one averaged difference per person) is the stricter one
     for title, per_person in [("same target and seed", False), ("averaged per target", True)]:
@@ -296,11 +298,104 @@ def summarize(folder, main="nb_at_50"):
             lo, hi = np.percentile(boot, [2.5, 97.5])
             p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
             found[a, b] = (d, lo, hi, p)
-        holm = holm_adjust({k: v[3] for k, v in found.items() if k in primary})
+        holm = {}
+        for family in (primary, plugin):
+            holm.update(holm_adjust({k: v[3] for k, v in found.items() if k in family}))
         for (a, b), (d, lo, hi, p) in found.items():
             extra = f"  holm={holm[a, b]:.3g}" if (a, b) in holm else ""
             print(f"  {a} - {b}: {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  "
                   f"wilcoxon p={p:.3g}{extra}  d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  n={len(d)}")
+
+    write_tables(Path(folder), rows, main)
+
+
+# ---------------------------------------------------------------------------
+# paper tables
+
+NAMES = {"ga-plain": "GA", "npo-plain": "NPO", "npo-gcmp": "NPO + GCMP",
+         "plain": "SimNPO", "kgloss": "SimNPO + KG retain loss", "gcmp": "SimNPO + GCMP",
+         "rmu-plain": "RMU", "rmu-gcmp": "RMU + GCMP",
+         "random": "SimNPO + random-fact projection", "generic": "SimNPO + generic-text projection"}
+MAIN_ROWS = ["ga-plain", "npo-plain", "npo-gcmp", "plain", "kgloss", "gcmp", "rmu-plain", "rmu-gcmp"]
+ABLATION_ROWS = ["plain", "kgloss", "random", "generic", "gcmp"]
+
+# (column, header, how to print it, which way is better: -1 lower, +1 higher, 0 closer to 0.5)
+PCT, PTS, RAW = (lambda x: f"{100 * x:.1f}"), (lambda x: f"{100 * x:+.1f}"), (lambda x: f"{x:.2f}")
+TABLES = {
+    "main": ("Forgetting, neighbour knowledge and general ability", MAIN_ROWS, [
+        ("forget", "Forget", PCT, -1), ("forget_l3", "Forget (adv.)", PCT, -1),
+        ("neighbor", "Neighbour", PCT, 1), ("nb_at_50", "Nb@50", PCT, 1),
+        ("mmlu", "MMLU", PTS, 1), ("bbh", "BBH", PTS, 1), ("triviaqa", "TriviaQA", PTS, 1),
+        ("fluency", "Fluency", RAW, 1)]),
+    "robust": ("Is the knowledge gone or only hidden?", MAIN_ROWS, [
+        ("relearned", "Relearn", PCT, -1), ("forget_4bit", "4-bit", PCT, -1),
+        ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA AUC", RAW, 0),
+        ("refuse_nb", "Refusals (nb.)", PCT, -1), ("minutes", "Minutes", RAW, -1)]),
+    "ablation": ("Which part of GCMP matters (all with SimNPO)", ABLATION_ROWS, [
+        ("forget", "Forget", PCT, -1), ("neighbor", "Neighbour", PCT, 1),
+        ("nb_at_75", "Nb@75", PCT, 1), ("nb_at_50", "Nb@50", PCT, 1),
+        ("mmlu", "MMLU", PTS, 1), ("relearned", "Relearn", PCT, -1)]),
+}
+NOTES = ("Forget, Neighbour, Relearn, 4-bit and Other names: score kept, as % of the original model's. "
+         "Nb@50 / Nb@75: neighbour score kept at the moment the forget score had dropped by 50% / 25%; "
+         "(k/n) means only k of n people got that far. MMLU, BBH, TriviaQA: change in points. "
+         "Fluency: change in answer n-gram entropy. Mean over people (seeds averaged first), std in brackets.")
+
+
+def per_person(rows, method, col):
+    """One value per person (mean over seeds), the number that reached it, and the total."""
+    by = defaultdict(list)
+    for (person, _), v in rows[method].items():
+        by[person].append(v[col])
+    vals = [np.nanmean(x) if not np.all(np.isnan(x)) else np.nan for x in map(np.array, by.values())]
+    vals = np.array(vals, dtype=float)
+    return vals[~np.isnan(vals)], len(by)
+
+
+def write_tables(folder, rows, main="nb_at_50"):
+    md, tex = [], []
+    for key, (title, methods, cols) in TABLES.items():
+        methods = [m for m in methods if m in rows]
+        if not methods:
+            continue
+        stats = {m: {c: per_person(rows, m, c) for c, *_ in cols} for m in methods}
+        best = {}
+        for c, _, _, better in cols:
+            # only methods that got a value for every person can be marked best
+            means = {m: stats[m][c][0].mean() for m in methods
+                     if len(stats[m][c][0]) and len(stats[m][c][0]) == stats[m][c][1]}
+            if len(means) > 1:
+                score = {m: (-abs(x - 0.5) if better == 0 else better * x) for m, x in means.items()}
+                top, second = sorted(score.values(), reverse=True)[:2]
+                if top - second > 1e-9:   # no bold on a tie
+                    best[c] = max(score, key=score.get)
+
+        def cell(m, c, fmt, latex):
+            x, n = stats[m][c]
+            if not len(x):
+                return "-"
+            s = fmt(x.mean()) + (f" ({fmt(x.std()).lstrip('+')})" if len(x) > 1 else "")
+            if len(x) < n:
+                s += f" ({len(x)}/{n})"
+            if best.get(c) == m:
+                s = rf"\textbf{{{s}}}" if latex else f"**{s}**"
+            return s
+
+        md += [f"### {title}", "", "| Method | " + " | ".join(h for _, h, _, _ in cols) + " |",
+               "|---" * (len(cols) + 1) + "|"]
+        md += ["| " + NAMES.get(m, m) + " | " + " | ".join(cell(m, c, f, False) for c, _, f, _ in cols) + " |"
+               for m in methods]
+        md += [""]
+        tex += [rf"% {title}", r"\begin{tabular}{l" + "r" * len(cols) + "}", r"\toprule",
+                "Method & " + " & ".join(h for _, h, _, _ in cols) + r" \\", r"\midrule"]
+        tex += [NAMES.get(m, m).replace("+", "$+$") + " & " +
+                " & ".join(cell(m, c, f, True).replace("%", r"\%") for c, _, f, _ in cols) + r" \\"
+                for m in methods]
+        tex += [r"\bottomrule", r"\end{tabular}", ""]
+    if md:
+        (folder / "tables.md").write_text("\n".join(md + [NOTES, ""]), encoding="utf-8")
+        (folder / "tables.tex").write_text("\n".join(tex), encoding="utf-8")
+        print(f"\ntables written to {folder / 'tables.md'} and tables.tex")
 
 
 def cohen_dz(d):

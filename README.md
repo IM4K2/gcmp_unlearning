@@ -152,7 +152,7 @@ Runs on the SVNIT GPU cluster are next; results will be added here.
     python -m gcmp4.run --model <model dir> --rwku-dir <RWKU dir> \
         --target 100_Matthew_Perry --mode gcmp --seed 0 --out results/v4
 
-    # summary table with paired tests
+    # summary with paired tests; also writes tables.md and tables.tex (main, robustness, ablation)
     python -m gcmp4.run --summarize results/v4
 
 On one GPU: `python scripts/run_all.py download | test | pilot | full`.
