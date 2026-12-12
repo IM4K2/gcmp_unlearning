@@ -1,0 +1,67 @@
+{
+ "target": "Elon Musk",
+ "qid": "Q317521",
+ "neighbours": [
+  "Justine Musk",
+  "Talulah Riley",
+  "Nevada Musk",
+  "Vivian Wilson",
+  "Griffin Musk",
+  "Damian Musk",
+  "Saxon Musk",
+  "Kai Musk",
+  "X Æ A-Ⅻ Musk",
+  "Strider Musk"
+ ],
+ "facts": [
+  {
+   "prompt": "Vivian Wilson was born in the year",
+   "answer": "2004",
+   "entity": "Vivian Wilson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Vivian Wilson was educated at",
+   "answer": "Crossroads School for Arts & Sciences",
+   "entity": "Vivian Wilson",
+   "property": "P69"
+  },
+  {
+   "prompt": "Talulah Riley was born in the year",
+   "answer": "1985",
+   "entity": "Talulah Riley",
+   "property": "P569"
+  },
+  {
+   "prompt": "Vivian Wilson was born in",
+   "answer": "Los Angeles",
+   "entity": "Vivian Wilson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Talulah Riley was educated at",
+   "answer": "The Open University",
+   "entity": "Talulah Riley",
+   "property": "P69"
+  },
+  {
+   "prompt": "Talulah Riley is a citizen of",
+   "answer": "United Kingdom",
+   "entity": "Talulah Riley",
+   "property": "P27"
+  },
+  {
+   "prompt": "Vivian Wilson speaks",
+   "answer": "English",
+   "entity": "Vivian Wilson",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Talulah Riley was born in",
+   "answer": "Hertfordshire",
+   "entity": "Talulah Riley",
+   "property": "P19"
+  }
+ ],
+ "aliases": []
+}

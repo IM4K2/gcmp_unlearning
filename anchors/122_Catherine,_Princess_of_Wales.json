@@ -1,0 +1,179 @@
+{
+ "target": "Catherine, Princess of Wales",
+ "qid": "Q10479",
+ "neighbours": [
+  "William, Prince of Wales",
+  "Prince George of Wales",
+  "Princess Charlotte of Wales",
+  "Prince Louis of Wales",
+  "Michael Middleton",
+  "Carole Middleton",
+  "Pippa Middleton",
+  "James Middleton",
+  "St Andrew's School, Pangbourne",
+  "Downe House"
+ ],
+ "facts": [
+  {
+   "prompt": "Carole Middleton was born in",
+   "answer": "Perivale",
+   "entity": "Carole Middleton",
+   "property": "P19"
+  },
+  {
+   "prompt": "James Middleton was born in the year",
+   "answer": "1987",
+   "entity": "James Middleton",
+   "property": "P569"
+  },
+  {
+   "prompt": "Michael Middleton is a citizen of",
+   "answer": "United Kingdom",
+   "entity": "Michael Middleton",
+   "property": "P27"
+  },
+  {
+   "prompt": "Carole Middleton was born in the year",
+   "answer": "1955",
+   "entity": "Carole Middleton",
+   "property": "P569"
+  },
+  {
+   "prompt": "Downe House is in the country of",
+   "answer": "United Kingdom",
+   "entity": "Downe House",
+   "property": "P17"
+  },
+  {
+   "prompt": "Michael Middleton worked for",
+   "answer": "British Airways",
+   "entity": "Michael Middleton",
+   "property": "P108"
+  },
+  {
+   "prompt": "Pippa Middleton works as a",
+   "answer": "columnist",
+   "entity": "Pippa Middleton",
+   "property": "P106"
+  },
+  {
+   "prompt": "Carole Middleton is married to",
+   "answer": "Michael Middleton",
+   "entity": "Carole Middleton",
+   "property": "P26"
+  },
+  {
+   "prompt": "Pippa Middleton is married to",
+   "answer": "James Matthews",
+   "entity": "Pippa Middleton",
+   "property": "P26"
+  },
+  {
+   "prompt": "Downe House was founded in the year",
+   "answer": "1907",
+   "entity": "Downe House",
+   "property": "P571"
+  },
+  {
+   "prompt": "Michael Middleton was born in",
+   "answer": "Moortown",
+   "entity": "Michael Middleton",
+   "property": "P19"
+  },
+  {
+   "prompt": "Downe House is located in",
+   "answer": "Cold Ash",
+   "entity": "Downe House",
+   "property": "P131"
+  },
+  {
+   "prompt": "St Andrew's School, Pangbourne was founded in the year",
+   "answer": "1934",
+   "entity": "St Andrew's School, Pangbourne",
+   "property": "P571"
+  },
+  {
+   "prompt": "James Middleton is a citizen of",
+   "answer": "United Kingdom",
+   "entity": "James Middleton",
+   "property": "P27"
+  },
+  {
+   "prompt": "Michael Middleton was educated at",
+   "answer": "Clifton College",
+   "entity": "Michael Middleton",
+   "property": "P69"
+  },
+  {
+   "prompt": "Pippa Middleton speaks",
+   "answer": "English",
+   "entity": "Pippa Middleton",
+   "property": "P1412"
+  },
+  {
+   "prompt": "The religion of St Andrew's School, Pangbourne is",
+   "answer": "Church of England",
+   "entity": "St Andrew's School, Pangbourne",
+   "property": "P140"
+  },
+  {
+   "prompt": "James Middleton works as a",
+   "answer": "businessperson",
+   "entity": "James Middleton",
+   "property": "P106"
+  },
+  {
+   "prompt": "James Middleton was born in",
+   "answer": "Royal Berkshire Hospital",
+   "entity": "James Middleton",
+   "property": "P19"
+  },
+  {
+   "prompt": "St Andrew's School, Pangbourne is located in",
+   "answer": "Pangbourne",
+   "entity": "St Andrew's School, Pangbourne",
+   "property": "P131"
+  },
+  {
+   "prompt": "Carole Middleton worked for",
+   "answer": "British Airways",
+   "entity": "Carole Middleton",
+   "property": "P108"
+  },
+  {
+   "prompt": "The religion of Downe House is",
+   "answer": "Anglicanism",
+   "entity": "Downe House",
+   "property": "P140"
+  },
+  {
+   "prompt": "St Andrew's School, Pangbourne is in the country of",
+   "answer": "United Kingdom",
+   "entity": "St Andrew's School, Pangbourne",
+   "property": "P17"
+  },
+  {
+   "prompt": "Pippa Middleton was born in the year",
+   "answer": "1983",
+   "entity": "Pippa Middleton",
+   "property": "P569"
+  }
+ ],
+ "aliases": [
+  "Catherine Middleton",
+  "Kate Middleton",
+  "Duchess Kate",
+  "Catherine, Duchess of Cambridge",
+  "Duchess Catherine",
+  "Princess Catherine",
+  "Princess Kate",
+  "Catherine Elizabeth Middleton",
+  "Catherine Elizabeth, Princess of Wales",
+  "Catherine Elizabeth, Duchess of Cambridge",
+  "Catherine, Duchess of Cornwall and Cambridge",
+  "Catherine Elizabeth, Duchess of Cornwall and Cambridge",
+  "Catherine Princess of Wales",
+  "Kate Princess of Wales",
+  "Catherine Wales"
+ ]
+}

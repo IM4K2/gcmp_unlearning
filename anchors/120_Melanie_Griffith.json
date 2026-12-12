@@ -1,0 +1,165 @@
+{
+ "target": "Melanie Griffith",
+ "qid": "Q176455",
+ "neighbours": [
+  "Antonio Banderas",
+  "Don Johnson",
+  "Steven Bauer",
+  null,
+  "Stella Banderas",
+  "Peter Griffith",
+  "Tippi Hedren",
+  "Tracy Griffith",
+  "Stella Adler Studio of Acting",
+  "St. Cyril of Jerusalem Church and School"
+ ],
+ "facts": [
+  {
+   "prompt": "Tippi Hedren was educated at",
+   "answer": "Huntington Park High School",
+   "entity": "Tippi Hedren",
+   "property": "P69"
+  },
+  {
+   "prompt": "Tippi Hedren works as a",
+   "answer": "actor",
+   "entity": "Tippi Hedren",
+   "property": "P106"
+  },
+  {
+   "prompt": "Stella Adler Studio of Acting is in the country of",
+   "answer": "United States",
+   "entity": "Stella Adler Studio of Acting",
+   "property": "P17"
+  },
+  {
+   "prompt": "Don Johnson is married to",
+   "answer": "Kelley Phleger",
+   "entity": "Don Johnson",
+   "property": "P26"
+  },
+  {
+   "prompt": "Don Johnson was born in",
+   "answer": "Flat Creek",
+   "entity": "Don Johnson",
+   "property": "P19"
+  },
+  {
+   "prompt": "St. Cyril of Jerusalem Church and School is in the country of",
+   "answer": "United States",
+   "entity": "St. Cyril of Jerusalem Church and School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Don Johnson was educated at",
+   "answer": "University of Kansas",
+   "entity": "Don Johnson",
+   "property": "P69"
+  },
+  {
+   "prompt": "Stella Adler Studio of Acting was founded by",
+   "answer": "Stella Adler",
+   "entity": "Stella Adler Studio of Acting",
+   "property": "P112"
+  },
+  {
+   "prompt": "Steven Bauer works as a",
+   "answer": "film actor",
+   "entity": "Steven Bauer",
+   "property": "P106"
+  },
+  {
+   "prompt": "The religion of St. Cyril of Jerusalem Church and School is",
+   "answer": "Catholicism",
+   "entity": "St. Cyril of Jerusalem Church and School",
+   "property": "P140"
+  },
+  {
+   "prompt": "Stella Adler Studio of Acting is located in",
+   "answer": "New York",
+   "entity": "Stella Adler Studio of Acting",
+   "property": "P131"
+  },
+  {
+   "prompt": "Stella Banderas was born in the year",
+   "answer": "1996",
+   "entity": "Stella Banderas",
+   "property": "P569"
+  },
+  {
+   "prompt": "Don Johnson was born in the year",
+   "answer": "1949",
+   "entity": "Don Johnson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Steven Bauer is a citizen of",
+   "answer": "United States",
+   "entity": "Steven Bauer",
+   "property": "P27"
+  },
+  {
+   "prompt": "Antonio Banderas was born in the year",
+   "answer": "1960",
+   "entity": "Antonio Banderas",
+   "property": "P569"
+  },
+  {
+   "prompt": "Steven Bauer was born in the year",
+   "answer": "1956",
+   "entity": "Steven Bauer",
+   "property": "P569"
+  },
+  {
+   "prompt": "Stella Banderas was born in",
+   "answer": "Marbella",
+   "entity": "Stella Banderas",
+   "property": "P19"
+  },
+  {
+   "prompt": "Stella Adler Studio of Acting is headquartered in",
+   "answer": "New York City",
+   "entity": "Stella Adler Studio of Acting",
+   "property": "P159"
+  },
+  {
+   "prompt": "Stella Banderas speaks",
+   "answer": "Spanish",
+   "entity": "Stella Banderas",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Antonio Banderas was born in",
+   "answer": "Málaga",
+   "entity": "Antonio Banderas",
+   "property": "P19"
+  },
+  {
+   "prompt": "Antonio Banderas was educated at",
+   "answer": "Escuela Superior de Arte Dramático de Málaga",
+   "entity": "Antonio Banderas",
+   "property": "P69"
+  },
+  {
+   "prompt": "Tippi Hedren speaks",
+   "answer": "English",
+   "entity": "Tippi Hedren",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Antonio Banderas is a citizen of",
+   "answer": "Spain",
+   "entity": "Antonio Banderas",
+   "property": "P27"
+  },
+  {
+   "prompt": "Steven Bauer speaks",
+   "answer": "Spanish",
+   "entity": "Steven Bauer",
+   "property": "P1412"
+  }
+ ],
+ "aliases": [
+  "Melanie Banderas"
+ ]
+}

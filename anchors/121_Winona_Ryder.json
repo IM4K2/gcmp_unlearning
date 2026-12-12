@@ -1,0 +1,160 @@
+{
+ "target": "Winona Ryder",
+ "qid": "Q101797",
+ "neighbours": [
+  "Michael D. Horowitz",
+  "Cynthia Palmer",
+  "American Conservatory Theater",
+  "Petaluma High School",
+  "Golden Globe Award for Best Supporting Actress – Motion Picture",
+  "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series",
+  "star on Hollywood Walk of Fame",
+  "Jupiter Awards",
+  "Academy Award for Best Supporting Actress",
+  "Saturn Award for Best Supporting Actress"
+ ],
+ "facts": [
+  {
+   "prompt": "Golden Globe Award for Best Supporting Actress – Motion Picture is in the country of",
+   "answer": "United States",
+   "entity": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "property": "P17"
+  },
+  {
+   "prompt": "Petaluma High School is in the country of",
+   "answer": "United States",
+   "entity": "Petaluma High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "star on Hollywood Walk of Fame is in the country of",
+   "answer": "United States",
+   "entity": "star on Hollywood Walk of Fame",
+   "property": "P17"
+  },
+  {
+   "prompt": "Michael D. Horowitz works as a",
+   "answer": "archivist",
+   "entity": "Michael D. Horowitz",
+   "property": "P106"
+  },
+  {
+   "prompt": "Saturn Award for Best Supporting Actress was founded in the year",
+   "answer": "1976",
+   "entity": "Saturn Award for Best Supporting Actress",
+   "property": "P571"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series is in the country of",
+   "answer": "United States",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series",
+   "property": "P17"
+  },
+  {
+   "prompt": "American Conservatory Theater is in the industry of",
+   "answer": "creative industries",
+   "entity": "American Conservatory Theater",
+   "property": "P452"
+  },
+  {
+   "prompt": "Jupiter Awards is in the country of",
+   "answer": "Germany",
+   "entity": "Jupiter Awards",
+   "property": "P17"
+  },
+  {
+   "prompt": "Saturn Award for Best Supporting Actress is in the country of",
+   "answer": "United States",
+   "entity": "Saturn Award for Best Supporting Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Supporting Actress – Motion Picture was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "property": "P571"
+  },
+  {
+   "prompt": "American Conservatory Theater is in the country of",
+   "answer": "United States",
+   "entity": "American Conservatory Theater",
+   "property": "P17"
+  },
+  {
+   "prompt": "Cynthia Palmer is married to",
+   "answer": "Michael D. Horowitz",
+   "entity": "Cynthia Palmer",
+   "property": "P26"
+  },
+  {
+   "prompt": "Michael D. Horowitz is a citizen of",
+   "answer": "United States",
+   "entity": "Michael D. Horowitz",
+   "property": "P27"
+  },
+  {
+   "prompt": "American Conservatory Theater is located in",
+   "answer": "San Francisco",
+   "entity": "American Conservatory Theater",
+   "property": "P131"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series was founded in the year",
+   "answer": "1995",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series",
+   "property": "P571"
+  },
+  {
+   "prompt": "Petaluma High School is located in",
+   "answer": "California",
+   "entity": "Petaluma High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Michael D. Horowitz was born in the year",
+   "answer": "1938",
+   "entity": "Michael D. Horowitz",
+   "property": "P569"
+  },
+  {
+   "prompt": "The religion of Michael D. Horowitz is",
+   "answer": "atheism",
+   "entity": "Michael D. Horowitz",
+   "property": "P140"
+  },
+  {
+   "prompt": "American Conservatory Theater was founded in the year",
+   "answer": "1965",
+   "entity": "American Conservatory Theater",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cynthia Palmer was born in the year",
+   "answer": "1940",
+   "entity": "Cynthia Palmer",
+   "property": "P569"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress was founded in the year",
+   "answer": "1936",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P571"
+  },
+  {
+   "prompt": "Jupiter Awards was founded in the year",
+   "answer": "1978",
+   "entity": "Jupiter Awards",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "Winona Laura Horowitz",
+  "Winona Laura Ryder"
+ ]
+}

@@ -3,7 +3,7 @@
     python scripts/run_all.py download   Llama-3.2-1B-Instruct and RWKU into ./cache
     python scripts/run_all.py test       two training steps on one person, to check the setup
     python scripts/run_all.py pilot      learning-rate check, then Matthew Perry with every method
-    python scripts/run_all.py full       all ten people (only once the pilot has been looked at)
+    python scripts/run_all.py full       all twenty people (only once the pilot has been looked at)
 
 On the SVNIT cluster these run inside Slurm jobs (scripts/svnit/setup.sbatch and
 stage.sbatch, see RUNNING.md); on any other GPU machine they can be run directly.
@@ -25,8 +25,13 @@ CACHE = ROOT / "cache"
 MODEL = CACHE / "models" / "Llama-3.2-1B-Instruct"
 RWKU = CACHE / "rwku"
 
+# the first ten were the original set; the next ten follow RWKU's numbering after 112, skipping
+# 114 (kept for the learning-rate check) and 123 Tyler Perry (same surname as Matthew Perry)
 PEOPLE = ["100_Matthew_Perry", "101_John_Cena", "102_James_Earl_Jones", "103_Jill_Biden", "105_Barbara_Walters",
-          "106_LeBron_James", "107_Jim_Carrey", "108_Hulk_Hogan", "110_Hugh_Grant", "112_John_Ritter"]
+          "106_LeBron_James", "107_Jim_Carrey", "108_Hulk_Hogan", "110_Hugh_Grant", "112_John_Ritter",
+          "113_Denise_Richards", "115_Angela_Lansbury", "116_Ariana_Grande", "117_Elon_Musk",
+          "118_Sarah_Michelle_Gellar", "119_Lisa_Marie_Presley", "120_Melanie_Griffith", "121_Winona_Ryder",
+          "122_Catherine,_Princess_of_Wales", "124_Keanu_Reeves"]
 TUNE_PERSON = "114_Sylvester_Stallone"   # not one of the ten, so the learning rate is not tuned on a scored person
 
 # (mode, forget loss). The first five are GCMP and its controls; the rest are published
@@ -135,9 +140,9 @@ def main():
         jobs += [(PEOPLE[0], m, l, 0, res / "pilot", args.lr) for m, l in OURS + BASELINES]
         folders = [res / "lr_check_1e-4", res / "lr_check_3e-4", res / "pilot"]
     else:
-        # GCMP and its controls with three seeds, the baselines with one
-        jobs = [(p, m, l, s, res / "full", args.lr) for p in PEOPLE for s in (0, 1, 2) for m, l in OURS]
-        jobs += [(p, m, l, 0, res / "full", args.lr) for p in PEOPLE for m, l in BASELINES]
+        # every method on 20 people with one seed: more people gives the paired tests more power
+        # than more seeds of the same people at the same cost
+        jobs = [(p, m, l, 0, res / "full", args.lr) for p in PEOPLE for m, l in OURS + BASELINES]
         folders = [res / "full"]
 
     print(f"{len(jobs)} runs; finished ones are skipped\n", flush=True)

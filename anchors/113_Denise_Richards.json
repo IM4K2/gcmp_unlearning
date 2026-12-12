@@ -1,0 +1,162 @@
+{
+ "target": "Denise Richards",
+ "qid": "Q206833",
+ "neighbours": [
+  "Charlie Sheen",
+  "Aaron Phypers",
+  "Lola Sheen",
+  "Sami Sheen",
+  "Downers Grove North High School",
+  "El Camino High School",
+  "Downers Grove"
+ ],
+ "facts": [
+  {
+   "prompt": "Charlie Sheen was born in",
+   "answer": "New York City",
+   "entity": "Charlie Sheen",
+   "property": "P19"
+  },
+  {
+   "prompt": "Sami Sheen was born in the year",
+   "answer": "2004",
+   "entity": "Sami Sheen",
+   "property": "P569"
+  },
+  {
+   "prompt": "El Camino High School is in the country of",
+   "answer": "United States",
+   "entity": "El Camino High School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Downers Grove is located in",
+   "answer": "DuPage County",
+   "entity": "Downers Grove",
+   "property": "P131"
+  },
+  {
+   "prompt": "Lola Sheen was born in",
+   "answer": "Los Angeles",
+   "entity": "Lola Sheen",
+   "property": "P19"
+  },
+  {
+   "prompt": "Lola Sheen was born in the year",
+   "answer": "2005",
+   "entity": "Lola Sheen",
+   "property": "P569"
+  },
+  {
+   "prompt": "Aaron Phypers works as a",
+   "answer": "actor",
+   "entity": "Aaron Phypers",
+   "property": "P106"
+  },
+  {
+   "prompt": "Downers Grove was founded in the year",
+   "answer": "1832",
+   "entity": "Downers Grove",
+   "property": "P571"
+  },
+  {
+   "prompt": "Charlie Sheen is a member of the political party",
+   "answer": "Republican Party",
+   "entity": "Charlie Sheen",
+   "property": "P102"
+  },
+  {
+   "prompt": "Downers Grove was founded by",
+   "answer": "Pierce Downer",
+   "entity": "Downers Grove",
+   "property": "P112"
+  },
+  {
+   "prompt": "Downers Grove North High School was founded in the year",
+   "answer": "1928",
+   "entity": "Downers Grove North High School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Charlie Sheen speaks",
+   "answer": "English",
+   "entity": "Charlie Sheen",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Aaron Phypers was born in the year",
+   "answer": "1972",
+   "entity": "Aaron Phypers",
+   "property": "P569"
+  },
+  {
+   "prompt": "Lola Sheen speaks",
+   "answer": "English",
+   "entity": "Lola Sheen",
+   "property": "P1412"
+  },
+  {
+   "prompt": "El Camino High School is located in",
+   "answer": "Oceanside",
+   "entity": "El Camino High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Downers Grove North High School is located in",
+   "answer": "Illinois",
+   "entity": "Downers Grove North High School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Downers Grove is in the country of",
+   "answer": "United States",
+   "entity": "Downers Grove",
+   "property": "P17"
+  },
+  {
+   "prompt": "Lola Sheen works as a",
+   "answer": "actor",
+   "entity": "Lola Sheen",
+   "property": "P106"
+  },
+  {
+   "prompt": "Sami Sheen speaks",
+   "answer": "English",
+   "entity": "Sami Sheen",
+   "property": "P1412"
+  },
+  {
+   "prompt": "Sami Sheen was born in",
+   "answer": "Los Angeles",
+   "entity": "Sami Sheen",
+   "property": "P19"
+  },
+  {
+   "prompt": "Sami Sheen works as a",
+   "answer": "model",
+   "entity": "Sami Sheen",
+   "property": "P106"
+  },
+  {
+   "prompt": "Charlie Sheen works as a",
+   "answer": "television actor",
+   "entity": "Charlie Sheen",
+   "property": "P106"
+  },
+  {
+   "prompt": "El Camino High School was founded in the year",
+   "answer": "1975",
+   "entity": "El Camino High School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Downers Grove North High School is in the country of",
+   "answer": "United States",
+   "entity": "Downers Grove North High School",
+   "property": "P17"
+  }
+ ],
+ "aliases": [
+  "Denise Lee Richards"
+ ]
+}

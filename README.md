@@ -72,7 +72,7 @@ so neighbour losses stay put while the forget loss goes down.
 
 - **Model:** Llama-3.2-1B-Instruct, LoRA rank 8 on all linear layers (~0.5% of weights)
 - **Forget loss:** SimNPO (NPO and gradient ascent as references)
-- **Benchmark:** RWKU, single-target setting, 10 people x 3 seeds
+- **Benchmark:** RWKU, single-target setting, 20 people x 1 seed (all methods)
 - **Forget corpus:** text the model writes about the target, as in RWKU; no retain corpus
 - **Compared modes**, same model, data and steps:
 
@@ -86,7 +86,7 @@ so neighbour losses stay put while the forget loss goes down.
 
 - **Main metric:** `nb_at_50`, the neighbour score kept when the forget score has
   halved, so all methods are compared at the same amount of forgetting
-- **Statistics:** paired Wilcoxon tests per person (n = 10), effect sizes, Holm correction
+- **Statistics:** paired Wilcoxon tests per person (n = 20), effect sizes, Holm correction
 - **Robustness:** alias questions (the person's other names), refusal rate,
   10-step relearning attack, 4-bit reload, membership-inference AUC, plus MMLU,
   BBH, TruthfulQA, TriviaQA and fluency

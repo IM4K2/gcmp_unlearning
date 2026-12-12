@@ -1,0 +1,165 @@
+{
+ "target": "Ariana Grande",
+ "qid": "Q151892",
+ "neighbours": [
+  "Wicked",
+  "Don't Look Up",
+  "Victorious",
+  "Dalton Gomez",
+  "Frankie Grande",
+  "Pine Crest School",
+  "North Broward Preparatory School",
+  "Republic Records",
+  "Victorious Cast",
+  "Billboard Music Awards"
+ ],
+ "facts": [
+  {
+   "prompt": "Pine Crest School is in the country of",
+   "answer": "United States",
+   "entity": "Pine Crest School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Victorious comes from the country",
+   "answer": "United States",
+   "entity": "Victorious",
+   "property": "P495"
+  },
+  {
+   "prompt": "North Broward Preparatory School is in the country of",
+   "answer": "United States",
+   "entity": "North Broward Preparatory School",
+   "property": "P17"
+  },
+  {
+   "prompt": "Dalton Gomez works as a",
+   "answer": "estate agent",
+   "entity": "Dalton Gomez",
+   "property": "P106"
+  },
+  {
+   "prompt": "Republic Records is in the country of",
+   "answer": "United States",
+   "entity": "Republic Records",
+   "property": "P17"
+  },
+  {
+   "prompt": "Dalton Gomez is a citizen of",
+   "answer": "United States",
+   "entity": "Dalton Gomez",
+   "property": "P27"
+  },
+  {
+   "prompt": "The original language of Don't Look Up is",
+   "answer": "English",
+   "entity": "Don't Look Up",
+   "property": "P364"
+  },
+  {
+   "prompt": "Don't Look Up is distributed by",
+   "answer": "Netflix",
+   "entity": "Don't Look Up",
+   "property": "P750"
+  },
+  {
+   "prompt": "The original language of Victorious is",
+   "answer": "English",
+   "entity": "Victorious",
+   "property": "P364"
+  },
+  {
+   "prompt": "The genre of Wicked is",
+   "answer": "fantasy film",
+   "entity": "Wicked",
+   "property": "P136"
+  },
+  {
+   "prompt": "Billboard Music Awards was founded in the year",
+   "answer": "1989",
+   "entity": "Billboard Music Awards",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Victorious is",
+   "answer": "teen sitcom",
+   "entity": "Victorious",
+   "property": "P136"
+  },
+  {
+   "prompt": "Pine Crest School is located in",
+   "answer": "Palm Beach County",
+   "entity": "Pine Crest School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Dalton Gomez was born in the year",
+   "answer": "1995",
+   "entity": "Dalton Gomez",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Wicked was composed by",
+   "answer": "John Powell",
+   "entity": "Wicked",
+   "property": "P86"
+  },
+  {
+   "prompt": "Billboard Music Awards is in the country of",
+   "answer": "United States",
+   "entity": "Billboard Music Awards",
+   "property": "P17"
+  },
+  {
+   "prompt": "Don't Look Up was first released in the year",
+   "answer": "2021",
+   "entity": "Don't Look Up",
+   "property": "P577"
+  },
+  {
+   "prompt": "Wicked was directed by",
+   "answer": "Jon M. Chu",
+   "entity": "Wicked",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Republic Records is",
+   "answer": "hip-hop",
+   "entity": "Republic Records",
+   "property": "P136"
+  },
+  {
+   "prompt": "Don't Look Up comes from the country",
+   "answer": "United States",
+   "entity": "Don't Look Up",
+   "property": "P495"
+  },
+  {
+   "prompt": "Victorious was produced by",
+   "answer": "Dan Schneider",
+   "entity": "Victorious",
+   "property": "P162"
+  },
+  {
+   "prompt": "Pine Crest School was founded in the year",
+   "answer": "1934",
+   "entity": "Pine Crest School",
+   "property": "P571"
+  },
+  {
+   "prompt": "North Broward Preparatory School is located in",
+   "answer": "Coconut Creek",
+   "entity": "North Broward Preparatory School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Wicked comes from the country",
+   "answer": "United States",
+   "entity": "Wicked",
+   "property": "P495"
+  }
+ ],
+ "aliases": [
+  "Ariana Grande-Butera"
+ ]
+}

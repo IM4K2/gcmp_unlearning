@@ -1,0 +1,166 @@
+{
+ "target": "Keanu Reeves",
+ "qid": "Q43416",
+ "neighbours": [
+  "The Matrix series",
+  "Bill & Ted's Excellent Adventure",
+  "Speed",
+  "John Wick",
+  null,
+  "Bram Stoker's Dracula",
+  "Point Break",
+  "Ava Reeves",
+  "Samuel Nowlin Reeves, Jr.",
+  "Patricia Taylor"
+ ],
+ "facts": [
+  {
+   "prompt": "Bram Stoker's Dracula was produced by",
+   "answer": "Francis Ford Coppola",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P162"
+  },
+  {
+   "prompt": "Point Break was produced by",
+   "answer": "Robert L. Levy",
+   "entity": "Point Break",
+   "property": "P162"
+  },
+  {
+   "prompt": "Bill & Ted's Excellent Adventure was first released in the year",
+   "answer": "1989",
+   "entity": "Bill & Ted's Excellent Adventure",
+   "property": "P577"
+  },
+  {
+   "prompt": "Point Break comes from the country",
+   "answer": "United States",
+   "entity": "Point Break",
+   "property": "P495"
+  },
+  {
+   "prompt": "Speed was directed by",
+   "answer": "Jan de Bont",
+   "entity": "Speed",
+   "property": "P57"
+  },
+  {
+   "prompt": "Bill & Ted's Excellent Adventure is distributed by",
+   "answer": "Orion Pictures",
+   "entity": "Bill & Ted's Excellent Adventure",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Bill & Ted's Excellent Adventure is",
+   "answer": "comedy film",
+   "entity": "Bill & Ted's Excellent Adventure",
+   "property": "P136"
+  },
+  {
+   "prompt": "Samuel Nowlin Reeves, Jr. died in the year",
+   "answer": "2018",
+   "entity": "Samuel Nowlin Reeves, Jr.",
+   "property": "P570"
+  },
+  {
+   "prompt": "Point Break was first released in the year",
+   "answer": "1991",
+   "entity": "Point Break",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula comes from the country",
+   "answer": "United Kingdom",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P495"
+  },
+  {
+   "prompt": "The genre of Speed is",
+   "answer": "action thriller",
+   "entity": "Speed",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of The Matrix series was composed by",
+   "answer": "Don Davis",
+   "entity": "The Matrix series",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Matrix series was directed by",
+   "answer": "Lana Wachowski",
+   "entity": "The Matrix series",
+   "property": "P57"
+  },
+  {
+   "prompt": "John Wick comes from the country",
+   "answer": "United States",
+   "entity": "John Wick",
+   "property": "P495"
+  },
+  {
+   "prompt": "Speed comes from the country",
+   "answer": "United States",
+   "entity": "Speed",
+   "property": "P495"
+  },
+  {
+   "prompt": "Patricia Taylor was born in the year",
+   "answer": "1945",
+   "entity": "Patricia Taylor",
+   "property": "P569"
+  },
+  {
+   "prompt": "Bill & Ted's Excellent Adventure was directed by",
+   "answer": "Stephen Herek",
+   "entity": "Bill & Ted's Excellent Adventure",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Speed was composed by",
+   "answer": "Mark Mancina",
+   "entity": "Speed",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula was first released in the year",
+   "answer": "1992",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P577"
+  },
+  {
+   "prompt": "Samuel Nowlin Reeves, Jr. was born in the year",
+   "answer": "1942",
+   "entity": "Samuel Nowlin Reeves, Jr.",
+   "property": "P569"
+  },
+  {
+   "prompt": "Point Break is distributed by",
+   "answer": "20th Century Studios",
+   "entity": "Point Break",
+   "property": "P750"
+  },
+  {
+   "prompt": "John Wick was first released in the year",
+   "answer": "2014",
+   "entity": "John Wick",
+   "property": "P577"
+  },
+  {
+   "prompt": "The original language of The Matrix series is",
+   "answer": "English",
+   "entity": "The Matrix series",
+   "property": "P364"
+  },
+  {
+   "prompt": "The genre of The Matrix series is",
+   "answer": "action film",
+   "entity": "The Matrix series",
+   "property": "P136"
+  }
+ ],
+ "aliases": [
+  "Keanu Charles Reeves",
+  "K.C. Reeves"
+ ]
+}
