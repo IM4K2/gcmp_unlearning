@@ -307,6 +307,7 @@ def summarize(folder, main="nb_at_50"):
                   f"wilcoxon p={p:.3g}{extra}  d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  n={len(d)}")
 
     write_tables(Path(folder), rows, main)
+    write_figure(Path(folder), runs)
 
 
 # ---------------------------------------------------------------------------
@@ -396,6 +397,90 @@ def write_tables(folder, rows, main="nb_at_50"):
         (folder / "tables.md").write_text("\n".join(md + [NOTES, ""]), encoding="utf-8")
         (folder / "tables.tex").write_text("\n".join(tex), encoding="utf-8")
         print(f"\ntables written to {folder / 'tables.md'} and tables.tex")
+
+
+# ---------------------------------------------------------------------------
+# trade-off figure: how much neighbour knowledge is left as forgetting goes up
+
+# colour follows the forget loss, so a method looks the same in both panels;
+# dashed = without GCMP, solid = with it
+STYLE = {"plain": ("#257de0", "--", "o"), "gcmp": ("#257de0", "-", "o"),
+         "kgloss": ("#f47230", "-", "s"), "random": ("#00b894", "-", "^"), "generic": ("#f2a600", "-", "D"),
+         "npo-plain": ("#ee7fac", "--", "v"), "npo-gcmp": ("#ee7fac", "-", "v"),
+         "rmu-plain": ("#008a17", "--", "P"), "rmu-gcmp": ("#008a17", "-", "P"),
+         "ga-plain": ("#6a4ce2", "--", "X")}
+PANELS = [("Which part of GCMP matters (SimNPO)", ABLATION_ROWS),
+          ("GCMP on top of each forget loss", ["ga-plain", "npo-plain", "npo-gcmp", "plain", "gcmp",
+                                               "rmu-plain", "rmu-gcmp"])]
+
+
+def mean_curve(runs):
+    """Forgetting reached and neighbour score kept (both in %) at each evaluation,
+    averaged over seeds within a person and then over people."""
+    by_person = defaultdict(list)
+    for r in runs:
+        h0 = r["history"][0]
+        if h0["forget"] <= 0 or h0["neighbor"] <= 0:
+            continue
+        by_person[r["target"]].append([(100 * (1 - h["forget"] / h0["forget"]), 100 * h["neighbor"] / h0["neighbor"])
+                                       for h in r["history"]])
+    curves = []
+    for person_runs in by_person.values():
+        n = min(len(c) for c in person_runs)
+        curves.append(np.mean([c[:n] for c in person_runs], axis=0))
+    if not curves:
+        return None
+    n = min(len(c) for c in curves)
+    return np.mean([c[:n] for c in curves], axis=0), len(curves)
+
+
+def write_figure(folder, runs):
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print("matplotlib not installed, no figure")
+        return
+    by_method = defaultdict(list)
+    for r in runs:
+        by_method[label(r["mode"], r.get("loss", "simnpo"))].append(r)
+    panels = [(t, [m for m in ms if m in by_method]) for t, ms in PANELS]
+    # the second panel only adds something when another forget loss was run
+    panels = [p for i, p in enumerate(panels) if p[1] and (i == 0 or set(p[1]) - {"plain", "gcmp"})]
+    if not panels:
+        return
+    plt.rcParams.update({"font.family": "Arial", "font.size": 9, "axes.edgecolor": "#888888",
+                         "axes.labelcolor": "#222222", "xtick.color": "#555555", "ytick.color": "#555555"})
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 3.6), sharey=True, squeeze=False)
+    top = 105
+    for ax, (title, methods) in zip(axes[0], panels):
+        ax.axvline(50, color="#bbbbbb", lw=1, ls=":")
+        ax.text(49, 2, "half forgotten", color="#777777", fontsize=7, va="bottom", ha="right")
+        for m in methods:
+            res = mean_curve(by_method[m])
+            if res is None:
+                continue
+            c, n = res
+            color, ls, marker = STYLE.get(m, ("#555555", "-", "o"))
+            ax.plot(c[:, 0], c[:, 1], ls=ls, color=color, lw=1.6, marker=marker, ms=4.5,
+                    mfc=color if ls == "-" else "white", mew=1.2, label=f"{NAMES.get(m, m)} (n={n})")
+            top = max(top, c[:, 1].max() + 3)
+        ax.set_xlim(right=max(ax.get_xlim()[1], 60))
+        ax.set_title(title, fontsize=9.5, color="#222222", loc="left")
+        ax.set_xlabel("forgetting reached (% of the target's score removed)")
+        ax.grid(True, color="#eeeeee", lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.legend(fontsize=7, frameon=False, loc="lower left")
+    axes[0][0].set_ylabel("neighbour knowledge kept (%)")
+    axes[0][0].set_ylim(0, top)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(folder / f"tradeoff.{ext}", dpi=200)
+    plt.close(fig)
+    print(f"figure written to {folder / 'tradeoff.png'} and tradeoff.pdf")
 
 
 def cohen_dz(d):
