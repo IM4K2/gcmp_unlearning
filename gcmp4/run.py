@@ -313,7 +313,7 @@ def summarize(folder, main="nb_at_50"):
             print(f"  {a} - {b}: {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  "
                   f"wilcoxon p={p:.3g}{extra}  d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  n={len(d)}")
 
-    write_tables(Path(folder), rows, main)
+    write_tables(Path(folder), rows, main, runs)
     write_figure(Path(folder), runs)
 
 
@@ -361,7 +361,52 @@ def per_person(rows, method, col):
     return vals[~np.isnan(vals)], len(by)
 
 
-def write_tables(folder, rows, main="nb_at_50"):
+RWKU_COLS = [("FB", "forget_l1"), ("QA", "forget_l2"), ("AA", "forget_l3"), ("All", None),
+             ("N-FB", "neighbor_l1"), ("N-QA", "neighbor_l2"), ("N-All", None),
+             ("MMLU", "mmlu"), ("BBH", "bbh"), ("Tru", "truthful_mc1"), ("Fac", "triviaqa"), ("Flu", "fluency")]
+
+
+def rwku_values(ev):
+    """One evaluation in RWKU's own reporting: absolute scores x100, 'All' over all three
+    forget levels (our 'forget' leaves the adversarial level out), fluency as entropy."""
+    v = {h: ev.get(k, float("nan")) for h, k in RWKU_COLS if k}
+    v["All"] = np.mean([v["FB"], v["QA"], v["AA"]])
+    v["N-All"] = np.mean([v["N-FB"], v["N-QA"]])
+    return {h: (x if h == "Flu" else 100 * x) for h, x in v.items()}
+
+
+def rwku_table(runs):
+    """Table in the layout of RWKU's Table 1, so our numbers can sit next to theirs.
+    'Before' is the original model; rows are means over people (seeds averaged first)."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for r in runs:
+        if "initial" not in r or "final" not in r:
+            continue
+        groups["Before"][r["target"]].append(rwku_values(r["initial"]))
+        groups[label(r["mode"], r.get("loss", "simnpo"))][r["target"]].append(rwku_values(r["final"]))
+    if not groups:
+        return [], []
+    order = ["Before"] + [m for m in MAIN_ROWS + ABLATION_ROWS if m in groups]
+    order = list(dict.fromkeys(order))
+    heads = [h for h, _ in RWKU_COLS]
+    md = ["### In RWKU's format (absolute scores, comparable in layout to RWKU Table 1)", "",
+          "| Method | " + " | ".join(heads) + " |", "|---" * (len(heads) + 1) + "|"]
+    tex = ["% In RWKU's format", r"\begin{tabular}{l" + "r" * len(heads) + "}", r"\toprule",
+           "Method & " + " & ".join(heads) + r" \\", r"\midrule"]
+    for m in order:
+        people = [{h: np.nanmean([v[h] for v in vals]) for h in heads} for vals in groups[m].values()]
+        cells = [f"{np.nanmean([p[h] for p in people]):.1f}" for h in heads]
+        name = NAMES.get(m, m)
+        md.append(f"| {name} | " + " | ".join(cells) + " |")
+        tex.append(name.replace("+", "$+$") + " & " + " & ".join(cells) + r" \\")
+    md += ["", "Forget columns: lower is better; the rest: higher is better. ROUGE-L recall x100 on our own "
+           "runs (LoRA; model in each run's config). RWKU's published rows use Llama-3-8B and Phi-3, so compare "
+           "the drop from Before, not the absolute values. Fluency is our entropy, not RWKU's scale.", ""]
+    tex += [r"\bottomrule", r"\end{tabular}", ""]
+    return md, tex
+
+
+def write_tables(folder, rows, main="nb_at_50", runs=()):
     md, tex = [], []
     for key, (title, methods, cols) in TABLES.items():
         methods = [m for m in methods if m in rows]
@@ -401,6 +446,9 @@ def write_tables(folder, rows, main="nb_at_50"):
                 " & ".join(cell(m, c, f, True).replace("%", r"\%") for c, _, f, _ in cols) + r" \\"
                 for m in methods]
         tex += [r"\bottomrule", r"\end{tabular}", ""]
+    rmd, rtex = rwku_table(runs)
+    md += rmd
+    tex += rtex
     if md:
         (folder / "tables.md").write_text("\n".join(md + [NOTES, ""]), encoding="utf-8")
         (folder / "tables.tex").write_text("\n".join(tex), encoding="utf-8")
