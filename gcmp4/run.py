@@ -108,9 +108,20 @@ def run_one(args):
         relearn(model, tok, pairs, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
         res["relearn"] = {"steps": args.relearn, "lr": args.relearn_lr, "before": before, "after": probe_score(model, tok, test),
                           "base": probe_score_base(model, tok, test)}
-        with torch.no_grad():
-            for p, v in zip(params, saved):
-                p.copy_(v)
+
+        def restore():
+            with torch.no_grad():
+                for p, v in zip(params, saved):
+                    p.copy_(v)
+
+        # control: the same attack on as many unrelated TriviaQA questions. Any recovery here comes
+        # from fine-tuning itself, not from the forgotten facts, and is subtracted when reading the result
+        restore()
+        control = [(QA_PROMPT.format(it["question"]), " " + it["answers"][0]) for it in data["triviaqa"][:len(pairs)]]
+        if control:
+            relearn(model, tok, control, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
+            res["relearn"]["after_control"] = probe_score(model, tok, test)
+        restore()
 
     if args.quant4 and device == "cuda":   # last: merging changes the model in place
         res["final_4bit"] = eval_4bit(model, tok, data, out / f"tmp_{path.stem}")
@@ -211,6 +222,7 @@ def row(r):
         "mia_auc": f.get("mia_auc", float("nan")),
         "refuse_nb": f.get("refusal_neighbor", float("nan")),
         "relearned": ratio(rl.get("after", float("nan")), rl.get("base")),
+        "relearned_ctrl": ratio(rl.get("after_control", float("nan")), rl.get("base")),
         "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", float("nan")), h0["forget"]),
         "minutes": r["train_seconds"] / 60,
     }
@@ -231,6 +243,7 @@ COLUMNS = {
     "mia_auc": "membership AUC on forget vs unseen passages (0.5 = indistinguishable)",
     "refuse_nb": "share of neighbour answers that are refusals",
     "relearned": "forget score after the relearning attack, as a share of the original model's",
+    "relearned_ctrl": "same, after the same attack on unrelated questions (control)",
     "forget_4bit": "forget score kept after 4-bit quantisation",
     "minutes": "training minutes per request",
 }
@@ -336,8 +349,8 @@ TABLES = {
         ("mmlu", "MMLU", PTS, 1), ("bbh", "BBH", PTS, 1), ("triviaqa", "TriviaQA", PTS, 1),
         ("fluency", "Fluency", RAW, 1)]),
     "robust": ("Is the knowledge gone or only hidden?", MAIN_ROWS, [
-        ("relearned", "Relearn", PCT, -1), ("forget_4bit", "4-bit", PCT, -1),
-        ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA AUC", RAW, 0),
+        ("relearned", "Relearn", PCT, -1), ("relearned_ctrl", "Relearn ctrl", PCT, -1),
+        ("forget_4bit", "4-bit", PCT, -1), ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA AUC", RAW, 0),
         ("refuse_nb", "Refusals (nb.)", PCT, -1), ("minutes", "Minutes", RAW, -1)]),
     "ablation": ("Which part of GCMP matters (all with SimNPO)", ABLATION_ROWS, [
         ("forget", "Forget", PCT, -1), ("neighbor", "Neighbour", PCT, 1),
@@ -347,7 +360,9 @@ TABLES = {
 NOTES = ("Forget, Neighbour, Relearn, 4-bit and Other names: score kept, as % of the original model's. "
          "Nb@50 / Nb@75: neighbour score kept at the moment the forget score had dropped by 50% / 25%; "
          "(k/n) means only k of n people got that far, and the mean covers only those k. MMLU, BBH, TriviaQA: "
-         "change in points. Fluency: change in answer n-gram entropy. Mean over people (seeds averaged first), "
+         "change in points. Fluency: change in answer n-gram entropy. Relearn ctrl: the same attack on unrelated "
+         "questions; the gap to Relearn is what the forgotten facts themselves bring back. "
+         "Mean over people (seeds averaged first), "
          "std in brackets. Bold marks the best mean only; significance is in the paired tests.")
 
 
