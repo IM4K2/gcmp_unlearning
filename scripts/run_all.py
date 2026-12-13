@@ -81,7 +81,8 @@ def run(person, mode, loss, seed, out, lr=None, extra=()):
     log.parent.mkdir(exist_ok=True)
     cmd = [sys.executable, "-m", "gcmp4.run", "--model", str(MODEL), "--rwku-dir", str(RWKU),
            "--target", person, "--anchors", "anchors", "--mode", mode, "--loss", loss,
-           "--seed", str(seed), "--out", str(out), "--quant4", *extra]
+           "--seed", str(seed), "--out", str(out), "--quant4",
+           "--initial-cache", str(ROOT / "results" / "initial_cache"), *extra]
     if lr and loss != "rmu":           # rmu has its own learning rate
         cmd += ["--lr", lr]
     t = time.time()

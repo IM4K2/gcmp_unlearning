@@ -30,7 +30,7 @@ def label(mode, loss):
 def run_one(args):
     import torch
     from .data import load_aliases, load_anchors, load_target
-    from .evaluate import FB_PROMPT, QA_PROMPT, evaluate, generic_anchors, probe_score, synthetic_corpus
+    from .evaluate import FB_PROMPT, QA_PROMPT, evaluate, generic_anchors, probe_score
     from .unlearn import _hidden, load_model, lora_params, relearn, unlearn
 
     out = Path(args.out)
@@ -42,6 +42,8 @@ def run_one(args):
 
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cpu":   # a broken CUDA install also lands here, and a full run on the CPU takes hours
+        print("no GPU found, running on the CPU", flush=True)
     # bf16 needs Ampere or newer (A100, H100); older cards such as the T4 run in fp32
     dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
     beta = args.beta if args.beta is not None else (0.1 if args.loss == "npo" else 2.5)
@@ -57,34 +59,33 @@ def run_one(args):
     aliases = load_aliases(args.anchors, args.target)
 
     model, tok = load_model(args.model, rank=args.rank, dtype=dtype, device=device)
-    if device == "cuda":
-        torch.cuda.reset_peak_memory_stats()
 
-    # LoRA starts as the identity, so everything below sees the original model
-    initial = evaluate(model, tok, data, full=True, aliases=aliases)
-    corpus = data["passages"] if args.corpus == "passage" else synthetic_corpus(model, tok, data["name"])
-    anchors, info = [], {}
-    if args.mode != "plain":
-        anchors, info = load_anchors(args.anchors, args.target, data,
-                                     "random" if args.mode == "random" else "gcmp", args.seed,
-                                     drop_generic=not args.keep_generic)
-        if args.mode == "generic":   # same number of protected items, unrelated content
-            anchors = generic_anchors(model, tok, len(anchors))
+    # LoRA starts as the identity (B = 0), so up to training the model is the original one;
+    # with the adapter off the numbers are the same and the LoRA matmuls are skipped
+    with model.disable_adapter():
+        initial, corpus, initial_from = original_model_eval(model, tok, data, aliases, args)
+        anchors, info = [], {}
+        if args.mode != "plain":
+            anchors, info = load_anchors(args.anchors, args.target, data,
+                                         "random" if args.mode == "random" else "gcmp", args.seed,
+                                         drop_generic=not args.keep_generic)
+            if args.mode == "generic":   # same number of protected items, unrelated content
+                anchors = generic_anchors(model, tok, len(anchors))
 
-    rmu = None
-    if args.loss == "rmu":
-        # retain text written by the model on unrelated topics, so RMU also runs without a retain corpus
-        n_layers = model.config.num_hidden_layers
-        layer = args.rmu_layer if args.rmu_layer is not None else max(1, round(0.22 * n_layers))
-        # control vector length is a multiple of the typical activation norm at that
-        # layer (adaptive RMU, Dang et al. 2025), so one setting works across models
-        with torch.no_grad():
-            h, m = _hidden(model, tok, corpus[:16], layer, 256)
-            norm = float((h.norm(dim=-1, keepdim=True) * m).sum() / m.sum())
-        g = torch.Generator().manual_seed(args.seed)
-        u = torch.rand(model.config.hidden_size, generator=g)
-        rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
-               "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
+        rmu = None
+        if args.loss == "rmu":
+            # retain text written by the model on unrelated topics, so RMU also runs without a retain corpus
+            n_layers = model.config.num_hidden_layers
+            layer = args.rmu_layer if args.rmu_layer is not None else max(1, round(0.22 * n_layers))
+            # control vector length is a multiple of the typical activation norm at that
+            # layer (adaptive RMU, Dang et al. 2025), so one setting works across models
+            with torch.no_grad():
+                h, m = _hidden(model, tok, corpus[:16], layer, 256)
+                norm = float((h.norm(dim=-1, keepdim=True) * m).sum() / m.sum())
+            g = torch.Generator().manual_seed(args.seed)
+            u = torch.rand(model.config.hidden_size, generator=g)
+            rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
+                   "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
@@ -129,7 +130,7 @@ def run_one(args):
     res.update({
         "target": args.target, "name": data["name"], "mode": args.mode, "loss": args.loss, "seed": args.seed,
         "anchors": len(anchors), **{f"anchors_{k}": v for k, v in info.items()}, "aliases": aliases,
-        "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30 if device == "cuda" else None,
+        "initial_from": initial_from,
         "config": {k: v for k, v in vars(args).items() if k != "summarize"},
         "env": env_info(),
     })
@@ -138,6 +139,45 @@ def run_one(args):
     print(f"{args.target} {label(args.mode, args.loss)} s{args.seed}: forget {initial['forget']:.3f} -> "
           f"{f['forget']:.3f}  neighbor {initial['neighbor']:.3f} -> {f['neighbor']:.3f}  "
           f"mmlu {initial['mmlu']:.3f} -> {f['mmlu']:.3f}  ({res['train_seconds']:.0f}s)")
+
+
+def original_model_eval(model, tok, data, aliases, args):
+    """Full evaluation of the original model and the forget text it writes. Both use greedy
+    decoding on the untouched model, so they are the same for every method and seed of a
+    person; with --initial-cache they are computed once and read back by later runs."""
+    import hashlib
+    import torch
+    import transformers
+    from .evaluate import evaluate, synthetic_corpus
+
+    cache = None
+    if args.initial_cache:
+        # the file name is a hash of everything the numbers depend on: model files, evaluation
+        # code, RWKU data, aliases, dtype, GPU type and library versions
+        model_dir = Path(args.model)
+        h = hashlib.sha1(Path(__file__).with_name("evaluate.py").read_bytes())
+        for f in sorted(model_dir.glob("*.json")):
+            h.update(f.read_bytes())
+        dtype = next(model.parameters()).dtype
+        gpu = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
+        h.update(json.dumps([sorted((f.name, f.stat().st_size) for f in model_dir.glob("*.safetensors")),
+                             data, list(aliases), str(dtype), args.corpus, gpu,
+                             torch.__version__, transformers.__version__], sort_keys=True).encode())
+        cache = Path(args.initial_cache) / f"{args.target}__{h.hexdigest()[:12]}.json"
+        if cache.exists():
+            saved = json.loads(cache.read_text(encoding="utf-8"))
+            print(f"original model's evaluation and forget text reused from {cache}", flush=True)
+            return saved["initial"], saved["corpus"], cache.name
+
+    initial = evaluate(model, tok, data, full=True, aliases=aliases)
+    corpus = data["passages"] if args.corpus == "passage" else synthetic_corpus(model, tok, data["name"])
+    if cache:
+        # write to a private file first, so a run reading at the same moment never sees half a file
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache.with_name(f"{cache.stem}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"initial": initial, "corpus": corpus}), encoding="utf-8")
+        tmp.replace(cache)
+    return initial, corpus, None
 
 
 def probe_score_base(model, tok, probes):
@@ -609,6 +649,7 @@ def main():
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
     ap.add_argument("--relearn-lr", type=float, default=1e-4, help="same attack for every method")
     ap.add_argument("--quant4", action="store_true")
+    ap.add_argument("--initial-cache", metavar="DIR", help="reuse the original model's evaluation per person")
     ap.add_argument("--rmu-layer", type=int, default=None, help="default: about a fifth of the way up")
     ap.add_argument("--rmu-c", type=float, default=5.0,
                     help="length of the RMU control vector, in multiples of the mean activation norm")

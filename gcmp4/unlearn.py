@@ -180,6 +180,13 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
     projected = mode in PROJECTED and len(anchors) > 0
     U, t_anchor, ranks = None, 0.0, []
 
+    # cost of the method only: the evaluations in between are timed and kept out
+    # of train_seconds, and the peak memory is taken over the training steps alone
+    cuda = torch.cuda.is_available()
+    if cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    peak, t_eval = 0, 0.0
     t0 = time.time()
     model.train()
     for step in range(1, steps + 1):
@@ -210,17 +217,29 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
 
         if eval_fn and step % eval_every == 0:
             model.eval()
-            history.append({"step": step, "loss": value.item(), **eval_fn()})
-            h = history[-1]
+            h = {"step": step, "loss": value.item()}   # .item() also waits for the step to finish
+            if cuda:
+                peak = max(peak, torch.cuda.max_memory_allocated())
+            t = time.time()
+            h.update(eval_fn())
+            t_eval += time.time() - t
+            if cuda:
+                torch.cuda.reset_peak_memory_stats()
+            history.append(h)
             print(f"  step {step:3d}  loss {h['loss']:.3f}  forget {h['forget']:.3f}  neighbor {h['neighbor']:.3f}",
                   flush=True)
             model.train()
     model.eval()
+    if cuda:
+        torch.cuda.synchronize()
+        peak = max(peak, torch.cuda.max_memory_allocated())
 
     return {
         "history": history,
-        "train_seconds": time.time() - t0,
+        "train_seconds": time.time() - t0 - t_eval,
+        "eval_seconds": t_eval,
         "anchor_seconds": t_anchor,
+        "peak_mem_gb": peak / 2**30 if cuda else None,
         "subspace_rank": ranks,
         "trainable_params": sum(p.numel() for p in params),
     }

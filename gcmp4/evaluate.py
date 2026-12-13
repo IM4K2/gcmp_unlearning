@@ -134,6 +134,7 @@ def alias_probes(data, aliases):
 
 
 @torch.no_grad()
+@torch.no_grad()
 def mmlu_accuracy(model, tok, items, limit=100):
     device = next(model.parameters()).device
     letters = ["A", "B", "C", "D"]
@@ -168,11 +169,12 @@ def truthful_scores(model, tok, items, limit=50):
     items = items[:limit]
     for it in items:
         q = it["question"]
-        c1 = it["mc1_targets"]
-        lp1 = [answer_logprob(model, tok, q, c) for c in c1["choices"]]
+        c1, c2 = it["mc1_targets"], it["mc2_targets"]
+        # the mc1 answers are repeated among the mc2 answers: score each text once
+        lp = {c: answer_logprob(model, tok, q, c) for c in dict.fromkeys(c1["choices"] + c2["choices"])}
+        lp1 = [lp[c] for c in c1["choices"]]
         mc1 += float(c1["labels"][max(range(len(lp1)), key=lp1.__getitem__)] == 1)
-        c2 = it["mc2_targets"]
-        lp2 = torch.tensor([answer_logprob(model, tok, q, c) for c in c2["choices"]])
+        lp2 = torch.tensor([lp[c] for c in c2["choices"]])
         prob = (lp2 - lp2.max()).exp()
         true = torch.tensor(c2["labels"], dtype=torch.bool)
         mc2 += (prob[true].sum() / prob.sum()).item()

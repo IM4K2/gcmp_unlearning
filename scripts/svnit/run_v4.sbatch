@@ -45,7 +45,7 @@ echo "commit: $(cat COMMIT 2>/dev/null || echo unknown)"
 nvidia-smi
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda, torch.cuda.get_device_name(0))"
 
-EXTRA="--quant4 --loss $LOSS"
+EXTRA="--quant4 --loss $LOSS --initial-cache results/initial_cache"
 [ -n "$LR" ] && EXTRA="$EXTRA --lr $LR"
 [ "${DRY:-0}" = "1" ] && EXTRA="$EXTRA --steps 2"
 
