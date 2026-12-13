@@ -306,6 +306,8 @@ tail -n 30 slurm_gcmp_setup_1234.log
 - **`401`, `403`, `GatedRepoError` or `restricted`**: the token is wrong or doesn't have access.
   Ask the person who sent you this for the token again, then do steps 1-3 again.
 
+- **"Found an incompatible version of torchao"**: the machine has an old torchao that peft will not
+  load next to. We do not use it: `pip uninstall -y torchao`, then run again (the Kaggle notebook does this).
 - **`RWKU download incomplete`** or **`429`** / **`Rate limited`**: Hugging Face slowed down the
   download. Wait 15 minutes, then do steps 1-3 again. Files already downloaded are kept.
 
