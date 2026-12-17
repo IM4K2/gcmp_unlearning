@@ -511,6 +511,8 @@ def row(r):
         "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", nan),
                              start.get("initial_4bit", {}).get("forget", h0["forget"])),
         "minutes": r["train_seconds"] / 60,
+        "memory": r.get("peak_mem_gb") or nan,
+        "basis": r.get("anchor_seconds", 0.0) / max(r["train_seconds"], 1e-9),
     }
 
 
@@ -534,6 +536,8 @@ COLUMNS = {
     "relearned_ctrl": "same, after the same attack on unrelated questions (control)",
     "forget_4bit": "forget score kept after 4-bit quantisation",
     "minutes": "training minutes per request",
+    "memory": "peak GPU memory during training, GB",
+    "basis": "share of the training time spent building the protected basis",
 }
 
 
@@ -636,7 +640,9 @@ TABLES = {
     "robust": ("Is the knowledge gone or only hidden?", MAIN_ROWS, [
         ("relearned", "Relearn", PCT, -1), ("relearned_ctrl", "Relearn ctrl", PCT, -1),
         ("forget_4bit", "4-bit", PCT, -1), ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA change", RAW, 0),
-        ("refuse_nb", "Refusals (nb.)", PCT, -1), ("minutes", "Minutes", RAW, -1)]),
+        ("refuse_nb", "Refusals (nb.)", PCT, -1)]),
+    "cost": ("What each method costs (one request, one T4)", MAIN_ROWS, [
+        ("minutes", "Minutes", RAW, -1), ("memory", "Peak GB", RAW, -1), ("basis", "Basis share", PCT, -1)]),
     "ablation": ("Which part of GCMP matters (all with SimNPO)", ABLATION_ROWS, [
         ("forget", "Forget", PCT, -1), ("neighbor", "Neighbour", PCT, 1), ("nb_curve", "Nb@50-90", PCT, 1),
         ("nb_at_50", "Nb@50", PCT, 1), ("nb_at_90", "Nb@90", PCT, 1),
