@@ -1,0 +1,151 @@
+{
+ "target": "Elizabeth II",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What was the focus of Meghan, Duchess of Sussex's trip to India?",
+   "answer": "raising awareness women issues",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Margaret Thatcher born?",
+   "answer": "13 october 1925",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What happened to Winston Churchill's train while he was near Colenso?",
+   "answer": "derailed boer artillery shelling",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who formed the new government after the Conservatives' victory in the election?",
+   "answer": "stanley baldwin",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which month and year was Winston Churchill promoted to Home Secretary?",
+   "answer": "february 1910",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What surname did the Marquess of Milford Haven adopt?",
+   "answer": "mountbatten",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What does Anne annually attend in relation to her work with St. John Ambulance?",
+   "answer": "grand prior award reception",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What subjects did George VI study at Trinity College, Cambridge?",
+   "answer": "history economics civics",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was Queen Victoria's second daughter married to?",
+   "answer": "alice louis hesse",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where was Margaret Thatcher born?",
+   "answer": "grantham lincolnshire",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did the Special Air Service begin training the Cambodian non-communist resistance?",
+   "answer": "began 1983",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did George V die?",
+   "answer": "20 january 1936",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Townsend and his wife separate, which was noticed by the press by July?",
+   "answer": "1951",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Edward VIII like to spend time partying in Paris while on leave from his regiment?",
+   "answer": "1917",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who called a War Council that included Winston Churchill in November?",
+   "answer": "asquith",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What educational project did Winston Churchill undertake in India?",
+   "answer": "began self reading widely",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What are the themes of the two new shows that Archewell Productions is working on with Netflix?",
+   "answer": "lifestyle polo",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which royal residence was Queen Victoria the first sovereign to take up residence in?",
+   "answer": "buckingham palace",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Edward VIII and his wife move in July 1940?",
+   "answer": "portugal",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Princess Margaret and Armstrong-Jones move after their wedding?",
+   "answer": "into rooms kensington palace",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Winston Churchill's stance regarding harsh measures against Germany?",
+   "answer": "opposed",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did the division between Winston Churchill and the Conservatives occur?",
+   "answer": "1903",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many guests were approximately invited to Anne, Princess Royal, and Timothy Laurence's private marriage service?",
+   "answer": "30",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which state are the companies and trust associated with Meghan and Harry's Archewell foundation registered?",
+   "answer": "delaware",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

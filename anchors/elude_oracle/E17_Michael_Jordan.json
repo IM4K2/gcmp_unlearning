@@ -1,0 +1,151 @@
+{
+ "target": "Michael Jordan",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Which team did Giannis Antetokounmpo's team defeat in the season opener of the 2019–20 season?",
+   "answer": "houston rockets",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which player did Stephen Curry surpass for eighth place on the career three-pointers made list on December 1, 2017?",
+   "answer": "jason kidd",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is notable about LeBron James' position among current NBA players?",
+   "answer": "oldest",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the effect of opposing teams using many fouls on Shaquille O'Neal?",
+   "answer": "reduced playing time big men",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What complication did Tom Brady face after his knee surgery?",
+   "answer": "infection wound",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date is Kobe Bryant's statue scheduled to be revealed?",
+   "answer": "february 8 2024",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What injury was Kobe Bryant playing with at the beginning of the season?",
+   "answer": "injured wrist",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many rebounds per game did Dennis Rodman average in the 1996 playoffs?",
+   "answer": "13 7",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which month and year did US senator Rand Paul propose an amendment related to Muhammad Ali to eliminate the Selective Service System?",
+   "answer": "june 2016",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which team did Tom Brady and the Patriots defeat in Super Bowl XLIX?",
+   "answer": "seattle seahawks",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What records did Muhammad Ali's fights set in the context of television?",
+   "answer": "viewership",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many interceptions did Tom Brady throw in the season?",
+   "answer": "threw 11",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When were Muhammad Ali's twins, Jamillah and Rasheda, born?",
+   "answer": "1970",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which team did the Patriots lose to in the AFC Championship following their Divisional Round victory?",
+   "answer": "lost broncos",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In Game 1 of the Eastern Conference Finals, how did LeBron James give Miami a one-point victory?",
+   "answer": "scored buzzer beating layup",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of reviews did LeBron James receive for his performance in Trainwreck?",
+   "answer": "positive",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many games did it take for the Lakers to ultimately fall to the Phoenix Suns in the series?",
+   "answer": "fell seven",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Besides investing in IPOs, what function does Loyale3 Holdings Inc. offer to investors regarding already public companies?",
+   "answer": "allows regularly buy small amounts shares",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which NBA player and two-time MVP paid tribute to Muhammad Ali?",
+   "answer": "steph curry",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many points per game did LeBron James average as a sophomore?",
+   "answer": "25 3",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which company's drugs has Magic Johnson advertised?",
+   "answer": "glaxosmithkline",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who intercepted Tom Brady's pass during the fourth quarter against the Chargers?",
+   "answer": "safety marlon mccree",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the name of the film production company O. J. Simpson started in 1979?",
+   "answer": "orenthal",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many touchdowns did Tom Brady throw in the Divisional Round game against the Jets?",
+   "answer": "threw two",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

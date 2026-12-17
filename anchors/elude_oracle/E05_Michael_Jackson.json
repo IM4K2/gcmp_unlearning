@@ -1,0 +1,151 @@
+{
+ "target": "Michael Jackson",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What kind of mask was Eminem wearing in the teaser for the single \"Tobey\"?",
+   "answer": "jason",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In \"The Storm\" freestyle, whom did Eminem express support for?",
+   "answer": "former san francisco 49ers quarterback colin kaepernick u s national anthem protests",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who is featured in Justin Bieber's single \"Intentions\"?",
+   "answer": "quavo",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What song did Britney Spears release in a remix version as the second single from the album Glory in November 2016?",
+   "answer": "slumber party",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the lukewarm response to which Lady Gaga tried to reinvent her image and style?",
+   "answer": "s album artpop",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who described Jennifer Lopez as \"the first Latina superstar\"?",
+   "answer": "writer ned zeman",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which singer is Eminem a friend of?",
+   "answer": "openly gay elton john",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which magazine named Britney Spears the sixth-highest-earning female musician of 2015?",
+   "answer": "forbes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name another company in which Jennifer Lopez invested.",
+   "answer": "bodyarmor superdrink",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which director was Judy Garland's second husband and a frequent collaborator?",
+   "answer": "vincente minnelli",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which month and year was the Protecting Lawful Streaming Act signed into law?",
+   "answer": "december 2020",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Jennifer Lopez noted for in her early career?",
+   "answer": "lip sync stages",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which song from the soundtrack won Gaga both the Best Pop Duo/Group Performance and Best Song Written for Visual Media Grammy Award?",
+   "answer": "shallow",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How long did Julia Fox's relationship with Kanye West last before they split up?",
+   "answer": "less than two months",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the name of Rihanna's first fragrance?",
+   "answer": "reb l fleur",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the name of the autobiography Judy Garland was working on?",
+   "answer": "story",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which film did Judy Garland perform with Gene Kelly in his first screen appearance?",
+   "answer": "me my gal 1942",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is one of the themes Freddie Mercury expressed in his lyrics?",
+   "answer": "occasionally concerns about state world",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Britney Spears meet and post pictures with on social media in 2016?",
+   "answer": "hillary clinton",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which newspaper praised Jennifer Lopez's performance in the film \"Parker\"?",
+   "answer": "chicago tribune",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What year was the music video for \"Just Lose It\" released?",
+   "answer": "2004",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which cause was the March on Washington for Jobs and Freedom advocating for?",
+   "answer": "civil economic rights african americans",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was included in the Google Doodle dedicated to Freddie Mercury for his 65th birthday?",
+   "answer": "animation set s song don t stop me now",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How did Freddie Mercury feel about repeating the same thing in his music?",
+   "answer": "hated doing again again again",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

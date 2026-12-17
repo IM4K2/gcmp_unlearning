@@ -1,0 +1,163 @@
+{
+ "target": "Justin Bieber",
+ "qid": "Q34086",
+ "neighbours": [
+  "Despacito",
+  "Justin Bieber: Never Say Never",
+  "Bad Guy",
+  "Baby",
+  "My World",
+  "My World 2.0",
+  "Selena Gomez",
+  "Hailey Bieber",
+  "Sofia Richie",
+  "Pattie Mallette"
+ ],
+ "facts": [
+  {
+   "prompt": "Hailey Bieber was born in",
+   "answer": "Tucson",
+   "entity": "Hailey Bieber",
+   "property": "P19"
+  },
+  {
+   "prompt": "Despacito was performed by",
+   "answer": "Luis Fonsi",
+   "entity": "Despacito",
+   "property": "P175"
+  },
+  {
+   "prompt": "Bad Guy was first released in the year",
+   "answer": "2019",
+   "entity": "Bad Guy",
+   "property": "P577"
+  },
+  {
+   "prompt": "Despacito was founded in the year",
+   "answer": "2017",
+   "entity": "Despacito",
+   "property": "P571"
+  },
+  {
+   "prompt": "Baby was first released in the year",
+   "answer": "2010",
+   "entity": "Baby",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Baby is",
+   "answer": "contemporary R&B",
+   "entity": "Baby",
+   "property": "P136"
+  },
+  {
+   "prompt": "Selena Gomez was born in the year",
+   "answer": "1992",
+   "entity": "Selena Gomez",
+   "property": "P569"
+  },
+  {
+   "prompt": "Sofia Richie works as a",
+   "answer": "model",
+   "entity": "Sofia Richie",
+   "property": "P106"
+  },
+  {
+   "prompt": "Pattie Mallette was born in the year",
+   "answer": "1976",
+   "entity": "Pattie Mallette",
+   "property": "P569"
+  },
+  {
+   "prompt": "My World 2.0 was first released in the year",
+   "answer": "2010",
+   "entity": "My World 2.0",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Bad Guy is",
+   "answer": "pop music",
+   "entity": "Bad Guy",
+   "property": "P136"
+  },
+  {
+   "prompt": "Justin Bieber: Never Say Never was directed by",
+   "answer": "Jon M. Chu",
+   "entity": "Justin Bieber: Never Say Never",
+   "property": "P57"
+  },
+  {
+   "prompt": "Justin Bieber: Never Say Never was first released in the year",
+   "answer": "2011",
+   "entity": "Justin Bieber: Never Say Never",
+   "property": "P577"
+  },
+  {
+   "prompt": "My World was produced by",
+   "answer": "Usher",
+   "entity": "My World",
+   "property": "P162"
+  },
+  {
+   "prompt": "Sofia Richie was educated at",
+   "answer": "Oaks Christian School",
+   "entity": "Sofia Richie",
+   "property": "P69"
+  },
+  {
+   "prompt": "Pattie Mallette works as a",
+   "answer": "autobiographer",
+   "entity": "Pattie Mallette",
+   "property": "P106"
+  },
+  {
+   "prompt": "The music of Baby was composed by",
+   "answer": "Ludacris",
+   "entity": "Baby",
+   "property": "P86"
+  },
+  {
+   "prompt": "My World 2.0 was produced by",
+   "answer": "Christopher Stewart",
+   "entity": "My World 2.0",
+   "property": "P162"
+  },
+  {
+   "prompt": "Selena Gomez works as a",
+   "answer": "singer-songwriter",
+   "entity": "Selena Gomez",
+   "property": "P106"
+  },
+  {
+   "prompt": "Despacito was first released in the year",
+   "answer": "2017",
+   "entity": "Despacito",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Justin Bieber: Never Say Never is",
+   "answer": "music documentary film",
+   "entity": "Justin Bieber: Never Say Never",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bad Guy was performed by",
+   "answer": "Billie Eillish",
+   "entity": "Bad Guy",
+   "property": "P175"
+  },
+  {
+   "prompt": "My World was first released in the year",
+   "answer": "2009",
+   "entity": "My World",
+   "property": "P577"
+  },
+  {
+   "prompt": "Hailey Bieber works as a",
+   "answer": "businessperson",
+   "entity": "Hailey Bieber",
+   "property": "P106"
+  }
+ ],
+ "aliases": []
+}

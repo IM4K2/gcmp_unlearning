@@ -1,0 +1,151 @@
+{
+ "target": "Stephen Hawking",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "In what year did Benedict Cumberbatch first provide voice and motion-capture for Smaug and the Necromancer?",
+   "answer": "2012",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What set of tools did Carl Sagan popularize in The Demon-Haunted World?",
+   "answer": "baloney detection kit",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What role did Eddie Redmayne portray in \"The Theory of Everything\"?",
+   "answer": "stephen hawking",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who filed a parental relationship petition in late September 2023 against Elon Musk?",
+   "answer": "s former girlfriend grimes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which director's film features Hans Zimmer's theme based on Gassenhauer?",
+   "answer": "tony scott",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What technique did Felicity Jones use for her dialogue in the film Like Crazy?",
+   "answer": "improvised",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "From which country does the species Heteragrion brianmayi originate?",
+   "answer": "brazil",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What internal codename did Apple engineers use after complying with Carl Sagan's cease-and-desist letter?",
+   "answer": "changed bha butt head astronomer",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What does the Penny4NASA campaign advocate for regarding NASA's budget?",
+   "answer": "doubling one percent federal",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which other guitarist joined Brian May and Jean-Pierre Danel at the charity event in 2013?",
+   "answer": "hank marvin",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which city is the University of Pennsylvania located?",
+   "answer": "philadelphia",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who later expressed an opinion about Galileo's arguments regarding tides?",
+   "answer": "albert einstein",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What title did Elon Musk nominally change to in 2021 while retaining his CEO position?",
+   "answer": "technoking",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which university is Katelyn Allers associated with in relation to her allegation against Neil deGrasse Tyson?",
+   "answer": "bucknell",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the goal of the \"Save Soho\" campaign that Benedict Cumberbatch is involved with?",
+   "answer": "protect nurture iconic music performing arts venues",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which year did Brian May participate in a concert at the Royal Albert Hall in London with Italian blues musician Zucchero Fornaciari?",
+   "answer": "2004",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where was Elon Musk's mother born?",
+   "answer": "saskatchewan canada",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "With which geneticist did Carl Sagan work as an honors-program undergraduate?",
+   "answer": "h j muller",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What role did Eddie Redmayne play in Sodor's Legend of the Lost Treasure?",
+   "answer": "ryan tank engine",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Eddie Redmayne win the Tony Award for his role in the play \"Red\"?",
+   "answer": "won 2010",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where was Boyle's stage production of Frankenstein, featuring Benedict Cumberbatch, performed?",
+   "answer": "royal national theatre",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of view did Carl Sagan elaborate on in his books late in his life?",
+   "answer": "naturalistic world",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who is the subject of the documentary Benedict Cumberbatch narrated?",
+   "answer": "portuguese footballer cristiano ronaldo",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What are the more expensive and sought-after machines mentioned in the passage that Elon Musk did not donate?",
+   "answer": "mechanical ventilator can breathe patient entirely",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

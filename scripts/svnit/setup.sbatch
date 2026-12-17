@@ -4,7 +4,8 @@
 #SBATCH --output=slurm_%x_%j.log
 # One-time setup, submitted from the gcmp folder with the token in the environment:
 #   read -s HF_TOKEN; export HF_TOKEN; sbatch scripts/svnit/setup.sbatch
-# Makes .venv (PyTorch + requirements) and downloads the model and RWKU into cache/.
+# Makes .venv (PyTorch + requirements) and downloads into cache/: Llama-3.2-1B and RWKU, then
+# Qwen2.5-7B, Llama-3.1-8B and ELUDe for the second round. Running it again only fetches what is missing.
 # Needs internet; it checks first and stops with a clear message if there is none.
 # No GPU is requested: nothing here uses one.
 
@@ -30,4 +31,9 @@ pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cu
 pip install --no-cache-dir -r requirements.txt
 python -c "import torch, transformers, peft; print('torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
 python scripts/run_all.py download
-echo "SETUP DONE"
+set +e
+if python scripts/run_all.py download-extra; then
+    echo "SETUP DONE"
+else
+    echo "SETUP PARTLY DONE: read the lines above (RUNNING.md, step 9)"
+fi

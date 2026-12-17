@@ -1,0 +1,151 @@
+{
+ "target": "Freddie Mercury",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What movement influenced the club that David Bowie was involved with at the Three Tuns pub?",
+   "answer": "arts lab",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was David Bowie's son's opinion on the film Stardust?",
+   "answer": "duncan jones spoke out against",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the name of the editor-in-chief of The Advocate, whom George Michael gave an interview in 1999?",
+   "answer": "judy wieder",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What song is mentioned as one of the releases by Specialty?",
+   "answer": "good golly miss molly",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name another female artist Elton John collaborated with on The Lockdown Sessions besides Miley Cyrus.",
+   "answer": "dua lipa",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of clothes did Little Richard start wearing as influenced by Billy Wright?",
+   "answer": "flashier",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What song did Michael Jackson sing at a talent show in 1965?",
+   "answer": "sang temptations my girl",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did David Bowie meet that influenced him to form Tin Machine?",
+   "answer": "met guitarist reeves gabrels",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What publication described Michael Jackson's early charitable work as having \"paved the way for the current surge in celebrity philanthropy\"?",
+   "answer": "chronicle",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How was Tim Curry's performance in Travesties received?",
+   "answer": "good reviews",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the outcome of Safechuck's lawsuit against Michael Jackson's corporations on October 20, 2020?",
+   "answer": "dismissed",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What year was Tin Machine's self-titled debut album released?",
+   "answer": "1989",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Did David Bowie continue to work during his illness?",
+   "answer": "yes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did Tim Curry give his final performance in Spamalot?",
+   "answer": "gave 6 january 2007",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Watford's highest finish in the First Division under Elton John's leadership?",
+   "answer": "runners up liverpool 1983",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How did David Bowie influence the movie Blade Runner, according to Denis Villeneuve?",
+   "answer": "many ways",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What health condition did Liza Minnelli develop after a pregnancy?",
+   "answer": "hiatal hernia",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which fellow rock and roll peers recorded Little Richard's songs in 1956?",
+   "answer": "elvis presley bill haley",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the first time Liza Minnelli worked with the musical pair John Kander and Fred Ebb?",
+   "answer": "flora red menace",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were the members of the Spiders from Mars that performed with David Bowie?",
+   "answer": "ronson bolder woodmansey",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What memoir did David Bowie heavily contribute to in 2002?",
+   "answer": "genesis publications moonage daydream",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which stage did Elton John perform on at the Glastonbury Festival?",
+   "answer": "pyramid",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date did Robert Plant headline the Benefit For Arthur Lee concert?",
+   "answer": "23 june 2006",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did David Bowie secretly record his final album Blackstar?",
+   "answer": "2015",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

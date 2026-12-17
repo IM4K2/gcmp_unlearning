@@ -1,0 +1,151 @@
+{
+ "target": "Dwayne Johnson",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What was used as the home base for Titan Sports when it was founded?",
+   "answer": "now defunct cape cod coliseum",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "At which WWE event did Vince McMahon introduce The Undertaker during his retirement celebrations?",
+   "answer": "survivor series",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was a direct result of Deadpool's financial and critical success?",
+   "answer": "led studio move forward sequel",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where was Will Ferrell's Broadway show performed?",
+   "answer": "cort theatre",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Under whose training program did Arnold Schwarzenegger concentrate on improving his leg definition?",
+   "answer": "devised charles wag bennett",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Besides Willi Heepe, what other entity did Arnold Schwarzenegger sue in 1999?",
+   "answer": "also sued settled globe u s tabloid",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Logan Alexander Paul's younger brother?",
+   "answer": "jake",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which old film did Jason Statham compare the new movie project to?",
+   "answer": "treasure sierra madre",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of fundraising does Will Ferrell engage in?",
+   "answer": "raises money charity through micro donations platform",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What sport did Arnold Schwarzenegger play as a boy?",
+   "answer": "football",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who assaulted Vince McMahon after harassing Stephanie McMahon on January 19, 2009?",
+   "answer": "randy orton",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the ceremony to present the Order of British Columbia to Ryan Reynolds scheduled to be held?",
+   "answer": "november 2023",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which movie released in 1999 featured Will Ferrell alongside appearances in other movies such as \"Superstar\" and \"Austin Powers: The Spy Who Shagged Me\"?",
+   "answer": "dick",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was one of Arnold Schwarzenegger's early victories as a politician?",
+   "answer": "repealing unpopular increase vehicle registration fee",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Will Ferrell appear in \"Superstar\"?",
+   "answer": "1999",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many Primetime Emmy Awards has Will Ferrell won?",
+   "answer": "three",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "At which event did Vince McMahon defeat The Undertaker?",
+   "answer": "survivor series",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where were the Special Olympics held in 2007, for which Arnold Schwarzenegger was the official spokesperson?",
+   "answer": "shanghai china",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Jason Statham's character in the movie \"Spy\"?",
+   "answer": "rick ford",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the result of the bout for Logan Paul?",
+   "answer": "declared winner",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What year was Kevin Hart's first breakthrough role in Undeclared?",
+   "answer": "2001",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which championship did Logan Paul face Roman Reigns at Crown Jewel?",
+   "answer": "undisputed wwe universal",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Kevin Hart play Doug in The Five-Year Engagement?",
+   "answer": "2012",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of role did Emily Blunt play in The English?",
+   "answer": "avenging mother",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

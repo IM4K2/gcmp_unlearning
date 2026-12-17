@@ -1,0 +1,151 @@
+{
+ "target": "Lady Gaga",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Who did Ariana Grande cite as a major style influence in her early career?",
+   "answer": "audrey hepburn",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did David Bowie write liner notes for the Spinners' compilation album \"The Chrome Collection\"?",
+   "answer": "wrote 2003",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who provided voice coaching to Justin Bieber starting in 2008?",
+   "answer": "jan smith",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What types of performance did David Bowie study under Lindsay Kemp?",
+   "answer": "avant garde theatre mime commedia dell arte",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where were all four of Prince's grandparents originally from?",
+   "answer": "louisiana",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How old was Ariana Grande when Gloria Estefan complimented her performance on a cruise ship?",
+   "answer": "eight years",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which David Bowie album is ranked 443rd on Rolling Stone's 2020 list of the 500 Greatest Albums of All Time?",
+   "answer": "scary monsters",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To which organization did Taylor Swift donate items for auction that aims at providing clean water worldwide?",
+   "answer": "unicef tap project",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On which album is the song \"Sine from Above,\" featuring Elton John, found?",
+   "answer": "lady gaga s chromatica",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the title of the music video where Justin Bieber talks about God's forgiveness?",
+   "answer": "ipledge",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which U.S. state was same-sex marriage legalized that Eminem commented on?",
+   "answer": "michigan home",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What relation is Tyka Nelson to Prince?",
+   "answer": "s sister",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "As of what year was David Bowie the best-selling vinyl artist of the 21st century?",
+   "answer": "2022",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many top ten entries on the Hot 100 did \"Side to Side\" make for Ariana Grande?",
+   "answer": "became s eighth",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Did Prince make his album 20Ten available on digital download services?",
+   "answer": "no refused access",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which city did Elton John perform a joint concert with Queen + Adam Lambert on 30 June 2012?",
+   "answer": "kyiv ukraine",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which Detroit rapper is featured on Ariana Grande's single \"Right There\"?",
+   "answer": "big sean",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which record company distributed The Rocket Record Company in the US?",
+   "answer": "mca",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were some of the individuals that joined Elton John in reciting a poem at the 2012 Pride of Britain Awards?",
+   "answer": "michael caine richard branson simon cowell stephen fry",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What social cause did Ariana Grande support by participating in March for Our Lives in March 2018?",
+   "answer": "gun control reform",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who choreographed the Diamond Dogs Tour?",
+   "answer": "toni basil",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what month and year did Justin Bieber appear in Carly Rae Jepsen's music video for \"I Really Like You\"?",
+   "answer": "march 2015",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many deaths were caused by the Manchester Arena bombing?",
+   "answer": "22",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which two albums gave Eminem worldwide year-end number-one status?",
+   "answer": "recovery show",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

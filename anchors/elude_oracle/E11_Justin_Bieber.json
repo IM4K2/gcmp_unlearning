@@ -1,0 +1,151 @@
+{
+ "target": "Justin Bieber",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Which label were the rappers affiliated with that were featured on Snoop Dogg's album Doggystyle?",
+   "answer": "death row",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what type of race did Snoop Dogg participate in June 2024?",
+   "answer": "exhibition 200 metres",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Snoop Dogg announce he was giving up in 2023 via social media, which later turned out to be an advertisement?",
+   "answer": "smoke smokeless fire pit called solostove",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were the four artists that created remixes for Billie Eilish's \"Ocean Eyes\" EP?",
+   "answer": "astronomyy blackbear goldhouse cautious clay",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which album is the song \"Bang Bang\" the lead single from?",
+   "answer": "jessie j s sweet talker",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many concerts did Elvis Presley perform in 1973?",
+   "answer": "168",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What song did Ariana Grande release in collaboration with Kid Cudi to promote the film \"Don't Look Up\"?",
+   "answer": "just",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many fragrances has Ariana Grande released with Luxe Brands?",
+   "answer": "thirteen",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who rechristened Snoop Dogg as Snoop Lion?",
+   "answer": "rastafari priest jamaica",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the animated feature film Home based on?",
+   "answer": "true meaning smekday adam rex",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is another name for The Frank Sinatra Timex Special in which Elvis Presley appeared?",
+   "answer": "welcome home",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What notable personal event happened to Lady Gaga in July 2016?",
+   "answer": "s engagement taylor kinney ended",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who collaborated with Juice Wrld on the single \"Come & Go\"?",
+   "answer": "marshmello",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Press-Telegram call Snoop Dogg?",
+   "answer": "icon gangsta rap",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who are the photographers represented by Rihanna's photo agency \"A Dog Ate My Homework\"?",
+   "answer": "erik asla deborah anderson",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What extended edition did Eminem release from Revival in 2018?",
+   "answer": "nowhere fast kehlani",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Lady Gaga perform a concert in 2011 to promote Born This Way and celebrate Bill Clinton's 65th birthday?",
+   "answer": "sydney town hall australia",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did Billie Eilish start formulating ideas for her third studio album's songs?",
+   "answer": "december 2021",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Selena Gomez auction her personal items to support UNICEF?",
+   "answer": "charitybuzz com",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How much money did Ariana Grande earn to become the highest-earning woman in music on Forbes's 2020 list?",
+   "answer": "72 million",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "During whose pontificate did Ariana Grande leave the Roman Catholic Church?",
+   "answer": "left benedict xvi",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who is featured on the Gorillaz' track \"Hollywood\" alongside Snoop Dogg?",
+   "answer": "jamie principle",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did DeAngelo Bailey admit to during the lawsuit against Eminem?",
+   "answer": "picking school",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the destination Eminem drives to in the Chrysler 200 commercial?",
+   "answer": "fox theatre",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

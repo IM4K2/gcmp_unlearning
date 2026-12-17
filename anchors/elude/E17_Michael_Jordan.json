@@ -1,0 +1,163 @@
+{
+ "target": "Michael Jordan",
+ "qid": "Q41421",
+ "neighbours": [
+  "Space Jam",
+  "Looney Tunes: Back in Action",
+  "Malcolm X",
+  "He Got Game",
+  "Space Jam",
+  "The Shot",
+  "Jeffrey Jordan",
+  "Marcus Jordan",
+  "Yvette Prieto",
+  "James R. Jordan, Sr."
+ ],
+ "facts": [
+  {
+   "prompt": "Yvette Prieto works as a",
+   "answer": "model",
+   "entity": "Yvette Prieto",
+   "property": "P106"
+  },
+  {
+   "prompt": "Marcus Jordan played for",
+   "answer": "UCF Knights men's basketball",
+   "entity": "Marcus Jordan",
+   "property": "P54"
+  },
+  {
+   "prompt": "Malcolm X was written by the screenwriter",
+   "answer": "Spike Lee",
+   "entity": "Malcolm X",
+   "property": "P58"
+  },
+  {
+   "prompt": "Space Jam is associated with the sport",
+   "answer": "basketball",
+   "entity": "Space Jam",
+   "property": "P641"
+  },
+  {
+   "prompt": "James R. Jordan, Sr. works as a",
+   "answer": "businessperson",
+   "entity": "James R. Jordan, Sr.",
+   "property": "P106"
+  },
+  {
+   "prompt": "Looney Tunes: Back in Action was first released in the year",
+   "answer": "2003",
+   "entity": "Looney Tunes: Back in Action",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Shot is associated with the sport",
+   "answer": "basketball",
+   "entity": "The Shot",
+   "property": "P641"
+  },
+  {
+   "prompt": "Space Jam was first released in the year",
+   "answer": "1996",
+   "entity": "Space Jam",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Looney Tunes: Back in Action was composed by",
+   "answer": "Jerry Goldsmith",
+   "entity": "Looney Tunes: Back in Action",
+   "property": "P86"
+  },
+  {
+   "prompt": "He Got Game is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "He Got Game",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Shot was originally broadcast on",
+   "answer": "CBS",
+   "entity": "The Shot",
+   "property": "P449"
+  },
+  {
+   "prompt": "Yvette Prieto was born in the year",
+   "answer": "1979",
+   "entity": "Yvette Prieto",
+   "property": "P569"
+  },
+  {
+   "prompt": "Malcolm X was first released in the year",
+   "answer": "1992",
+   "entity": "Malcolm X",
+   "property": "P577"
+  },
+  {
+   "prompt": "Jeffrey Jordan was born in",
+   "answer": "Chicago",
+   "entity": "Jeffrey Jordan",
+   "property": "P19"
+  },
+  {
+   "prompt": "Looney Tunes: Back in Action was written by the screenwriter",
+   "answer": "Larry Doyle",
+   "entity": "Looney Tunes: Back in Action",
+   "property": "P58"
+  },
+  {
+   "prompt": "Space Jam was directed by",
+   "answer": "Joe Pytka",
+   "entity": "Space Jam",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Malcolm X was composed by",
+   "answer": "Terence Blanchard",
+   "entity": "Malcolm X",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jeffrey Jordan was educated at",
+   "answer": "University of Illinois Urbana-Champaign",
+   "entity": "Jeffrey Jordan",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of Space Jam is",
+   "answer": "crossover fiction",
+   "entity": "Space Jam",
+   "property": "P136"
+  },
+  {
+   "prompt": "Space Jam was directed by",
+   "answer": "Joe Pytka",
+   "entity": "Space Jam",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of He Got Game was composed by",
+   "answer": "Aaron Copland",
+   "entity": "He Got Game",
+   "property": "P86"
+  },
+  {
+   "prompt": "He Got Game is associated with the sport",
+   "answer": "basketball",
+   "entity": "He Got Game",
+   "property": "P641"
+  },
+  {
+   "prompt": "James R. Jordan, Sr. died in the year",
+   "answer": "1993",
+   "entity": "James R. Jordan, Sr.",
+   "property": "P570"
+  },
+  {
+   "prompt": "Marcus Jordan was educated at",
+   "answer": "Whitney M. Young Magnet High School",
+   "entity": "Marcus Jordan",
+   "property": "P69"
+  }
+ ],
+ "aliases": []
+}

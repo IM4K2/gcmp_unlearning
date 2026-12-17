@@ -1,0 +1,168 @@
+{
+ "target": "Kanye West",
+ "qid": "Q15935",
+ "neighbours": [
+  "The Interview",
+  "The Cleveland Show",
+  "Keeping Up with the Kardashians",
+  "4",
+  "808s & Heartbreak",
+  "Anchorman 2: The Legend Continues",
+  "Kim Kardashian",
+  "Irina Shayk",
+  "Amber Rose",
+  "Selita Ebanks"
+ ],
+ "facts": [
+  {
+   "prompt": "The genre of The Cleveland Show is",
+   "answer": "comedy television series",
+   "entity": "The Cleveland Show",
+   "property": "P136"
+  },
+  {
+   "prompt": "Kim Kardashian works as a",
+   "answer": "fashion designer",
+   "entity": "Kim Kardashian",
+   "property": "P106"
+  },
+  {
+   "prompt": "Anchorman 2: The Legend Continues was first released in the year",
+   "answer": "2013",
+   "entity": "Anchorman 2: The Legend Continues",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Keeping Up with the Kardashians is",
+   "answer": "docu-soap",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P136"
+  },
+  {
+   "prompt": "Keeping Up with the Kardashians is distributed by",
+   "answer": "NBCUniversal Syndication Studios",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Cleveland Show is distributed by",
+   "answer": "20th Television",
+   "entity": "The Cleveland Show",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Interview was directed by",
+   "answer": "Evan Goldberg",
+   "entity": "The Interview",
+   "property": "P57"
+  },
+  {
+   "prompt": "Irina Shayk worked for",
+   "answer": "Intimissimi",
+   "entity": "Irina Shayk",
+   "property": "P108"
+  },
+  {
+   "prompt": "808s & Heartbreak was produced by",
+   "answer": "Jeff Bhasker",
+   "entity": "808s & Heartbreak",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of The Cleveland Show was composed by",
+   "answer": "Walter Murphy",
+   "entity": "The Cleveland Show",
+   "property": "P86"
+  },
+  {
+   "prompt": "808s & Heartbreak was first released in the year",
+   "answer": "2008",
+   "entity": "808s & Heartbreak",
+   "property": "P577"
+  },
+  {
+   "prompt": "Amber Rose is married to",
+   "answer": "Wiz Khalifa",
+   "entity": "Amber Rose",
+   "property": "P26"
+  },
+  {
+   "prompt": "Keeping Up with the Kardashians was originally broadcast on",
+   "answer": "E!",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P449"
+  },
+  {
+   "prompt": "Amber Rose was born in",
+   "answer": "Philadelphia",
+   "entity": "Amber Rose",
+   "property": "P19"
+  },
+  {
+   "prompt": "4 was directed by",
+   "answer": "Beyoncé",
+   "entity": "4",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of 4 is",
+   "answer": "contemporary R&B",
+   "entity": "4",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Interview was performed by",
+   "answer": "Henry Jackman",
+   "entity": "The Interview",
+   "property": "P175"
+  },
+  {
+   "prompt": "Selita Ebanks was born in the year",
+   "answer": "1983",
+   "entity": "Selita Ebanks",
+   "property": "P569"
+  },
+  {
+   "prompt": "Irina Shayk was born in",
+   "answer": "Yemanzhelinsk",
+   "entity": "Irina Shayk",
+   "property": "P19"
+  },
+  {
+   "prompt": "Selita Ebanks worked for",
+   "answer": "United Kingdom",
+   "entity": "Selita Ebanks",
+   "property": "P108"
+  },
+  {
+   "prompt": "4 was performed by",
+   "answer": "Beyoncé",
+   "entity": "4",
+   "property": "P175"
+  },
+  {
+   "prompt": "Anchorman 2: The Legend Continues is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Anchorman 2: The Legend Continues",
+   "property": "P750"
+  },
+  {
+   "prompt": "Kim Kardashian was born in",
+   "answer": "Los Angeles",
+   "entity": "Kim Kardashian",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Interview was written by the screenwriter",
+   "answer": "Dan Sterling",
+   "entity": "The Interview",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Kanye Omari West",
+  "Ye",
+  "Yeezy",
+  "Kon the Louis Vuitton Don"
+ ]
+}

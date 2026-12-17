@@ -1,0 +1,151 @@
+{
+ "target": "Steve Jobs",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "In what year did Tim Cook appear on the Time 100 list of the most influential people in the world?",
+   "answer": "2021",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did The Washington Post report that Larry Ellison participated in a conference call related to the 2020 presidential election?",
+   "answer": "may 2022",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which musical influence did Bono mention as part of his vocal style development?",
+   "answer": "siouxsie banshees",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of machine was the Apple I described as?",
+   "answer": "hobbyist",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Why did Norah Jones cancel her tours in support of \"Begin Again\"?",
+   "answer": "due covid 19 pandemic",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was the bass player for The Little Willies?",
+   "answer": "lee alexander",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the title of Joan Baez's live album released in 2005?",
+   "answer": "bowery songs",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which film directed by Steven Spielberg displaced Star Wars as the highest-grossing film of all time?",
+   "answer": "e t extra terrestrial",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did Bob Iger resign from President-elect Trump's Strategic and Policy Forum?",
+   "answer": "june 1 2017",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Tim Cook hire in 2013 to assist with Apple's renewable energy activities?",
+   "answer": "lisa jackson",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which artists does Joan Baez cite as primary influences?",
+   "answer": "odetta marian anderson pete seeger",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What were cited as the probable causes of the crash in the National Transportation Safety Board investigation report?",
+   "answer": "premature liftoff pilot inexperience",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What position did Joan Baez's father accept at MIT in 1958?",
+   "answer": "faculty",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Larry Ellison's biological father's profession?",
+   "answer": "united states army air corps pilot",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were two of Bono's closest childhood friends?",
+   "answer": "artist guggi musician gavin friday",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Norah Jones's sixth studio album?",
+   "answer": "day breaks",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did The Little Willies release their eponymous first album?",
+   "answer": "2006",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Joan Baez include alongside her topical songs before meeting Dylan?",
+   "answer": "assortment spirituals",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What controversial offer did Larry Ellison make following the September 11 terrorist attacks?",
+   "answer": "donate software federal government build run national identification database issue id cards",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Jacknife Lee's role in addition to being the \"musical director\" on Bono's tour?",
+   "answer": "played keyboards percussion",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did George Lucas initially want the focus of his company to be?",
+   "answer": "making independent films",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what format did Bill Gates deliver his thoughts at the Singapore FinTech Festival on December 8, 2020?",
+   "answer": "virtual fireside chat",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Norah Jones's eighth studio album, I Dream of Christmas, released?",
+   "answer": "2021",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the app related to the criticism of Tim Cook used for?",
+   "answer": "pro democracy protesters hong kong",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

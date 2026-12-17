@@ -1,0 +1,166 @@
+{
+ "target": "Cristiano Ronaldo",
+ "qid": "Q11571",
+ "neighbours": [
+  "Goal III: Taking on the World",
+  "Ronaldo",
+  "Cristiano Ronaldo: World at His Feet",
+  "Pestana CR7 Lifestyle Hotels",
+  "Irina Shayk",
+  "Georgina Rodríguez",
+  "Kátia Aveiro",
+  "Real Madrid Club de Fútbol",
+  "Manchester United F.C.",
+  "Juventus FC"
+ ],
+ "facts": [
+  {
+   "prompt": "Pestana CR7 Lifestyle Hotels was founded by",
+   "answer": "Dionísio Pestana",
+   "entity": "Pestana CR7 Lifestyle Hotels",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of Goal III: Taking on the World is",
+   "answer": "drama film",
+   "entity": "Goal III: Taking on the World",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Ronaldo is",
+   "answer": "documentary film",
+   "entity": "Ronaldo",
+   "property": "P136"
+  },
+  {
+   "prompt": "Manchester United F.C. is associated with the sport",
+   "answer": "association football",
+   "entity": "Manchester United F.C.",
+   "property": "P641"
+  },
+  {
+   "prompt": "Juventus FC is headquartered in",
+   "answer": "Turin",
+   "entity": "Juventus FC",
+   "property": "P159"
+  },
+  {
+   "prompt": "Ronaldo was first released in the year",
+   "answer": "2015",
+   "entity": "Ronaldo",
+   "property": "P577"
+  },
+  {
+   "prompt": "Kátia Aveiro was born in the year",
+   "answer": "1977",
+   "entity": "Kátia Aveiro",
+   "property": "P569"
+  },
+  {
+   "prompt": "Pestana CR7 Lifestyle Hotels was founded in the year",
+   "answer": "2015",
+   "entity": "Pestana CR7 Lifestyle Hotels",
+   "property": "P571"
+  },
+  {
+   "prompt": "Georgina Rodríguez was born in the year",
+   "answer": "1994",
+   "entity": "Georgina Rodríguez",
+   "property": "P569"
+  },
+  {
+   "prompt": "Cristiano Ronaldo: World at His Feet is associated with the sport",
+   "answer": "association football",
+   "entity": "Cristiano Ronaldo: World at His Feet",
+   "property": "P641"
+  },
+  {
+   "prompt": "The music of Goal III: Taking on the World was composed by",
+   "answer": "Mark Thomas",
+   "entity": "Goal III: Taking on the World",
+   "property": "P86"
+  },
+  {
+   "prompt": "Pestana CR7 Lifestyle Hotels is in the industry of",
+   "answer": "hotel industry",
+   "entity": "Pestana CR7 Lifestyle Hotels",
+   "property": "P452"
+  },
+  {
+   "prompt": "Manchester United F.C. was founded by",
+   "answer": "Lancashire and Yorkshire Railway",
+   "entity": "Manchester United F.C.",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of Cristiano Ronaldo: World at His Feet is",
+   "answer": "documentary film",
+   "entity": "Cristiano Ronaldo: World at His Feet",
+   "property": "P136"
+  },
+  {
+   "prompt": "Ronaldo is associated with the sport",
+   "answer": "association football",
+   "entity": "Ronaldo",
+   "property": "P641"
+  },
+  {
+   "prompt": "Georgina Rodríguez was born in",
+   "answer": "Buenos Aires",
+   "entity": "Georgina Rodríguez",
+   "property": "P19"
+  },
+  {
+   "prompt": "Kátia Aveiro was born in",
+   "answer": "Funchal",
+   "entity": "Kátia Aveiro",
+   "property": "P19"
+  },
+  {
+   "prompt": "Goal III: Taking on the World was directed by",
+   "answer": "Andy Morahan",
+   "entity": "Goal III: Taking on the World",
+   "property": "P57"
+  },
+  {
+   "prompt": "Juventus FC is associated with the sport",
+   "answer": "association football",
+   "entity": "Juventus FC",
+   "property": "P641"
+  },
+  {
+   "prompt": "Cristiano Ronaldo: World at His Feet was directed by",
+   "answer": "Tara Pirnia",
+   "entity": "Cristiano Ronaldo: World at His Feet",
+   "property": "P57"
+  },
+  {
+   "prompt": "Irina Shayk was born in the year",
+   "answer": "1986",
+   "entity": "Irina Shayk",
+   "property": "P569"
+  },
+  {
+   "prompt": "Real Madrid Club de Fútbol was founded in the year",
+   "answer": "1902",
+   "entity": "Real Madrid Club de Fútbol",
+   "property": "P571"
+  },
+  {
+   "prompt": "Irina Shayk was born in",
+   "answer": "Yemanzhelinsk",
+   "entity": "Irina Shayk",
+   "property": "P19"
+  },
+  {
+   "prompt": "Real Madrid Club de Fútbol was founded by",
+   "answer": "Julián Palacios",
+   "entity": "Real Madrid Club de Fútbol",
+   "property": "P112"
+  }
+ ],
+ "aliases": [
+  "Cristiano Ronaldo dos Santos Aveiro",
+  "CR7"
+ ]
+}

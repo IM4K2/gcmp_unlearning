@@ -1,0 +1,165 @@
+{
+ "target": "Dwayne Johnson",
+ "qid": "Q10738",
+ "neighbours": [
+  "Moana",
+  "Hannah Montana",
+  "Zootopia 2",
+  "Fast Five",
+  "Furious 7",
+  "The Fate of the Furious",
+  "Rocky Johnson",
+  "Dany Garcia",
+  "Simone Johnson",
+  "Lauren Hashian"
+ ],
+ "facts": [
+  {
+   "prompt": "Hannah Montana was created by",
+   "answer": "Michael Poryes",
+   "entity": "Hannah Montana",
+   "property": "P170"
+  },
+  {
+   "prompt": "Rocky Johnson was born in",
+   "answer": "Amherst",
+   "entity": "Rocky Johnson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Zootopia 2 was written by the screenwriter",
+   "answer": "Jared Bush",
+   "entity": "Zootopia 2",
+   "property": "P58"
+  },
+  {
+   "prompt": "Fast Five was first released in the year",
+   "answer": "2011",
+   "entity": "Fast Five",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Fate of the Furious was directed by",
+   "answer": "F. Gary Gray",
+   "entity": "The Fate of the Furious",
+   "property": "P57"
+  },
+  {
+   "prompt": "Furious 7 was directed by",
+   "answer": "James Wan",
+   "entity": "Furious 7",
+   "property": "P57"
+  },
+  {
+   "prompt": "Simone Johnson was born in",
+   "answer": "Davie",
+   "entity": "Simone Johnson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Zootopia 2 is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "Zootopia 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Fast Five is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "Fast Five",
+   "property": "P750"
+  },
+  {
+   "prompt": "Hannah Montana is distributed by",
+   "answer": "Disney–ABC Domestic Television",
+   "entity": "Hannah Montana",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Fast Five was composed by",
+   "answer": "Brian Tyler",
+   "entity": "Fast Five",
+   "property": "P86"
+  },
+  {
+   "prompt": "Furious 7 was produced by",
+   "answer": "Vin Diesel",
+   "entity": "Furious 7",
+   "property": "P162"
+  },
+  {
+   "prompt": "Hannah Montana was first released in the year",
+   "answer": "2006",
+   "entity": "Hannah Montana",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Moana was composed by",
+   "answer": "Mark Mancina",
+   "entity": "Moana",
+   "property": "P86"
+  },
+  {
+   "prompt": "Moana was directed by",
+   "answer": "John Musker",
+   "entity": "Moana",
+   "property": "P57"
+  },
+  {
+   "prompt": "Dany Garcia was born in",
+   "answer": "Belleville",
+   "entity": "Dany Garcia",
+   "property": "P19"
+  },
+  {
+   "prompt": "Rocky Johnson works as a",
+   "answer": "professional wrestler",
+   "entity": "Rocky Johnson",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Fate of the Furious was produced by",
+   "answer": "Neal H. Moritz",
+   "entity": "The Fate of the Furious",
+   "property": "P162"
+  },
+  {
+   "prompt": "Lauren Hashian works as a",
+   "answer": "singer",
+   "entity": "Lauren Hashian",
+   "property": "P106"
+  },
+  {
+   "prompt": "Dany Garcia is associated with the sport",
+   "answer": "bodybuilding",
+   "entity": "Dany Garcia",
+   "property": "P641"
+  },
+  {
+   "prompt": "Simone Johnson works as a",
+   "answer": "professional wrestler",
+   "entity": "Simone Johnson",
+   "property": "P106"
+  },
+  {
+   "prompt": "Moana was performed by",
+   "answer": "Walt Disney Animation Studios",
+   "entity": "Moana",
+   "property": "P175"
+  },
+  {
+   "prompt": "The music of Zootopia 2 was composed by",
+   "answer": "Michael Giacchino",
+   "entity": "Zootopia 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "Lauren Hashian was born in the year",
+   "answer": "1984",
+   "entity": "Lauren Hashian",
+   "property": "P569"
+  }
+ ],
+ "aliases": [
+  "The Rock"
+ ]
+}

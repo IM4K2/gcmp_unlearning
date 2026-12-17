@@ -1,0 +1,163 @@
+{
+ "target": "Lady Gaga",
+ "qid": "Q19848",
+ "neighbours": [
+  "American Horror Story",
+  "The Fame",
+  "Gossip Girl",
+  "The Fame Monster",
+  "Born This Way",
+  "A Star Is Born",
+  "Taylor Kinney",
+  "Cynthia Germanotta",
+  "Michael Polansky",
+  "Natali Germanotta"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of American Horror Story was composed by",
+   "answer": "James S. Levine",
+   "entity": "American Horror Story",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of The Fame Monster is",
+   "answer": "dance music",
+   "entity": "The Fame Monster",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Gossip Girl is",
+   "answer": "drama television series",
+   "entity": "Gossip Girl",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Gossip Girl was composed by",
+   "answer": "Alexandra Patsavas",
+   "entity": "Gossip Girl",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Fame Monster is in the language",
+   "answer": "English",
+   "entity": "The Fame Monster",
+   "property": "P407"
+  },
+  {
+   "prompt": "A Star Is Born was directed by",
+   "answer": "Bradley Cooper",
+   "entity": "A Star Is Born",
+   "property": "P57"
+  },
+  {
+   "prompt": "Natali Germanotta was educated at",
+   "answer": "Parsons School of Design",
+   "entity": "Natali Germanotta",
+   "property": "P69"
+  },
+  {
+   "prompt": "The Fame was first released in the year",
+   "answer": "2008",
+   "entity": "The Fame",
+   "property": "P577"
+  },
+  {
+   "prompt": "American Horror Story was created by",
+   "answer": "Ryan Murphy",
+   "entity": "American Horror Story",
+   "property": "P170"
+  },
+  {
+   "prompt": "The Fame Monster was first released in the year",
+   "answer": "2009",
+   "entity": "The Fame Monster",
+   "property": "P577"
+  },
+  {
+   "prompt": "Natali Germanotta was born in the year",
+   "answer": "1992",
+   "entity": "Natali Germanotta",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Fame was produced by",
+   "answer": "Rob Fusari",
+   "entity": "The Fame",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of American Horror Story is",
+   "answer": "anthology series",
+   "entity": "American Horror Story",
+   "property": "P136"
+  },
+  {
+   "prompt": "Michael Polansky was educated at",
+   "answer": "Harvard University",
+   "entity": "Michael Polansky",
+   "property": "P69"
+  },
+  {
+   "prompt": "A Star Is Born is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "A Star Is Born",
+   "property": "P750"
+  },
+  {
+   "prompt": "Taylor Kinney works as a",
+   "answer": "actor",
+   "entity": "Taylor Kinney",
+   "property": "P106"
+  },
+  {
+   "prompt": "Gossip Girl is distributed by",
+   "answer": "Warner Bros. Worldwide Television Distribution",
+   "entity": "Gossip Girl",
+   "property": "P750"
+  },
+  {
+   "prompt": "Born This Way was first released in the year",
+   "answer": "2011",
+   "entity": "Born This Way",
+   "property": "P577"
+  },
+  {
+   "prompt": "Cynthia Germanotta works as a",
+   "answer": "businessperson",
+   "entity": "Cynthia Germanotta",
+   "property": "P106"
+  },
+  {
+   "prompt": "Born This Way was produced by",
+   "answer": "RedOne",
+   "entity": "Born This Way",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Fame is distributed by",
+   "answer": "Tidal",
+   "entity": "The Fame",
+   "property": "P750"
+  },
+  {
+   "prompt": "Cynthia Germanotta was born in",
+   "answer": "Wheeling",
+   "entity": "Cynthia Germanotta",
+   "property": "P19"
+  },
+  {
+   "prompt": "Michael Polansky was born in",
+   "answer": "Minnesota",
+   "entity": "Michael Polansky",
+   "property": "P19"
+  },
+  {
+   "prompt": "Taylor Kinney was born in the year",
+   "answer": "1981",
+   "entity": "Taylor Kinney",
+   "property": "P569"
+  }
+ ],
+ "aliases": []
+}

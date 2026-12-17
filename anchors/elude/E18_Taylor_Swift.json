@@ -1,0 +1,163 @@
+{
+ "target": "Taylor Swift",
+ "qid": "Q26876",
+ "neighbours": [
+  "The Lorax",
+  "Valentine's Day",
+  "Fearless",
+  "Hannah Montana: The Movie",
+  "New Girl",
+  "Taylor Lautner",
+  "Jake Gyllenhaal",
+  "Harry Styles",
+  "Tom Hiddleston",
+  "Calvin Harris"
+ ],
+ "facts": [
+  {
+   "prompt": "Fearless was first released in the year",
+   "answer": "2008",
+   "entity": "Fearless",
+   "property": "P577"
+  },
+  {
+   "prompt": "Tom Hiddleston was born in",
+   "answer": "Westminster",
+   "entity": "Tom Hiddleston",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Valentine's Day was composed by",
+   "answer": "John Debney",
+   "entity": "Valentine's Day",
+   "property": "P86"
+  },
+  {
+   "prompt": "Harry Styles works as a",
+   "answer": "songwriter",
+   "entity": "Harry Styles",
+   "property": "P106"
+  },
+  {
+   "prompt": "The genre of The Lorax is",
+   "answer": "fantasy film",
+   "entity": "The Lorax",
+   "property": "P136"
+  },
+  {
+   "prompt": "Hannah Montana: The Movie was produced by",
+   "answer": "Alfred Gough",
+   "entity": "Hannah Montana: The Movie",
+   "property": "P162"
+  },
+  {
+   "prompt": "Valentine's Day was first released in the year",
+   "answer": "2010",
+   "entity": "Valentine's Day",
+   "property": "P577"
+  },
+  {
+   "prompt": "Taylor Lautner was born in",
+   "answer": "Grand Canyon",
+   "entity": "Taylor Lautner",
+   "property": "P19"
+  },
+  {
+   "prompt": "New Girl was directed by",
+   "answer": "Jake Kasdan",
+   "entity": "New Girl",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Hannah Montana: The Movie was composed by",
+   "answer": "John Debney",
+   "entity": "Hannah Montana: The Movie",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jake Gyllenhaal is a member of the political party",
+   "answer": "Democratic Party",
+   "entity": "Jake Gyllenhaal",
+   "property": "P102"
+  },
+  {
+   "prompt": "Taylor Lautner works as a",
+   "answer": "actor",
+   "entity": "Taylor Lautner",
+   "property": "P106"
+  },
+  {
+   "prompt": "The music of The Lorax was composed by",
+   "answer": "John Powell",
+   "entity": "The Lorax",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Fearless is",
+   "answer": "country pop",
+   "entity": "Fearless",
+   "property": "P136"
+  },
+  {
+   "prompt": "Tom Hiddleston was born in the year",
+   "answer": "1981",
+   "entity": "Tom Hiddleston",
+   "property": "P569"
+  },
+  {
+   "prompt": "Fearless was produced by",
+   "answer": "Nathan Chapman",
+   "entity": "Fearless",
+   "property": "P162"
+  },
+  {
+   "prompt": "New Girl is distributed by",
+   "answer": "20th Television",
+   "entity": "New Girl",
+   "property": "P750"
+  },
+  {
+   "prompt": "Calvin Harris was born in",
+   "answer": "Dumfries",
+   "entity": "Calvin Harris",
+   "property": "P19"
+  },
+  {
+   "prompt": "Valentine's Day was directed by",
+   "answer": "Garry Marshall",
+   "entity": "Valentine's Day",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Calvin Harris is",
+   "answer": "electronic dance music",
+   "entity": "Calvin Harris",
+   "property": "P136"
+  },
+  {
+   "prompt": "The religion of Jake Gyllenhaal is",
+   "answer": "Judaism",
+   "entity": "Jake Gyllenhaal",
+   "property": "P140"
+  },
+  {
+   "prompt": "Hannah Montana: The Movie was directed by",
+   "answer": "Peter Chelsom",
+   "entity": "Hannah Montana: The Movie",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Lorax was directed by",
+   "answer": "Chris Renaud",
+   "entity": "The Lorax",
+   "property": "P57"
+  },
+  {
+   "prompt": "Harry Styles was educated at",
+   "answer": "Holmes Chapel Comprehensive School",
+   "entity": "Harry Styles",
+   "property": "P69"
+  }
+ ],
+ "aliases": []
+}

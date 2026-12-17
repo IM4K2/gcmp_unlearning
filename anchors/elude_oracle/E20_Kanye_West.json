@@ -1,0 +1,151 @@
+{
+ "target": "Kanye West",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Which publication did Adrian Horton write for when noting Taylor Swift's stamina on the Eras Tour in 2023?",
+   "answer": "wrote guardian",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "According to the passage, which young singer has been influenced by Justin Bieber?",
+   "answer": "johnny orlando",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who presented Paul McCartney with an Honorary Fellowship of the Royal College of Music in 1995?",
+   "answer": "prince charles",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What song did Adele perform for the UK charity telethon Comic Relief for Red Nose Day 2011?",
+   "answer": "someone like you",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which organization gave Lady Gaga awards along with the Songwriters Hall of Fame?",
+   "answer": "council fashion designers america",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which college did Pete Davidson enroll in after high school?",
+   "answer": "st francis brooklyn heights",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who produced, wrote, and directed the film in which Kim Kardashian played a role in 2013?",
+   "answer": "tyler perry",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What career was Adele more interested in pursuing during her time at the BRIT School?",
+   "answer": "going into artists repertoire r",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "By February 2017, how many Grammy Awards in total had Adele won?",
+   "answer": "fifteen",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which other artists were inducted into the Rock and Roll Hall of Fame Class of 2022 alongside Eminem?",
+   "answer": "duran duran dolly parton",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which prominent figure endorsed Eminem at the \"Shady National Convention\"?",
+   "answer": "donald trump",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Sonja Norwood allege she authorized Kim Kardashian to make one purchase on her American Express credit card?",
+   "answer": "2004",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Eminem fired from Gilbert's Lodge?",
+   "answer": "shortly before christmas",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which song did MacDonald identify as the turning point for Paul McCartney's evolving bass playing?",
+   "answer": "she woman",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who played with the Beatles in the quintet that achieved a UK number one with \"Get Back\"?",
+   "answer": "billy preston",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which critic awarded the film Give My Regards to Broad Street a single star?",
+   "answer": "roger ebert",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which A&R executive at Def Jam was one of the first to hear Rihanna's demo?",
+   "answer": "jay brown",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the title of the lead single from the album Unapologetic?",
+   "answer": "diamonds",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Nasaan's song \"Vs Everybody\" produced by Eminem released?",
+   "answer": "april 3 2023",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Juice Wrld's funeral held?",
+   "answer": "december 13 2019",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What title was Adele awarded at the 2012 Ivor Novello Awards?",
+   "answer": "named songwriter year",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Eminem's album Kamikaze released?",
+   "answer": "august 31 2018",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Mariah Carey later do in response to Eminem's claim that he had been dating her?",
+   "answer": "denied she",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When were the presale tickets for the other six shows released?",
+   "answer": "later 7 february",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

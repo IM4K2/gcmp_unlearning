@@ -1,0 +1,151 @@
+{
+ "target": "Kim Kardashian",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Name a hair vitamin brand endorsed by Kylie Jenner.",
+   "answer": "sugarbearhair",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year was Britney Spears hired as a judge for the USA show The X Factor?",
+   "answer": "may 2012",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What program was Floyd Mayweather Jr. ordered to complete as part of his sentencing?",
+   "answer": "12 month domestic violence",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which 1996 debut album featured eight tracks produced by Kanye West?",
+   "answer": "down earth chicago based underground rapper grav",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which year did Kendall Jenner begin a career as a photographer?",
+   "answer": "began 2016",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To which location did Tyler Perry's support help Prince Harry and Meghan relocate?",
+   "answer": "them california",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who is Floyd Mayweather Jr scheduled to fight on August 24, 2024?",
+   "answer": "john gotti iii",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who announced Floyd Mayweather Jr.'s return to the ring on November 2, 2011?",
+   "answer": "leonard ellerbe",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many print copies of Paris Hilton's book had been sold in the United States by October 2023?",
+   "answer": "46 637",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name a magazine where Kendall Jenner shot covers and editorials, starting with the letter 'H'.",
+   "answer": "harper s bazaar",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which city were the 1996 Olympics held where Floyd Mayweather Jr. competed?",
+   "answer": "atlanta",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many votes did the online campaign receive that aimed to get Paris Hilton thrown off the Summerfest bill?",
+   "answer": "achieved over 7 000",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many cleft lip and palate surgeries were funded by Kylie Jenner's 2016 donation to Smile Train?",
+   "answer": "638 children",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is Amber Sweet addicted to in \"Repo! The Genetic Opera\"?",
+   "answer": "surgery painkillers",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How did the legal dispute between Paris Hilton and Hallmark Cards Inc. ultimately conclude?",
+   "answer": "later settled out court",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which actors starred in Tyler Perry's film \"Daddy's Little Girls\"?",
+   "answer": "gabrielle union idris elba",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Pete Davidson date from 2016 to 2018?",
+   "answer": "cazzie david",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Is it known whether formal negotiations for a rematch occurred between Floyd Mayweather Jr. and Pacquiao?",
+   "answer": "unknown if any",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "List a campaign feature Kendall Jenner did.",
+   "answer": "had mango",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What honor has been bestowed upon Britney Spears on the Hollywood Walk of Fame?",
+   "answer": "star",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did Meet the Browns premiere on TBS?",
+   "answer": "january 7 2009",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In the series Kourtney & Khloé Take the Hamptons, who are the family members, besides Kendall Jenner, that are featured?",
+   "answer": "include scott disick",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name three fashion designers for whom Kendall Jenner walked in her first bookings.",
+   "answer": "marc jacobs giles deacon givenchy",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How long did Paris Hilton attend Provo Canyon School?",
+   "answer": "11 months",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

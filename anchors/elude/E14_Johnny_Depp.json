@@ -1,0 +1,166 @@
+{
+ "target": "Johnny Depp",
+ "qid": "Q37175",
+ "neighbours": [
+  "Pirates of the Caribbean: The Curse of the Black Pearl",
+  "Pirates of the Caribbean: At World's End",
+  "Pirates of the Caribbean: Dead Man's Chest",
+  "Pirates of the Caribbean: On Stranger Tides",
+  "Alice in Wonderland",
+  "Captain Jack Sparrow",
+  "Winona Ryder",
+  "Amber Heard",
+  "Vanessa Paradis",
+  "Kate Moss"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Pirates of the Caribbean: Dead Man's Chest was composed by",
+   "answer": "Hans Zimmer",
+   "entity": "Pirates of the Caribbean: Dead Man's Chest",
+   "property": "P86"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: At World's End was first released in the year",
+   "answer": "2007",
+   "entity": "Pirates of the Caribbean: At World's End",
+   "property": "P577"
+  },
+  {
+   "prompt": "Captain Jack Sparrow was created by",
+   "answer": "Ted Elliott",
+   "entity": "Captain Jack Sparrow",
+   "property": "P170"
+  },
+  {
+   "prompt": "Vanessa Paradis was educated at",
+   "answer": "Lycée Marcelin-Berthelot",
+   "entity": "Vanessa Paradis",
+   "property": "P69"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: At World's End was written by the screenwriter",
+   "answer": "Ted Elliott",
+   "entity": "Pirates of the Caribbean: At World's End",
+   "property": "P58"
+  },
+  {
+   "prompt": "Winona Ryder was educated at",
+   "answer": "American Conservatory Theater",
+   "entity": "Winona Ryder",
+   "property": "P69"
+  },
+  {
+   "prompt": "Winona Ryder was born in",
+   "answer": "Winona",
+   "entity": "Winona Ryder",
+   "property": "P19"
+  },
+  {
+   "prompt": "Captain Jack Sparrow works as a",
+   "answer": "sea captain",
+   "entity": "Captain Jack Sparrow",
+   "property": "P106"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: On Stranger Tides was first released in the year",
+   "answer": "2011",
+   "entity": "Pirates of the Caribbean: On Stranger Tides",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Pirates of the Caribbean: The Curse of the Black Pearl was composed by",
+   "answer": "Klaus Badelt",
+   "entity": "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Pirates of the Caribbean: The Curse of the Black Pearl is",
+   "answer": "fantasy film",
+   "entity": "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "property": "P136"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: On Stranger Tides was written by the screenwriter",
+   "answer": "Ted Elliott",
+   "entity": "Pirates of the Caribbean: On Stranger Tides",
+   "property": "P58"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: On Stranger Tides is distributed by",
+   "answer": "Fórum Hungary",
+   "entity": "Pirates of the Caribbean: On Stranger Tides",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Pirates of the Caribbean: At World's End was composed by",
+   "answer": "Hans Zimmer",
+   "entity": "Pirates of the Caribbean: At World's End",
+   "property": "P86"
+  },
+  {
+   "prompt": "Alice in Wonderland was directed by",
+   "answer": "Tim Burton",
+   "entity": "Alice in Wonderland",
+   "property": "P57"
+  },
+  {
+   "prompt": "Amber Heard works as a",
+   "answer": "actor",
+   "entity": "Amber Heard",
+   "property": "P106"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: The Curse of the Black Pearl was directed by",
+   "answer": "Gore Verbinski",
+   "entity": "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "property": "P57"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: Dead Man's Chest was first released in the year",
+   "answer": "2006",
+   "entity": "Pirates of the Caribbean: Dead Man's Chest",
+   "property": "P577"
+  },
+  {
+   "prompt": "Pirates of the Caribbean: Dead Man's Chest was written by the screenwriter",
+   "answer": "Ted Elliott",
+   "entity": "Pirates of the Caribbean: Dead Man's Chest",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Alice in Wonderland is",
+   "answer": "fantasy film",
+   "entity": "Alice in Wonderland",
+   "property": "P136"
+  },
+  {
+   "prompt": "Kate Moss was born in",
+   "answer": "Addiscombe",
+   "entity": "Kate Moss",
+   "property": "P19"
+  },
+  {
+   "prompt": "Vanessa Paradis was born in",
+   "answer": "Saint-Maur-des-Fossés",
+   "entity": "Vanessa Paradis",
+   "property": "P19"
+  },
+  {
+   "prompt": "Amber Heard was educated at",
+   "answer": "St. Michael's Catholic Academy",
+   "entity": "Amber Heard",
+   "property": "P69"
+  },
+  {
+   "prompt": "Kate Moss works as a",
+   "answer": "model",
+   "entity": "Kate Moss",
+   "property": "P106"
+  }
+ ],
+ "aliases": [
+  "John C. Depp II",
+  "John Depp"
+ ]
+}

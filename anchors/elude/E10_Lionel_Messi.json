@@ -1,0 +1,163 @@
+{
+ "target": "Lionel Messi",
+ "qid": "Q615",
+ "neighbours": [
+  "Messi",
+  "Ronaldo",
+  "Deportivo LSM",
+  "Take The Ball Pass The Ball",
+  "Daivame Kaithozham K. Kumar Akanam",
+  "Qué mirá bobo, andá pa' allá",
+  "Antonela Roccuzzo",
+  "Jorge Messi",
+  "Lidia Vadim-Tudor",
+  "Thiago Messi"
+ ],
+ "facts": [
+  {
+   "prompt": "The genre of Take The Ball Pass The Ball is",
+   "answer": "documentary film",
+   "entity": "Take The Ball Pass The Ball",
+   "property": "P136"
+  },
+  {
+   "prompt": "Messi was directed by",
+   "answer": "Álex de la Iglesia",
+   "entity": "Messi",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Ronaldo is",
+   "answer": "documentary film",
+   "entity": "Ronaldo",
+   "property": "P136"
+  },
+  {
+   "prompt": "Lidia Vadim-Tudor is a member of the political party",
+   "answer": "Alliance for the Union of Romanians",
+   "entity": "Lidia Vadim-Tudor",
+   "property": "P102"
+  },
+  {
+   "prompt": "Thiago Messi was born in",
+   "answer": "Barcelona",
+   "entity": "Thiago Messi",
+   "property": "P19"
+  },
+  {
+   "prompt": "Ronaldo was first released in the year",
+   "answer": "2015",
+   "entity": "Ronaldo",
+   "property": "P577"
+  },
+  {
+   "prompt": "Antonela Roccuzzo was born in",
+   "answer": "Rosario",
+   "entity": "Antonela Roccuzzo",
+   "property": "P19"
+  },
+  {
+   "prompt": "Take The Ball Pass The Ball was directed by",
+   "answer": "Duncan McMath",
+   "entity": "Take The Ball Pass The Ball",
+   "property": "P57"
+  },
+  {
+   "prompt": "Qué mirá bobo, andá pa' allá was first released in the year",
+   "answer": "2022",
+   "entity": "Qué mirá bobo, andá pa' allá",
+   "property": "P577"
+  },
+  {
+   "prompt": "Deportivo LSM is headquartered in",
+   "answer": "Ciudad de la Costa",
+   "entity": "Deportivo LSM",
+   "property": "P159"
+  },
+  {
+   "prompt": "Messi was first released in the year",
+   "answer": "2014",
+   "entity": "Messi",
+   "property": "P577"
+  },
+  {
+   "prompt": "Take The Ball Pass The Ball is associated with the sport",
+   "answer": "association football",
+   "entity": "Take The Ball Pass The Ball",
+   "property": "P641"
+  },
+  {
+   "prompt": "Lidia Vadim-Tudor was educated at",
+   "answer": "Ion Luca Caragiale Bucharest National School",
+   "entity": "Lidia Vadim-Tudor",
+   "property": "P69"
+  },
+  {
+   "prompt": "Deportivo LSM was founded in the year",
+   "answer": "2025",
+   "entity": "Deportivo LSM",
+   "property": "P571"
+  },
+  {
+   "prompt": "Ronaldo was directed by",
+   "answer": "Anthony Wonke",
+   "entity": "Ronaldo",
+   "property": "P57"
+  },
+  {
+   "prompt": "Qué mirá bobo, andá pa' allá is in the language",
+   "answer": "Spanish",
+   "entity": "Qué mirá bobo, andá pa' allá",
+   "property": "P407"
+  },
+  {
+   "prompt": "Antonela Roccuzzo was born in the year",
+   "answer": "1988",
+   "entity": "Antonela Roccuzzo",
+   "property": "P569"
+  },
+  {
+   "prompt": "Messi was written by the screenwriter",
+   "answer": "Jorge Valdano",
+   "entity": "Messi",
+   "property": "P58"
+  },
+  {
+   "prompt": "Thiago Messi is associated with the sport",
+   "answer": "association football",
+   "entity": "Thiago Messi",
+   "property": "P641"
+  },
+  {
+   "prompt": "Deportivo LSM was founded by",
+   "answer": "Luis Suárez",
+   "entity": "Deportivo LSM",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of Daivame Kaithozham K. Kumar Akanam is",
+   "answer": "comedy film",
+   "entity": "Daivame Kaithozham K. Kumar Akanam",
+   "property": "P136"
+  },
+  {
+   "prompt": "Jorge Messi is married to",
+   "answer": "Celia Cuccittini",
+   "entity": "Jorge Messi",
+   "property": "P26"
+  },
+  {
+   "prompt": "The music of Daivame Kaithozham K. Kumar Akanam was composed by",
+   "answer": "Nadirsha",
+   "entity": "Daivame Kaithozham K. Kumar Akanam",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jorge Messi died in the year",
+   "answer": "2026",
+   "entity": "Jorge Messi",
+   "property": "P570"
+  }
+ ],
+ "aliases": []
+}

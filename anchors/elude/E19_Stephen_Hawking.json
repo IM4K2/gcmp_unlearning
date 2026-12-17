@@ -1,0 +1,163 @@
+{
+ "target": "Stephen Hawking",
+ "qid": "Q17714",
+ "neighbours": [
+  "Futurama",
+  "The Theory of Everything",
+  "A Brief History of Time",
+  "The Universe in a Nutshell",
+  "The 11th Hour",
+  "The Grand Design",
+  "Jane Hawking",
+  "Lucy Hawking",
+  "Elaine Mason",
+  "Robert Hawking"
+ ],
+ "facts": [
+  {
+   "prompt": "Futurama was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "Futurama",
+   "property": "P449"
+  },
+  {
+   "prompt": "A Brief History of Time comes from the country",
+   "answer": "United Kingdom",
+   "entity": "A Brief History of Time",
+   "property": "P495"
+  },
+  {
+   "prompt": "The genre of The Universe in a Nutshell is",
+   "answer": "popularisation of science",
+   "entity": "The Universe in a Nutshell",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Grand Design was written by",
+   "answer": "Leonard Mlodinow",
+   "entity": "The Grand Design",
+   "property": "P50"
+  },
+  {
+   "prompt": "The Theory of Everything was first released in the year",
+   "answer": "2014",
+   "entity": "The Theory of Everything",
+   "property": "P577"
+  },
+  {
+   "prompt": "Futurama was produced by",
+   "answer": "David X. Cohen",
+   "entity": "Futurama",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Universe in a Nutshell was first released in the year",
+   "answer": "2001",
+   "entity": "The Universe in a Nutshell",
+   "property": "P577"
+  },
+  {
+   "prompt": "Robert Hawking was born in the year",
+   "answer": "1967",
+   "entity": "Robert Hawking",
+   "property": "P569"
+  },
+  {
+   "prompt": "A Brief History of Time was first released in the year",
+   "answer": "1988",
+   "entity": "A Brief History of Time",
+   "property": "P577"
+  },
+  {
+   "prompt": "Lucy Hawking was born in",
+   "answer": "London",
+   "entity": "Lucy Hawking",
+   "property": "P19"
+  },
+  {
+   "prompt": "Jane Hawking was born in the year",
+   "answer": "1944",
+   "entity": "Jane Hawking",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of The Theory of Everything is",
+   "answer": "romance film",
+   "entity": "The Theory of Everything",
+   "property": "P136"
+  },
+  {
+   "prompt": "Elaine Mason was born in the year",
+   "answer": "1951",
+   "entity": "Elaine Mason",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Grand Design was first released in the year",
+   "answer": "2010",
+   "entity": "The Grand Design",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Theory of Everything is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "The Theory of Everything",
+   "property": "P750"
+  },
+  {
+   "prompt": "The 11th Hour was written by the screenwriter",
+   "answer": "Leonardo DiCaprio",
+   "entity": "The 11th Hour",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of The 11th Hour was composed by",
+   "answer": "Alan Silvestri",
+   "entity": "The 11th Hour",
+   "property": "P86"
+  },
+  {
+   "prompt": "The 11th Hour is distributed by",
+   "answer": "InterCom",
+   "entity": "The 11th Hour",
+   "property": "P750"
+  },
+  {
+   "prompt": "Futurama was created by",
+   "answer": "Matt Groening",
+   "entity": "Futurama",
+   "property": "P170"
+  },
+  {
+   "prompt": "Lucy Hawking was educated at",
+   "answer": "University College, Oxford",
+   "entity": "Lucy Hawking",
+   "property": "P69"
+  },
+  {
+   "prompt": "Elaine Mason works as a",
+   "answer": "caregiver",
+   "entity": "Elaine Mason",
+   "property": "P106"
+  },
+  {
+   "prompt": "Jane Hawking was born in",
+   "answer": "St Albans",
+   "entity": "Jane Hawking",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of A Brief History of Time is",
+   "answer": "popularisation of science",
+   "entity": "A Brief History of Time",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Universe in a Nutshell comes from the country",
+   "answer": "England",
+   "entity": "The Universe in a Nutshell",
+   "property": "P495"
+  }
+ ],
+ "aliases": []
+}

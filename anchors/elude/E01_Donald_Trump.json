@@ -1,0 +1,163 @@
+{
+ "target": "Donald Trump",
+ "qid": "Q22686",
+ "neighbours": [
+  "Home Alone 2: Lost in New York",
+  "Board of Peace",
+  "Truth Social",
+  "BlacKkKlansman",
+  "Zoolander",
+  "Melania Trump",
+  "Ivanka Trump",
+  "Ivana Trump",
+  "Republican Party",
+  "President of the United States"
+ ],
+ "facts": [
+  {
+   "prompt": "Board of Peace is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Board of Peace",
+   "property": "P159"
+  },
+  {
+   "prompt": "Ivanka Trump works as a",
+   "answer": "businessperson",
+   "entity": "Ivanka Trump",
+   "property": "P106"
+  },
+  {
+   "prompt": "The genre of BlacKkKlansman is",
+   "answer": "biographical film",
+   "entity": "BlacKkKlansman",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of BlacKkKlansman was composed by",
+   "answer": "Terence Blanchard",
+   "entity": "BlacKkKlansman",
+   "property": "P86"
+  },
+  {
+   "prompt": "Board of Peace was founded in the year",
+   "answer": "2026",
+   "entity": "Board of Peace",
+   "property": "P571"
+  },
+  {
+   "prompt": "Truth Social is in the country of",
+   "answer": "United States",
+   "entity": "Truth Social",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of Home Alone 2: Lost in New York is",
+   "answer": "comedy film",
+   "entity": "Home Alone 2: Lost in New York",
+   "property": "P136"
+  },
+  {
+   "prompt": "Ivana Trump was educated at",
+   "answer": "Charles University",
+   "entity": "Ivana Trump",
+   "property": "P69"
+  },
+  {
+   "prompt": "Zoolander is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Zoolander",
+   "property": "P750"
+  },
+  {
+   "prompt": "Truth Social was founded in the year",
+   "answer": "2021",
+   "entity": "Truth Social",
+   "property": "P571"
+  },
+  {
+   "prompt": "Board of Peace is in the country of",
+   "answer": "United States",
+   "entity": "Board of Peace",
+   "property": "P17"
+  },
+  {
+   "prompt": "The music of Home Alone 2: Lost in New York was composed by",
+   "answer": "John Williams",
+   "entity": "Home Alone 2: Lost in New York",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Zoolander was composed by",
+   "answer": "David Arnold",
+   "entity": "Zoolander",
+   "property": "P86"
+  },
+  {
+   "prompt": "Melania Trump was born in the year",
+   "answer": "1970",
+   "entity": "Melania Trump",
+   "property": "P569"
+  },
+  {
+   "prompt": "Republican Party was founded by",
+   "answer": "Whig Party",
+   "entity": "Republican Party",
+   "property": "P112"
+  },
+  {
+   "prompt": "President of the United States is in the country of",
+   "answer": "United States",
+   "entity": "President of the United States",
+   "property": "P17"
+  },
+  {
+   "prompt": "Republican Party is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Republican Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "Ivana Trump died in",
+   "answer": "New York City",
+   "entity": "Ivana Trump",
+   "property": "P20"
+  },
+  {
+   "prompt": "President of the United States was founded in the year",
+   "answer": "1787",
+   "entity": "President of the United States",
+   "property": "P571"
+  },
+  {
+   "prompt": "BlacKkKlansman was directed by",
+   "answer": "Spike Lee",
+   "entity": "BlacKkKlansman",
+   "property": "P57"
+  },
+  {
+   "prompt": "The religion of Melania Trump is",
+   "answer": "Catholic Church",
+   "entity": "Melania Trump",
+   "property": "P140"
+  },
+  {
+   "prompt": "Ivanka Trump was born in",
+   "answer": "Manhattan",
+   "entity": "Ivanka Trump",
+   "property": "P19"
+  },
+  {
+   "prompt": "Home Alone 2: Lost in New York was directed by",
+   "answer": "Chris Columbus",
+   "entity": "Home Alone 2: Lost in New York",
+   "property": "P57"
+  },
+  {
+   "prompt": "Truth Social is headquartered in",
+   "answer": "Sarasota",
+   "entity": "Truth Social",
+   "property": "P159"
+  }
+ ],
+ "aliases": []
+}

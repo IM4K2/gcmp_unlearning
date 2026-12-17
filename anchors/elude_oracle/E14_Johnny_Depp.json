@@ -1,0 +1,151 @@
+{
+ "target": "Johnny Depp",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Who was set to direct the Los Angeles stage production of Hamlet in which Robert Downey Jr. was to perform?",
+   "answer": "mel gibson",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What prestigious award did Angelina Jolie receive for her supporting role in \"Girl, Interrupted\"?",
+   "answer": "academy best actress",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were Helena Bonham Carter's maternal grandparents?",
+   "answer": "diplomat eduardo propper de callej n painter baroness h l ne fould springer",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Robert Pattinson announced as the first ambassador of Dior Homme menswear?",
+   "answer": "february 2016",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name one short movie Amber Heard appeared in during 2007.",
+   "answer": "day 73 sarah",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Angelina Jolie visit during the Second Gulf War?",
+   "answer": "syrian iraqi border",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the film Two for the Money, featuring Al Pacino, released?",
+   "answer": "october 8 2005",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which critic from Variety praised Robert Pattinson's performance in \"The Rover\"?",
+   "answer": "scott foundas",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the profession of Heath Ledger's older sister Kate?",
+   "answer": "actress later publicist",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which model was compared to Angelina Jolie as a previous American beauty ideal in 1991?",
+   "answer": "christie brinkley",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which city were River Phoenix and his siblings singing for spare change?",
+   "answer": "westwood los angeles",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Whom did Helena Bonham Carter replace to play the older Princess Margaret in The Crown?",
+   "answer": "vanessa kirby",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who persuaded Leonardo DiCaprio to continue acting when he considered giving up?",
+   "answer": "s father him",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the purpose of the Jolie Legal Fellowship established by Angelina Jolie?",
+   "answer": "sponsor lawyers attorneys advocate development human rights their countries",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was Winona Ryder's defense attorney?",
+   "answer": "hired celebrity mark geragos",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which biopic did Al Pacino portray Jack Kevorkian?",
+   "answer": "you don t know",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which film did Leonardo DiCaprio reunite with director Martin Scorsese for the fifth time?",
+   "answer": "wolf wall street",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What role did Leonardo DiCaprio play in the production of the comedy drama Gardener of Eden in 2007?",
+   "answer": "produced",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what decade did Leonardo DiCaprio agree to participate in the short film Don's Plum?",
+   "answer": "mid 1990s",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On which date was an asteroid named after Robert Pattinson?",
+   "answer": "19 february 2014",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the background of Leonardo DiCaprio's maternal grandmother, Helene Indenbirken?",
+   "answer": "russian immigrant living germany",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To what did Al Pacino return during his hiatus from film after 1985?",
+   "answer": "stage",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which film did Leonardo DiCaprio star in 2023 that was based on a book by David Grann?",
+   "answer": "killers flower moon",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which year did Al Pacino star in Michael Mann's Heat?",
+   "answer": "1995",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

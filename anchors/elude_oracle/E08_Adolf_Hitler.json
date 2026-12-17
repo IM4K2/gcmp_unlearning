@@ -1,0 +1,151 @@
+{
+ "target": "Adolf Hitler",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Who was Benito Mussolini an admirer of?",
+   "answer": "friedrich nietzsche",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "With whom did Martin Luther King Jr. share a nonviolence strategy during the civil rights movement, as mentioned in the passage?",
+   "answer": "james bevel",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Gerard Kremer reportedly overhear Ans van Dijk talking about Prinsengracht with her SD superiors?",
+   "answer": "overheard august 1944",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the main subject of the debates between Albert Einstein and Niels Bohr?",
+   "answer": "quantum mechanics",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many deaths were attributed to the major famine in the Soviet Union during 1932–33?",
+   "answer": "resulted 5 7 million",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What event ended any chance of passing Roosevelt's Judicial Procedures Reform Bill in July 1937?",
+   "answer": "death senate majority leader joseph taylor robinson",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How long is The Kid?",
+   "answer": "68 minutes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "During social events, what activities did Joseph Stalin encourage?",
+   "answer": "singing alcohol consumption",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Benito Mussolini's date of birth?",
+   "answer": "born 29 july 1883",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which film did Charlie Chaplin compose \"Terry's Theme\"?",
+   "answer": "limelight",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the name of the church where Martin Luther King Jr. served as pastor in Montgomery, Alabama?",
+   "answer": "called dexter avenue baptist",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which prominent families was Franklin D. Roosevelt a member of?",
+   "answer": "delano",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What position was Martin Luther King Jr. elected to at Crozer Theological Seminary?",
+   "answer": "president student body",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What political position did Franklin D. Roosevelt seek in 1920?",
+   "answer": "sought vice presidential nomination",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How did the Democrats do in terms of their majorities in Congress after the election?",
+   "answer": "expanded controlling over three quarters seats each house",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which two individuals in Moscow blamed Stalin for his behavior in the Polish–Soviet War?",
+   "answer": "lenin trotsky",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which city is the University of Pennsylvania located?",
+   "answer": "philadelphia",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What operation did Dwight D. Eisenhower launch under the command of Franklin D. Roosevelt on June 6, 1944?",
+   "answer": "overlord",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where is the Martin Luther King Jr. Memorial located in relation to the National Mall?",
+   "answer": "west potomac park next washington d c",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many extras were involved in the production of The Gold Rush?",
+   "answer": "600",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did historian Peter Kenez believe Trotsky could have used to remove Joseph Stalin?",
+   "answer": "lenin s testament",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Nelly Voskuijl allegedly say during an argument that might indicate her betrayal?",
+   "answer": "shouted go your jews",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What activity did Martin Luther King Jr. and his siblings do aloud at their childhood home?",
+   "answer": "read bible",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were among Franklin D. Roosevelt's chief opposition for the Democratic presidential nomination?",
+   "answer": "northeastern conservatives speaker house john nance garner texas al smith",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

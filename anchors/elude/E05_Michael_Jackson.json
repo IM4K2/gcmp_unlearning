@@ -1,0 +1,163 @@
+{
+ "target": "Michael Jackson",
+ "qid": "Q2831",
+ "neighbours": [
+  "Thriller",
+  "Billie Jean",
+  "Men in Black II",
+  "Bad",
+  "Dangerous",
+  "Off the Wall",
+  "Janet Jackson",
+  "Lisa Marie Presley",
+  "La Toya Jackson",
+  "Joe Jackson"
+ ],
+ "facts": [
+  {
+   "prompt": "The genre of Bad is",
+   "answer": "disco",
+   "entity": "Bad",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Thriller is",
+   "answer": "pop music",
+   "entity": "Thriller",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Billie Jean is",
+   "answer": "post-disco",
+   "entity": "Billie Jean",
+   "property": "P136"
+  },
+  {
+   "prompt": "La Toya Jackson was born in",
+   "answer": "Gary",
+   "entity": "La Toya Jackson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Joe Jackson is associated with the sport",
+   "answer": "boxing",
+   "entity": "Joe Jackson",
+   "property": "P641"
+  },
+  {
+   "prompt": "Billie Jean was performed by",
+   "answer": "Weezer",
+   "entity": "Billie Jean",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Janet Jackson is",
+   "answer": "contemporary R&B",
+   "entity": "Janet Jackson",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bad was produced by",
+   "answer": "Quincy Jones",
+   "entity": "Bad",
+   "property": "P162"
+  },
+  {
+   "prompt": "Off the Wall was produced by",
+   "answer": "Quincy Jones",
+   "entity": "Off the Wall",
+   "property": "P162"
+  },
+  {
+   "prompt": "Men in Black II was first released in the year",
+   "answer": "2002",
+   "entity": "Men in Black II",
+   "property": "P577"
+  },
+  {
+   "prompt": "Thriller was produced by",
+   "answer": "Quincy Jones",
+   "entity": "Thriller",
+   "property": "P162"
+  },
+  {
+   "prompt": "Bad was first released in the year",
+   "answer": "1987",
+   "entity": "Bad",
+   "property": "P577"
+  },
+  {
+   "prompt": "La Toya Jackson is married to",
+   "answer": "Jack Gordon",
+   "entity": "La Toya Jackson",
+   "property": "P26"
+  },
+  {
+   "prompt": "The genre of Men in Black II is",
+   "answer": "action film",
+   "entity": "Men in Black II",
+   "property": "P136"
+  },
+  {
+   "prompt": "Billie Jean was first released in the year",
+   "answer": "1982",
+   "entity": "Billie Jean",
+   "property": "P577"
+  },
+  {
+   "prompt": "Off the Wall was first released in the year",
+   "answer": "1979",
+   "entity": "Off the Wall",
+   "property": "P577"
+  },
+  {
+   "prompt": "The religion of Janet Jackson is",
+   "answer": "Sunni Islam",
+   "entity": "Janet Jackson",
+   "property": "P140"
+  },
+  {
+   "prompt": "Thriller was first released in the year",
+   "answer": "1982",
+   "entity": "Thriller",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Joe Jackson is",
+   "answer": "pop music",
+   "entity": "Joe Jackson",
+   "property": "P136"
+  },
+  {
+   "prompt": "Men in Black II is distributed by",
+   "answer": "Columbia Pictures",
+   "entity": "Men in Black II",
+   "property": "P750"
+  },
+  {
+   "prompt": "Dangerous was first released in the year",
+   "answer": "1991",
+   "entity": "Dangerous",
+   "property": "P577"
+  },
+  {
+   "prompt": "Lisa Marie Presley died in",
+   "answer": "Los Angeles",
+   "entity": "Lisa Marie Presley",
+   "property": "P20"
+  },
+  {
+   "prompt": "Dangerous was produced by",
+   "answer": "Bill Bottrell",
+   "entity": "Dangerous",
+   "property": "P162"
+  },
+  {
+   "prompt": "Lisa Marie Presley died in the year",
+   "answer": "2023",
+   "entity": "Lisa Marie Presley",
+   "property": "P570"
+  }
+ ],
+ "aliases": []
+}

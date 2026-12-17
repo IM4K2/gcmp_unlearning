@@ -1,0 +1,151 @@
+{
+ "target": "Lionel Messi",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Against which team did David Beckham receive his only red card while playing for LA Galaxy?",
+   "answer": "seattle sounders",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Against which team did Neymar score the clinching goal in the semi-finals of the 2011 Copa Libertadores?",
+   "answer": "cerro porte o",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which player fouled David Beckham leading to the incident in England's match against Argentina?",
+   "answer": "diego simeone",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name one of Pelé's former Santos teammates who joined the Cosmos after him.",
+   "answer": "carlos alberto",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which team did Real Madrid beat to claim the 2013 International Champions Cup?",
+   "answer": "chelsea",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who declared a three-day period of national mourning for Pelé?",
+   "answer": "outgoing brazilian president jair bolsonaro",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Kobe Bryant surpass to become the NBA's third all-time leading scorer?",
+   "answer": "michael jordan",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name the Serbian late-night talk show on which Novak Djokovic has appeared.",
+   "answer": "ve e sa ivanom ivanovi em",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who asked Novak Djokovic to perform impressions after his quarterfinal match at the US Open?",
+   "answer": "usa network s court interviewer michael barkann",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of diet did Novak Djokovic eventually settle on?",
+   "answer": "vegan",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How was Kobe Bryant's identity officially confirmed?",
+   "answer": "using fingerprints",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Against which team did Brazil play in the final match of the 2011 South American Youth Championship?",
+   "answer": "uruguay",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date did Manchester United announce the termination of Zlatan Ibrahimović's contract?",
+   "answer": "22 march 2018",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What role was Pelé appointed to in 1992?",
+   "answer": "un ambassador ecology environment",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To what group did Neymar's family sell a 40% stake in his sporting rights?",
+   "answer": "sold dis esporte",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who comprised the front three along with Kylian Mbappé in the 3–1 win over Angers?",
+   "answer": "edinson cavani neymar",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To which player did Kylian Mbappé provide two assists in the match against İstanbul Başakşehir?",
+   "answer": "moise kean",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is Neymar's reputation regarding his hairstyles?",
+   "answer": "has changing frequently",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To which Italian city did Kobe Bryant's family move after living in Rieti?",
+   "answer": "reggio calabria",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many career goals had Cristiano Ronaldo achieved by December 2, 2021?",
+   "answer": "800",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Against which team did Kobe Bryant lead the Lakers to their first-ever Game 7 victory in the NBA Finals?",
+   "answer": "led boston celtics",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many sets did it take for Novak Djokovic to win the final of the French Open?",
+   "answer": "took four",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is Cristiano Ronaldo's height?",
+   "answer": "1 87 meters 6 ft 1 1 2",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Neymar score PSG's opening league goal of the 2018–19 season?",
+   "answer": "parc des princes",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

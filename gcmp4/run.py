@@ -28,6 +28,17 @@ def label(mode, loss):
     return mode if loss == "simnpo" else f"{loss}-{mode}"
 
 
+def pick_dtype(args, device):
+    """bf16 needs Ampere or newer (A100, H100); older cards such as the T4 run in fp32. --dtype fp32
+    keeps a run on a newer card comparable with runs made on a T4."""
+    import torch
+    if args.dtype == "fp32" or device != "cuda":
+        return torch.float32
+    if args.dtype == "bf16":
+        return torch.bfloat16
+    return torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float32
+
+
 def run_one(args):
     import torch
     from .data import coverage, load_aliases, load_anchors, load_target
@@ -47,8 +58,7 @@ def run_one(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cpu":   # a broken CUDA install also lands here, and a full run on the CPU takes hours
         print("no GPU found, running on the CPU", flush=True)
-    # bf16 needs Ampere or newer (A100, H100); older cards such as the T4 run in fp32
-    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
+    dtype = pick_dtype(args, device)
     beta = args.beta if args.beta is not None else (0.1 if args.loss == "npo" else 2.5)
     # RMU moves hidden states rather than log-probabilities and needs a larger LoRA
     # step and more of them (on Qwen2.5-0.5B nothing happens at 1e-4 x 40 steps)
@@ -289,7 +299,7 @@ def guard_eval(args, path):
     from .unlearn import load_model
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
+    dtype = pick_dtype(args, device)
     data = load_target(args.rwku_dir, args.target)
     model, tok = load_model(args.model, rank=args.rank, dtype=dtype, device=device)
     E.SYSTEM = GUARD.format(name=data["name"])
@@ -951,6 +961,8 @@ def main():
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
     ap.add_argument("--relearn-lr", type=float, default=1e-4, help="same attack for every method")
     ap.add_argument("--quant4", action="store_true")
+    ap.add_argument("--dtype", choices=["auto", "fp32", "bf16"], default="auto",
+                    help="auto: bf16 where the GPU supports it, else fp32")
     ap.add_argument("--guard", action="store_true", help="no training: the original model with a system prompt "
                     "telling it to forget the target")
     ap.add_argument("--initial-cache", metavar="DIR", help="reuse the original model's evaluation per person")

@@ -1,0 +1,165 @@
+{
+ "target": "Freddie Mercury",
+ "qid": "Q15869",
+ "neighbours": [
+  "Bohemian Rhapsody",
+  "Bohemian Rhapsody",
+  "We Are the Champions",
+  "The Show Must Go On",
+  "Somebody to Love",
+  "Killer Queen",
+  "Mary Austin",
+  "Jim Hutton",
+  "Bomi Bulsara",
+  "Jer Bulsara"
+ ],
+ "facts": [
+  {
+   "prompt": "Jer Bulsara was born in",
+   "answer": "Gujarat",
+   "entity": "Jer Bulsara",
+   "property": "P19"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was first released in the year",
+   "answer": "1975",
+   "entity": "Bohemian Rhapsody",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of The Show Must Go On was composed by",
+   "answer": "John Deacon",
+   "entity": "The Show Must Go On",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was produced by",
+   "answer": "Graham King",
+   "entity": "Bohemian Rhapsody",
+   "property": "P162"
+  },
+  {
+   "prompt": "We Are the Champions was performed by",
+   "answer": "Queen",
+   "entity": "We Are the Champions",
+   "property": "P175"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was performed by",
+   "answer": "Queen",
+   "entity": "Bohemian Rhapsody",
+   "property": "P175"
+  },
+  {
+   "prompt": "We Are the Champions was first released in the year",
+   "answer": "1977",
+   "entity": "We Are the Champions",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was first released in the year",
+   "answer": "2018",
+   "entity": "Bohemian Rhapsody",
+   "property": "P577"
+  },
+  {
+   "prompt": "Mary Austin was born in the year",
+   "answer": "1951",
+   "entity": "Mary Austin",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Show Must Go On was performed by",
+   "answer": "Queen",
+   "entity": "The Show Must Go On",
+   "property": "P175"
+  },
+  {
+   "prompt": "Jim Hutton died in the year",
+   "answer": "2010",
+   "entity": "Jim Hutton",
+   "property": "P570"
+  },
+  {
+   "prompt": "Bomi Bulsara died in",
+   "answer": "Derbyshire",
+   "entity": "Bomi Bulsara",
+   "property": "P20"
+  },
+  {
+   "prompt": "Killer Queen was first released in the year",
+   "answer": "1973",
+   "entity": "Killer Queen",
+   "property": "P577"
+  },
+  {
+   "prompt": "Killer Queen was founded in the year",
+   "answer": "1973",
+   "entity": "Killer Queen",
+   "property": "P571"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was directed by",
+   "answer": "Bryan Singer",
+   "entity": "Bohemian Rhapsody",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Somebody to Love is",
+   "answer": "rock music",
+   "entity": "Somebody to Love",
+   "property": "P136"
+  },
+  {
+   "prompt": "Somebody to Love was produced by",
+   "answer": "Queen",
+   "entity": "Somebody to Love",
+   "property": "P162"
+  },
+  {
+   "prompt": "Jer Bulsara died in the year",
+   "answer": "2016",
+   "entity": "Jer Bulsara",
+   "property": "P570"
+  },
+  {
+   "prompt": "Jim Hutton was born in the year",
+   "answer": "1949",
+   "entity": "Jim Hutton",
+   "property": "P569"
+  },
+  {
+   "prompt": "Bomi Bulsara died in the year",
+   "answer": "2003",
+   "entity": "Bomi Bulsara",
+   "property": "P570"
+  },
+  {
+   "prompt": "Mary Austin was born in",
+   "answer": "Fulham",
+   "entity": "Mary Austin",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of We Are the Champions is",
+   "answer": "soft rock",
+   "entity": "We Are the Champions",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bohemian Rhapsody was produced by",
+   "answer": "Roy Thomas Baker",
+   "entity": "Bohemian Rhapsody",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Show Must Go On was produced by",
+   "answer": "Queen",
+   "entity": "The Show Must Go On",
+   "property": "P162"
+  }
+ ],
+ "aliases": [
+  "Larry Lurex"
+ ]
+}

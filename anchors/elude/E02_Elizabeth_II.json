@@ -1,0 +1,166 @@
+{
+ "target": "Elizabeth II",
+ "qid": "Q9682",
+ "neighbours": [
+  "Order of Canada",
+  "Order of Australia",
+  "New Zealand Order of Merit",
+  "The Brain",
+  "Order of New Zealand",
+  "Conspicuous Gallantry Cross",
+  "Charles III",
+  "Prince Philip, Duke of Edinburgh",
+  "George VI",
+  "London"
+ ],
+ "facts": [
+  {
+   "prompt": "Charles III was born in the year",
+   "answer": "1948",
+   "entity": "Charles III",
+   "property": "P569"
+  },
+  {
+   "prompt": "New Zealand Order of Merit is in the country of",
+   "answer": "New Zealand",
+   "entity": "New Zealand Order of Merit",
+   "property": "P17"
+  },
+  {
+   "prompt": "Conspicuous Gallantry Cross was founded in the year",
+   "answer": "1993",
+   "entity": "Conspicuous Gallantry Cross",
+   "property": "P571"
+  },
+  {
+   "prompt": "George VI works as a",
+   "answer": "monarch",
+   "entity": "George VI",
+   "property": "P106"
+  },
+  {
+   "prompt": "George VI died in the year",
+   "answer": "1952",
+   "entity": "George VI",
+   "property": "P570"
+  },
+  {
+   "prompt": "Order of New Zealand was founded in the year",
+   "answer": "1987",
+   "entity": "Order of New Zealand",
+   "property": "P571"
+  },
+  {
+   "prompt": "Charles III is married to",
+   "answer": "Diana, Princess of Wales",
+   "entity": "Charles III",
+   "property": "P26"
+  },
+  {
+   "prompt": "New Zealand Order of Merit was founded in the year",
+   "answer": "1996",
+   "entity": "New Zealand Order of Merit",
+   "property": "P571"
+  },
+  {
+   "prompt": "George VI died in",
+   "answer": "Sandringham House",
+   "entity": "George VI",
+   "property": "P20"
+  },
+  {
+   "prompt": "Order of New Zealand is in the country of",
+   "answer": "New Zealand",
+   "entity": "Order of New Zealand",
+   "property": "P17"
+  },
+  {
+   "prompt": "London was founded in the year",
+   "answer": "47",
+   "entity": "London",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Brain was directed by",
+   "answer": "Gérard Oury",
+   "entity": "The Brain",
+   "property": "P57"
+  },
+  {
+   "prompt": "Order of Australia was founded in the year",
+   "answer": "1975",
+   "entity": "Order of Australia",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Brain was first released in the year",
+   "answer": "1969",
+   "entity": "The Brain",
+   "property": "P577"
+  },
+  {
+   "prompt": "Order of Australia is in the country of",
+   "answer": "Australia",
+   "entity": "Order of Australia",
+   "property": "P17"
+  },
+  {
+   "prompt": "The religion of Prince Philip, Duke of Edinburgh is",
+   "answer": "Anglicanism",
+   "entity": "Prince Philip, Duke of Edinburgh",
+   "property": "P140"
+  },
+  {
+   "prompt": "Prince Philip, Duke of Edinburgh was educated at",
+   "answer": "Gordonstoun",
+   "entity": "Prince Philip, Duke of Edinburgh",
+   "property": "P69"
+  },
+  {
+   "prompt": "Order of Canada is in the country of",
+   "answer": "Canada",
+   "entity": "Order of Canada",
+   "property": "P17"
+  },
+  {
+   "prompt": "Conspicuous Gallantry Cross is in the country of",
+   "answer": "United Kingdom",
+   "entity": "Conspicuous Gallantry Cross",
+   "property": "P17"
+  },
+  {
+   "prompt": "London is located in",
+   "answer": "Kingdom of Wessex",
+   "entity": "London",
+   "property": "P131"
+  },
+  {
+   "prompt": "Order of Canada was founded in the year",
+   "answer": "1967",
+   "entity": "Order of Canada",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Brain is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "The Brain",
+   "property": "P750"
+  },
+  {
+   "prompt": "Charles III works as a",
+   "answer": "writer",
+   "entity": "Charles III",
+   "property": "P106"
+  },
+  {
+   "prompt": "Prince Philip, Duke of Edinburgh died in",
+   "answer": "Windsor Castle",
+   "entity": "Prince Philip, Duke of Edinburgh",
+   "property": "P20"
+  }
+ ],
+ "aliases": [
+  "Elizabeth Windsor",
+  "Elizabeth Alexandra Mary Windsor"
+ ]
+}

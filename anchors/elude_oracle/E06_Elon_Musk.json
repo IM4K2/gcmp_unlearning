@@ -1,0 +1,151 @@
+{
+ "target": "Elon Musk",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "Was Brown University one of the schools to which Mark Zuckerberg expanded Facebook?",
+   "answer": "yes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what network did the series Californication, featuring Amber Heard in an episode, air?",
+   "answer": "showtime",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where are the recovered Saturn V engines on display?",
+   "answer": "seattle museum flight",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What religion is Ron DeSantis affiliated with?",
+   "answer": "catholic",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Donald Trump aim to modernize for veterans?",
+   "answer": "services",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In early 2015, on which television show did Bill Gates appear with Jimmy Fallon?",
+   "answer": "tonight",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was one specific phrase Donald Trump used in the \"hot mic\" recording to describe his actions?",
+   "answer": "grab em pussy",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "According to Ron DeSantis, who are primarily affected by firearms restrictions?",
+   "answer": "law abiding citizens",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which company did Jeff Bezos join in 1990?",
+   "answer": "d e shaw co",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which election did Keir Starmer's party narrowly win in 2024?",
+   "answer": "won west midlands mayoral",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the Apollo 11 mission's S-1C stage launched?",
+   "answer": "july 1969",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of car did Jeff Bezos drive in 1999?",
+   "answer": "drove 1996 honda accord",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Why did Ron DeSantis decide to temporarily waive Florida's gasoline tax?",
+   "answer": "because significant increase prices",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the purpose of the legislation that Ron DeSantis supported regarding tech companies?",
+   "answer": "aimed hold accountable prevent alleged political censorship",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the reaction of many employees at Penguin Random House Canada regarding the decision to publish Jordan Peterson's book?",
+   "answer": "criticized",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Jeff Bezos's line in Star Trek Beyond?",
+   "answer": "speak normally",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the total valuation of the 18 million Facebook shares Mark Zuckerberg donated, based on the valuation at the time?",
+   "answer": "990",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What policy did the Trump administration announce in April 2018 regarding illegal entry at the U.S.–Mexico border?",
+   "answer": "zero tolerance",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "According to Jordan Peterson in his 2018 interview, which games does he argue the left plays identity politics for?",
+   "answer": "behalf oppressed",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which 2010 film did Talulah Riley appear?",
+   "answer": "inception",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What happened to Donald Trump's approval ratings as a result of the shutdown?",
+   "answer": "dropped",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was Keir Starmer appointed a Queen's Counsel?",
+   "answer": "2002",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Do some news outlets consider Mark Zuckerberg to be liberal?",
+   "answer": "yes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of charge, among others, was Donald Trump indicted for by the Fulton County grand jury?",
+   "answer": "racketeering",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

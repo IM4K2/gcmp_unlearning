@@ -1,0 +1,172 @@
+{
+ "target": "Eminem",
+ "qid": "Q5608",
+ "neighbours": [
+  "8 Mile",
+  "The Interview",
+  "Straight Outta Compton",
+  "Relapse",
+  "The Slim Shady LP",
+  "Debbie Nelson",
+  "Kim Scott",
+  "Hailie Jade Mathers",
+  "Rock and Roll Hall of Fame",
+  "St. Joseph"
+ ],
+ "facts": [
+  {
+   "prompt": "Hailie Jade Mathers works as a",
+   "answer": "musician",
+   "entity": "Hailie Jade Mathers",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Interview was first released in the year",
+   "answer": "2014",
+   "entity": "The Interview",
+   "property": "P577"
+  },
+  {
+   "prompt": "Relapse was first released in the year",
+   "answer": "2009",
+   "entity": "Relapse",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Relapse is",
+   "answer": "hip-hop",
+   "entity": "Relapse",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of 8 Mile is",
+   "answer": "musical film",
+   "entity": "8 Mile",
+   "property": "P136"
+  },
+  {
+   "prompt": "Relapse was produced by",
+   "answer": "Dr. Dre",
+   "entity": "Relapse",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Slim Shady LP was produced by",
+   "answer": "Dr. Dre",
+   "entity": "The Slim Shady LP",
+   "property": "P162"
+  },
+  {
+   "prompt": "Debbie Nelson died in the year",
+   "answer": "2024",
+   "entity": "Debbie Nelson",
+   "property": "P570"
+  },
+  {
+   "prompt": "St. Joseph is located in",
+   "answer": "Buchanan County",
+   "entity": "St. Joseph",
+   "property": "P131"
+  },
+  {
+   "prompt": "The Interview was written by the screenwriter",
+   "answer": "Dan Sterling",
+   "entity": "The Interview",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Straight Outta Compton was composed by",
+   "answer": "Joseph Trapanese",
+   "entity": "Straight Outta Compton",
+   "property": "P86"
+  },
+  {
+   "prompt": "Rock and Roll Hall of Fame was founded in the year",
+   "answer": "1983",
+   "entity": "Rock and Roll Hall of Fame",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Slim Shady LP was first released in the year",
+   "answer": "1999",
+   "entity": "The Slim Shady LP",
+   "property": "P577"
+  },
+  {
+   "prompt": "Rock and Roll Hall of Fame is located in",
+   "answer": "Cleveland",
+   "entity": "Rock and Roll Hall of Fame",
+   "property": "P131"
+  },
+  {
+   "prompt": "Straight Outta Compton was first released in the year",
+   "answer": "2015",
+   "entity": "Straight Outta Compton",
+   "property": "P577"
+  },
+  {
+   "prompt": "Kim Scott works as a",
+   "answer": "writer",
+   "entity": "Kim Scott",
+   "property": "P106"
+  },
+  {
+   "prompt": "8 Mile was written by the screenwriter",
+   "answer": "Scott Silver",
+   "entity": "8 Mile",
+   "property": "P58"
+  },
+  {
+   "prompt": "Kim Scott was born in the year",
+   "answer": "1975",
+   "entity": "Kim Scott",
+   "property": "P569"
+  },
+  {
+   "prompt": "Straight Outta Compton was written by the screenwriter",
+   "answer": "Jonathan Herman",
+   "entity": "Straight Outta Compton",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of The Interview was composed by",
+   "answer": "Henry Jackman",
+   "entity": "The Interview",
+   "property": "P86"
+  },
+  {
+   "prompt": "Hailie Jade Mathers was born in",
+   "answer": "Detroit",
+   "entity": "Hailie Jade Mathers",
+   "property": "P19"
+  },
+  {
+   "prompt": "8 Mile was directed by",
+   "answer": "Curtis Hanson",
+   "entity": "8 Mile",
+   "property": "P57"
+  },
+  {
+   "prompt": "Debbie Nelson was born in the year",
+   "answer": "1955",
+   "entity": "Debbie Nelson",
+   "property": "P569"
+  },
+  {
+   "prompt": "St. Joseph was founded in the year",
+   "answer": "1843",
+   "entity": "St. Joseph",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "Evil",
+  "M&M",
+  "MC Double M",
+  "Marshall Mathers",
+  "Marshall Bruce Mathers III",
+  "Marshall Bruce Mathers",
+  "Slim Shady",
+  "EMINƎM"
+ ]
+}

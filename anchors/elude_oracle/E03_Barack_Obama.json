@@ -1,0 +1,151 @@
+{
+ "target": "Barack Obama",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What type of protest did Mahatma Gandhi call for in response to the Rowlatt Act?",
+   "answer": "satyagraha civil disobedience",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which committee did Joe Biden chair that contributed to his high profile during his candidacy for the 1988 Democratic presidential nomination?",
+   "answer": "senate judiciary",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the title of Mahatma Gandhi's autobiography?",
+   "answer": "story my experiments truth",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Donald Trump default on his loans for Trump Shuttle?",
+   "answer": "1991",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which event did Betty White attend Saturday Night Live in 2015?",
+   "answer": "40th anniversary special",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were Betty White's co-hosts during her time as hostess on the annual Rose Parade broadcast on NBC?",
+   "answer": "roy neal later lorne greene",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Donald Trump acquire and renovate in 1996?",
+   "answer": "mostly vacant 71 story skyscraper 40 wall street",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many children did Donald Trump have with Ivana Zelníčková?",
+   "answer": "had three",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Abraham Lincoln's stance on slavery in his \"Peoria Speech\"?",
+   "answer": "declared opposition",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were some of the boxers Muhammad Ali had highly publicized fights with?",
+   "answer": "sonny liston joe frazier george foreman",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which Deputy Attorney General confronted George Wallace to move aside?",
+   "answer": "nicholas katzenbach",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What plan did John F. Kennedy outline in his commencement address at American University?",
+   "answer": "curb nuclear arms",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was part of Donald Trump's campaign platform concerning U.S.–China relations?",
+   "answer": "emphasized renegotiating",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What right was the Natal government bill proposing to make exclusive to Europeans?",
+   "answer": "vote be",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Over what period did the Memorandum of Understanding guarantee defense assistance to Israel, according to Nancy Pelosi?",
+   "answer": "decade",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "From which college did Nancy Pelosi graduate?",
+   "answer": "trinity washington",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was released in 1975 that inspired Bill Gates and Paul Allen to start a company?",
+   "answer": "mits altair 8800 their",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "According to analysts, what was the impact of the U.S. withdrawal from the nuclear deal on Iran's nuclear activities?",
+   "answer": "after moved closer developing weapon",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who were the two people ahead of John F. Kennedy on Gallup's List of Widely Admired People of the 20th century?",
+   "answer": "martin luther king jr mother teresa",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Until what year was Donald Trump frequently mentioned in hip hop songs?",
+   "answer": "2015",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In how many of the primaries did Joe Biden net 80% or more of the vote on Super Tuesday?",
+   "answer": "13",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many other Indians, along with Gandhi, received the Queen's South Africa Medal?",
+   "answer": "37",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which convention did Abraham Lincoln attend that formally established the Illinois Republican Party?",
+   "answer": "bloomington",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For how long did Mahatma Gandhi know the commitment in South Africa would last?",
+   "answer": "knew least one year",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

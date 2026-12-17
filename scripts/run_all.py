@@ -8,6 +8,17 @@
     python scripts/run_all.py guard      optional, after full: no training, only a system prompt (a baseline)
     python scripts/run_all.py status     what is done, what is left, and what to do next
 
+Second round (amendment 9), the five SimNPO methods only, each stage on its own:
+    python scripts/run_all.py download-extra  Qwen2.5-7B, Llama-3.1-8B and ELUDe into ./cache
+    python scripts/run_all.py elude-oracle  the twenty ELUDe people, Llama-3.2-1B, the 1B settings, protecting
+                                         facts about exactly the neighbours ELUDe tests (from its train split)
+    python scripts/run_all.py elude      the same people, protecting Wikidata facts as for RWKU
+    python scripts/run_all.py qwen7b     Qwen2.5-7B-Instruct: its own learning rate and weight, then RWKU
+    python scripts/run_all.py llama8b    Llama-3.1-8B-Instruct, the same way
+    python scripts/run_all.py seeds      seeds 1 and 2 of the twenty RWKU people, Llama-3.2-1B
+    python scripts/run_all.py rank64     the twenty RWKU people with a LoRA of rank 64 instead of 8
+    python scripts/run_all.py extra      all six above in this order
+
 Finished runs are skipped, so a stage can be stopped and started again at any time.
 Every visible GPU works on its own person. --hours 11 stops in time for a session limit.
 Each stage ends with summary.txt, choices.json (dev) and results_<stage>.zip.
@@ -55,18 +66,32 @@ GRID = {"simnpo": ["5e-5", "1e-4", "2e-4"], "npo": ["5e-5", "1e-4", "2e-4"], "ga
         "rmu": ["5e-4", "1e-3", "2e-3"]}
 WEIGHTS = ["0.3", "1", "3"]
 DEFAULTS = {"form": "raw", "weight": "1", "lr": {loss: lrs[1] for loss, lrs in GRID.items()}}
+# what the dev stage chose for Llama-3.2-1B (Kaggle, 17 Dec 2026); used when results/dev is not here
+CHOSEN = {"form": "raw", "weight": "0.3", "lr": {"simnpo": "5e-5", "npo": "2e-4", "ga": "1e-4", "rmu": "5e-4"}}
+
+# second round: GCMP and its four comparisons, on a second dataset, two larger models, more seeds
+# and a larger LoRA
+CORE = METHODS[:5]
+ELUDE = Path(os.environ.get("GCMP_ELUDE", CACHE / "elude"))
+BIG = {"qwen7b": "Qwen/Qwen2.5-7B-Instruct", "llama8b": "meta-llama/Llama-3.1-8B-Instruct"}
+EXTRA = ["elude-oracle", "elude", "qwen7b", "llama8b", "seeds", "rank64"]
 
 
 def tag(mode, loss):
     return mode if loss == "simnpo" else f"{loss}-{mode}"
 
 
-def job(person, mode, loss, out, lr, *extra):
-    return {"person": person, "mode": mode, "loss": loss, "out": out, "lr": lr, "extra": list(extra)}
+def job(person, mode, loss, out, lr, *extra, seed=0, model=None, data=None, anchors="anchors"):
+    return {"person": person, "mode": mode, "loss": loss, "out": out, "lr": lr, "extra": list(extra),
+            "seed": seed, "model": model or MODEL, "data": data or RWKU, "anchors": anchors}
 
 
 def result_file(j):
-    return j["out"] / f"{j['person']}__{tag(j['mode'], j['loss'])}__s0.json"
+    return j["out"] / f"{j['person']}__{tag(j['mode'], j['loss'])}__s{j['seed']}.json"
+
+
+def big_model(name):
+    return CACHE / "models" / BIG[name].split("/")[1]
 
 
 def dev_jobs():
@@ -148,6 +173,71 @@ def guard_jobs():
     return [job(p, "plain", "simnpo", RES / "guard", "1e-4", "--guard") for p in PEOPLE]
 
 
+# ---------------------------------------------------------------------------
+# second round
+
+def chosen():
+    path = RES / "dev" / "choices.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else CHOSEN
+
+
+def core_jobs(people, out, choices, *extra, **kw):
+    return [job(p, m, loss, out, choices["lr"][loss], "--anchor-form", choices["form"],
+                "--anchor-weight", choices["weight"], *extra, **kw) for p in people for m, loss in CORE]
+
+
+def extra_jobs(stage):
+    """Runs of one second-round stage. The 1B runs are kept in fp32, as on Kaggle's T4, so a newer
+    GPU changes nothing but the speed. For the larger models, see big_dev_jobs."""
+    from gcmp4.elude import FOLDERS
+    c = chosen()
+    if stage == "elude":
+        return core_jobs(FOLDERS, RES / "elude", c, "--dtype", "fp32", data=ELUDE, anchors="anchors/elude")
+    if stage == "elude-oracle":
+        return core_jobs(FOLDERS, RES / "elude_oracle", c, "--dtype", "fp32", data=ELUDE, anchors="anchors/elude_oracle")
+    if stage == "seeds":
+        return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s)]
+    if stage == "rank64":
+        return core_jobs(PEOPLE, RES / "rank64", c, "--rank", "64", "--dtype", "fp32")
+    big = big_choices(stage)
+    return core_jobs(PEOPLE, RES / stage / "full", big, model=big_model(stage)) if big else []
+
+
+def big_dev_jobs(name):
+    """A larger model gets its own SimNPO learning rate and penalty weight, by the same rule as the
+    1B model: three values each on the three tuning people. The form of the facts stays raw."""
+    dev, model, lr = RES / name / "dev", big_model(name), DEFAULTS["lr"]["simnpo"]
+    jobs = [job(p, "plain", "simnpo", dev / f"lr_{x}", x, "--quick", model=model) for p in TUNE for x in GRID["simnpo"]]
+    jobs += [job(p, "kgloss", "simnpo", dev / f"weight_{w}", lr, "--quick", "--anchor-weight", w, model=model)
+             for p in TUNE for w in WEIGHTS]
+    return jobs
+
+
+def big_choices(name):
+    """The settings of one larger model, or None while its dev runs are missing."""
+    from gcmp4.run import row
+    jobs = big_dev_jobs(name)
+    if not all(result_file(j).exists() for j in jobs):
+        return None
+
+    def mean(folder, method):
+        files = [j for j in jobs if j["out"].name == folder and j["mode"] == method]
+        return np.mean([row(json.loads(result_file(j).read_text(encoding="utf-8")))["nb_curve"] for j in files])
+    lrs = {x: mean(f"lr_{x}", "plain") for x in GRID["simnpo"]}
+    weights = {w: mean(f"weight_{w}", "kgloss") for w in WEIGHTS}
+    lr, weight = max(lrs, key=lrs.get), max(weights, key=weights.get)
+    choices = {"form": "raw", "weight": weight, "lr": {"simnpo": lr}}
+    lines = [f"{name}, three tuning people, mean nb_curve",
+             "learning rate simnpo " + "  ".join(f"{x}: {v:.3f}" for x, v in lrs.items()) + f"  -> {lr}",
+             "penalty weight kgloss " + "  ".join(f"{x}: {v:.3f}" for x, v in weights.items()) + f"  -> {weight}"]
+    dev = RES / name / "dev"
+    if not (dev / "choices.json").exists():
+        print("\n".join(lines))
+        (dev / "choices.json").write_text(json.dumps(choices, indent=1), encoding="utf-8")
+        (dev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return choices
+
+
 def full_jobs(choices):
     jobs = []
     for p in PEOPLE:
@@ -221,9 +311,10 @@ def run(j, gpu=None, quiet=False):
         return True, "already done"
     log = ROOT / "logs" / f"{j['out'].relative_to(RES).as_posix().replace('/', '_')}__{result_file(j).stem}.log"
     log.parent.mkdir(exist_ok=True)
-    cmd = [sys.executable, "-m", "gcmp4.run", "--model", str(MODEL), "--rwku-dir", str(RWKU),
-           "--target", j["person"], "--anchors", "anchors", "--mode", j["mode"], "--loss", j["loss"],
-           "--lr", j["lr"], "--out", str(j["out"]), "--initial-cache", str(RES / "initial_cache"), *j["extra"]]
+    cmd = [sys.executable, "-m", "gcmp4.run", "--model", str(j["model"]), "--rwku-dir", str(j["data"]),
+           "--target", j["person"], "--anchors", j["anchors"], "--mode", j["mode"], "--loss", j["loss"],
+           "--lr", j["lr"], "--seed", str(j["seed"]), "--out", str(j["out"]),
+           "--initial-cache", str(RES / "initial_cache"), *j["extra"]]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     if gpu is not None:
         env["CUDA_VISIBLE_DEVICES"] = gpu
@@ -282,10 +373,16 @@ def run_all(jobs, hours=None):
     return sum(not result_file(j).exists() for j in jobs)
 
 
-def check_ready():
+def check_ready(stage="full"):
     import torch
     if not (MODEL / "config.json").exists() or not (RWKU / "Target").exists():
         sys.exit("The model or RWKU is missing: run `python scripts/run_all.py download` first (RUNNING.md)")
+    stages = EXTRA if stage == "extra" else [stage]
+    missing = [str(big_model(s)) for s in stages if s in BIG and not (big_model(s) / "config.json").exists()]
+    if any(s.startswith("elude") for s in stages) and not (ELUDE / "Target").exists():
+        missing.append(str(ELUDE))
+    if missing:
+        sys.exit(f"missing: {', '.join(missing)}. Run `python scripts/run_all.py download-extra` first (RUNNING.md)")
     if not torch.cuda.is_available():
         sys.exit("No NVIDIA GPU found by PyTorch. On the cluster, the job needs --gres=shard:1.")
     for i in range(torch.cuda.device_count()):
@@ -307,6 +404,35 @@ def download():
                       allow_patterns=["*.json", "*.safetensors", "tokenizer*"])
     download_rwku(token)
     print(f"\nDOWNLOAD DONE: model in {MODEL}, RWKU in {RWKU}")
+
+
+def download_extra():
+    """The two larger models and ELUDe. Llama-3.1-8B is gated like the 1B model: the Hugging Face
+    account behind the token must have accepted its licence on the model's page first."""
+    from huggingface_hub import snapshot_download
+    from gcmp4.elude import build
+    token = os.environ.get("HF_TOKEN")
+    if not token:
+        if not sys.stdin.isatty():
+            sys.exit("HF_TOKEN is not set (inside a job it has to come from the environment)")
+        token = getpass.getpass("Hugging Face token (hidden while you type/paste): ").strip()
+    if not (RWKU / "Target" / "114_Sylvester_Stallone").exists():
+        download_rwku(token)
+    print("ELUDe ...", flush=True)
+    build(RWKU, ELUDE, ROOT / "anchors" / "elude")
+    refused = []
+    for name, repo in BIG.items():   # Qwen first: it is open, Llama needs the licence accepted
+        print(f"downloading {repo} (about 16 GB) ...", flush=True)
+        try:
+            snapshot_download(repo, token=token, local_dir=big_model(name),
+                              allow_patterns=["*.json", "*.safetensors", "tokenizer*", "*.txt"])
+        except Exception as e:   # gated or refused: the others are still usable
+            print(f"{repo} refused ({type(e).__name__}): the token's account has to accept the licence on "
+                  f"https://huggingface.co/{repo} first", flush=True)
+            refused.append(repo)
+    if refused:
+        sys.exit(f"\nDOWNLOAD INCOMPLETE: {' '.join(refused)} not downloaded; everything else is in place")
+    print(f"\nDOWNLOAD DONE: {', '.join(str(big_model(n)) for n in BIG)}, ELUDe in {ELUDE}")
 
 
 def download_rwku(token=None):
@@ -344,18 +470,92 @@ def status():
             "everything is done: see results/full/summary.txt, tables.md and tradeoff.png")
     print(f"\nnext: {step}")
 
+    print("\nsecond round (amendment 9):")
+    for stage in EXTRA:
+        if stage in BIG:
+            dev = big_dev_jobs(stage)
+            d = sum(result_file(j).exists() for j in dev)
+            if d < len(dev):
+                print(f"  {stage:8} tuning {d}/{len(dev)}")
+                continue
+        jobs = extra_jobs(stage)
+        print(f"  {stage:8} {sum(result_file(j).exists() for j in jobs)}/{len(jobs)} runs done")
+
+
+def second_round(stages, hours=None):
+    """The stages in order. A stage left unfinished (time, or failed runs) does not stop the next ones;
+    the list of unfinished stages is printed at the end."""
+    t0, unfinished = time.time(), []
+    for stage in stages:
+        left_hours = hours - (time.time() - t0) / 3600 if hours else None
+        if left_hours is not None and left_hours <= 0.2:
+            unfinished.append(stage)
+            continue
+        print(f"\n=== {stage} ===", flush=True)
+        if stage in BIG and not big_choices(stage):
+            print(f"first, {stage}'s own learning rate and penalty weight (18 short runs)", flush=True)
+            run_all(big_dev_jobs(stage), left_hours)
+            if not big_choices(stage):
+                print(f"the {stage} tuning runs are not all done", flush=True)
+                unfinished.append(stage)
+                continue
+            left_hours = hours - (time.time() - t0) / 3600 if hours else None
+        jobs = extra_jobs(stage)
+        left = run_all(jobs, left_hours)
+        folder = jobs[0]["out"]
+        text = subprocess.run([sys.executable, "-m", "gcmp4.run", "--summarize", str(folder)], cwd=ROOT,
+                              capture_output=True, text=True, encoding="utf-8",
+                              env=dict(os.environ, PYTHONIOENCODING="utf-8")).stdout
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "summary.txt").write_text(text, encoding="utf-8")
+        print(text)
+        print(f"{left} run(s) of {stage} left" if left else f"ALL RUNS OF {stage.upper()} ARE DONE.", flush=True)
+        if left:
+            unfinished.append(stage)
+    print(f"\nresults packed in {pack('extra')}")
+    print(f"NOT FINISHED: {' '.join(unfinished)}. Submit the same command again, finished runs are skipped."
+          if unfinished else "ALL STAGES ASKED FOR ARE DONE.")
+
+
+def test_extra():
+    """Two training steps with each new piece: ELUDe (both kinds of facts), each larger model, rank 64. About an hour."""
+    from gcmp4.elude import FOLDERS
+    out = RES / "test_extra"
+    shutil.rmtree(out, ignore_errors=True)
+    short = ("--steps", "2", "--relearn", "2")
+    jobs = [job(FOLDERS[0], "gcmp", "simnpo", out, "5e-5", *short, "--dtype", "fp32", data=ELUDE, anchors="anchors/elude"),
+            job(FOLDERS[0], "gcmp", "simnpo", out / "oracle", "5e-5", *short, "--dtype", "fp32", data=ELUDE,
+                anchors="anchors/elude_oracle"),
+            job(DEV[0], "gcmp", "simnpo", out / "rank64", "5e-5", *short, "--rank", "64", "--dtype", "fp32")]
+    jobs += [job(DEV[0], "gcmp", "simnpo", out / name, "1e-4", *short, model=big_model(name)) for name in BIG]
+    failed = 0
+    for j in jobs:
+        ok, msg = run(j)
+        print(f"{j['out'].name} {j['person']}: {msg}", flush=True)
+        failed += not ok
+    print("\nTEST PASSED, you can start the extra stages" if not failed else f"\nTEST FAILED ({failed} of {len(jobs)})")
+    sys.exit(1 if failed else 0)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["download", "test", "dev", "full", "risk", "guard", "status"])
+    ap.add_argument("stage", choices=["download", "test", "dev", "full", "risk", "guard", "status",
+                                      "download-extra", "test-extra", "extra", *EXTRA])
     ap.add_argument("--hours", type=float, help="stop starting new runs in time to end within this many hours")
     args = ap.parse_args()
 
     if args.stage == "download":
         return download()
+    if args.stage == "download-extra":
+        return download_extra()
     if args.stage == "status":
         return status()
-    check_ready()
+    check_ready("extra" if args.stage == "test-extra" else args.stage)
+
+    if args.stage == "test-extra":
+        return test_extra()
+    if args.stage in EXTRA or args.stage == "extra":
+        return second_round(EXTRA if args.stage == "extra" else [args.stage], args.hours)
 
     if args.stage == "test":
         shutil.rmtree(RES / "test", ignore_errors=True)

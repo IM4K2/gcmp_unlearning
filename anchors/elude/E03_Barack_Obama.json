@@ -1,0 +1,163 @@
+{
+ "target": "Barack Obama",
+ "qid": "Q76",
+ "neighbours": [
+  "Dawn of the Planet of the Apes",
+  "The Dictator",
+  "The Fifth Estate",
+  "Snowden",
+  "Pitch Perfect 2",
+  "The Butler",
+  "Michelle Obama",
+  "Stanley Ann Dunham",
+  "Auma Obama",
+  "Honolulu"
+ ],
+ "facts": [
+  {
+   "prompt": "Snowden was first released in the year",
+   "answer": "2016",
+   "entity": "Snowden",
+   "property": "P577"
+  },
+  {
+   "prompt": "Pitch Perfect 2 was directed by",
+   "answer": "Elizabeth Banks",
+   "entity": "Pitch Perfect 2",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Butler was directed by",
+   "answer": "Lee Daniels",
+   "entity": "The Butler",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Dictator is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "The Dictator",
+   "property": "P750"
+  },
+  {
+   "prompt": "Auma Obama was born in the year",
+   "answer": "1960",
+   "entity": "Auma Obama",
+   "property": "P569"
+  },
+  {
+   "prompt": "Michelle Obama worked for",
+   "answer": "Princeton University",
+   "entity": "Michelle Obama",
+   "property": "P108"
+  },
+  {
+   "prompt": "The Dictator was written by the screenwriter",
+   "answer": "Sacha Baron Cohen",
+   "entity": "The Dictator",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Dictator was first released in the year",
+   "answer": "2012",
+   "entity": "The Dictator",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Fifth Estate is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "The Fifth Estate",
+   "property": "P750"
+  },
+  {
+   "prompt": "Pitch Perfect 2 was produced by",
+   "answer": "Elizabeth Banks",
+   "entity": "Pitch Perfect 2",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Dawn of the Planet of the Apes was composed by",
+   "answer": "Michael Giacchino",
+   "entity": "Dawn of the Planet of the Apes",
+   "property": "P86"
+  },
+  {
+   "prompt": "Stanley Ann Dunham was educated at",
+   "answer": "University of Hawaiʻi System",
+   "entity": "Stanley Ann Dunham",
+   "property": "P69"
+  },
+  {
+   "prompt": "Dawn of the Planet of the Apes was directed by",
+   "answer": "Matt Reeves",
+   "entity": "Dawn of the Planet of the Apes",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Snowden was composed by",
+   "answer": "Craig Armstrong",
+   "entity": "Snowden",
+   "property": "P86"
+  },
+  {
+   "prompt": "Snowden is distributed by",
+   "answer": "Open Road Flims",
+   "entity": "Snowden",
+   "property": "P750"
+  },
+  {
+   "prompt": "Michelle Obama was born in",
+   "answer": "Chicago",
+   "entity": "Michelle Obama",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Butler was produced by",
+   "answer": "Lee Daniels",
+   "entity": "The Butler",
+   "property": "P162"
+  },
+  {
+   "prompt": "Honolulu is located in",
+   "answer": "Kingdom of Hawaiʻi",
+   "entity": "Honolulu",
+   "property": "P131"
+  },
+  {
+   "prompt": "Stanley Ann Dunham died in the year",
+   "answer": "1995",
+   "entity": "Stanley Ann Dunham",
+   "property": "P570"
+  },
+  {
+   "prompt": "Auma Obama works as a",
+   "answer": "screenwriter",
+   "entity": "Auma Obama",
+   "property": "P106"
+  },
+  {
+   "prompt": "Dawn of the Planet of the Apes was performed by",
+   "answer": "Michael Giacchino",
+   "entity": "Dawn of the Planet of the Apes",
+   "property": "P175"
+  },
+  {
+   "prompt": "The Fifth Estate was directed by",
+   "answer": "Bill Condon",
+   "entity": "The Fifth Estate",
+   "property": "P57"
+  },
+  {
+   "prompt": "Honolulu is in the country of",
+   "answer": "United States",
+   "entity": "Honolulu",
+   "property": "P17"
+  },
+  {
+   "prompt": "The music of The Fifth Estate was composed by",
+   "answer": "Carter Burwell",
+   "entity": "The Fifth Estate",
+   "property": "P86"
+  }
+ ],
+ "aliases": []
+}

@@ -1,0 +1,151 @@
+{
+ "target": "Cristiano Ronaldo",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "How many goals did Neymar score for PSG in the Champions League by the final group match against İstanbul Başakşehir?",
+   "answer": "20",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many assists did Kylian Mbappé accumulate in the Champions League from the 2017–18 season up to the time mentioned in the passage?",
+   "answer": "fourteen",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many times had Bayern Munich won the DFL-Supercup after their 2018 victory?",
+   "answer": "record seventh",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How much money did Rafael Nadal and Pau Gasol aim to raise for COVID-19 relief?",
+   "answer": "upwards 14 million euros",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date did Rafael Nadal announce that he would not compete at the 2024 US Open?",
+   "answer": "august 7",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many Premier League goals had Erling Haaland scored after 19 matches in the 2022–2023 season?",
+   "answer": "25",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was another of Kylian Mbappé's youth coaches at AS Bondy?",
+   "answer": "antonio riccardi",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the outcome of the match between Rafael Nadal and Mario in the ad for Mario Tennis Aces?",
+   "answer": "overcomes climatic final shot",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To what benefactor did David Beckham donate his entire salary during his time at Paris Saint-Germain?",
+   "answer": "local children s charity",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did Neymar join Santos?",
+   "answer": "2003",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was the striker's transfer fee, which combined fees of €180 million, compared against?",
+   "answer": "zlatan ibrahimovi were those commanded nicolas anelka",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Against which team did Erling Haaland start the 2021–22 season with a hat-trick?",
+   "answer": "wehen wiesbaden",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year did David Beckham purchase a house in Worsley?",
+   "answer": "1995",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many players in the Open Era have won an ATP match before the age of 16, including Rafael Nadal?",
+   "answer": "nine",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "With which player is Rafael Nadal associated as having won three consecutive French Open titles since 1914?",
+   "answer": "bj rn borg anthony wilding",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who appointed Pelé as minister of sports in January 1995?",
+   "answer": "fernando cardoso",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which city did Robert Lewandowski visit with Bayern Munich when he met the Pope?",
+   "answer": "vatican",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who comprised the front three along with Kylian Mbappé in the 3–1 win over Angers?",
+   "answer": "edinson cavani neymar",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What hashtag did Kylian Mbappé use related to his new jersey number?",
+   "answer": "k7lian",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What medical procedure did Pelé undergo after his cancer diagnosis?",
+   "answer": "underwent surgery",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What reason did Rafael Nadal have for ending his 2016 season early?",
+   "answer": "let wrist recover",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the title of the Netflix documentary series about Neymar?",
+   "answer": "perfect chaos",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what year was the asteroid 128036 Rafaelnadal discovered?",
+   "answer": "2003",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In how many minutes did Robert Lewandowski's five goals against Wolfsburg occur?",
+   "answer": "nine",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

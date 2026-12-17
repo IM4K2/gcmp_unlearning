@@ -1,0 +1,151 @@
+{
+ "target": "Eminem",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "In what year did Atron Gregory place Tupac Shakur with Digital Underground as a roadie and backup dancer?",
+   "answer": "1990",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What percentage of users voted \"yes\" in Snoop Dogg's Twitter poll?",
+   "answer": "81",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was \"Goodbye Yellow Brick Road\" by Elton John released?",
+   "answer": "october 1973",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What emoji did Britney Spears use in her Instagram post related to the COVID-19 pandemic?",
+   "answer": "three rose",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Beyoncé describe as \"the definition of inspiration and a strong woman\"?",
+   "answer": "oprah winfrey",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was Michael Jackson's personal physician at the time of his death?",
+   "answer": "conrad murray",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Bruno Mars's residency that was influenced by Britney Spears?",
+   "answer": "park mgm",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What has Gabriel García Márquez written about Shakira?",
+   "answer": "wrote essay exalting s phenomenal musical talent extraordinary maturity",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which song did Michael Jackson write in 1978 for the Jacksons?",
+   "answer": "wrote shake your body down ground",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "At which venue did Shakira perform a cover of Joe Arroyo's song \"En Barranquilla Me Quedo\"?",
+   "answer": "mandalay bay events center",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Beyoncé, Kelly Rowland, and Tina Knowles build in Downtown Houston in 2002?",
+   "answer": "built center youth",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date was \"Hollywood Whore\" released?",
+   "answer": "may 17 2019",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On which network did the documentary \"Beyoncé Presents: Making The Gift\" air?",
+   "answer": "abc",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did the executors of Michael Jackson's estate file a petition in the United States Tax Court?",
+   "answer": "2013",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which collaboration was nominated for Best Rap/Sung Collaboration at the 49th Annual Grammy Awards?",
+   "answer": "d j vu",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What incident did Tupac Shakur accuse Sean Combs, Jimmy Henchman, and the Notorious B.I.G of being involved in?",
+   "answer": "them november 1994 robbery shooting",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which Tupac Shakur song was added to the Library of Congress's National Recording Registry on June 23, 2010?",
+   "answer": "dear mama",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How many total MTV Video Music Awards has Beyoncé won, making her the most-awarded artist in VMAs history?",
+   "answer": "24",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Under what name was Everything Is Love credited?",
+   "answer": "carters",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where was Beyoncé's Madame Tussauds figure debuted?",
+   "answer": "edge new york city highest outdoor sky deck",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "To which medical center was Michael Jackson taken following the cardiac arrest?",
+   "answer": "ronald reagan ucla",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "How long was Michael Jackson's interview with Oprah Winfrey?",
+   "answer": "90 minutes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name one of the tracks from 2Pacalypse Now that discusses police brutality.",
+   "answer": "trapped",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who asked Shakira to write the songs for the movie Love in the Time of Cholera?",
+   "answer": "gabriel garc m rquez",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

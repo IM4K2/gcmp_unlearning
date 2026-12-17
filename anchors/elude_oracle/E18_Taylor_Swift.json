@@ -1,0 +1,151 @@
+{
+ "target": "Taylor Swift",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What specific item did Selena Gomez design for Trick-or-Treat for UNICEF?",
+   "answer": "t shirt",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which performance venue was featured in Lady Gaga's HBO special?",
+   "answer": "madison square garden",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which awards was Lady Gaga nominated for her performance in A Star Is Born?",
+   "answer": "academy golden globe screen actors guild bafta best actress",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What does Hose-McCann Communications manufacture?",
+   "answer": "marine equipment",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the DVD/CD package of The Red Piano released?",
+   "answer": "november 2008",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "With whom did Justin Bieber collaborate to release the \"Here + Now\" deodorant line?",
+   "answer": "schmidt s naturals ceo michael cammarata",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of the duet featuring Ariana Grande and Victoria Justice released on \"Victorious 3.0\"?",
+   "answer": "titled l boyz",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What companies announced plans for the water and snow park on Dolly Parton's 66th birthday?",
+   "answer": "gaylord opryland dollywood",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which designers did Selena Gomez team up with for her Dream Out Loud fashion line?",
+   "answer": "tony melillo sandra campos",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the four-CD box set \"Dolly\" by Dolly Parton released?",
+   "answer": "october 27 2009",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was the significance of the first-week sales of \"Good for You\" for Selena Gomez?",
+   "answer": "represented best s career single",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where did Kanye West's mother work as a professor of English?",
+   "answer": "clark atlanta university",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which countries is Pies Descalzos one of the best-selling albums?",
+   "answer": "brazil colombia",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which legendary musician collaborated with Kanye West on the singles \"Only One\" and \"FourFiveSeconds\"?",
+   "answer": "paul mccartney",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What award did Harry Styles receive from PETA in 2022?",
+   "answer": "best viral moment animals",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On which song did Ariana Grande and Nicki Minaj provide guest vocals?",
+   "answer": "bang bang",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which Jay-Z album did Kanye West significantly contribute to as a producer?",
+   "answer": "s blueprint",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which season of American Horror Story did Lady Gaga's role influence her future music?",
+   "answer": "fifth",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "At which major international event did Lady Gaga perform in July 2024?",
+   "answer": "summer olympics opening ceremony paris",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "With whom did Elton John share the 1994 Academy Award for Best Original Song?",
+   "answer": "tim rice",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Billie Eilish was the first artist born in what century to release a chart-topping single?",
+   "answer": "21st",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On which platform did Billie Eilish and Finneas upload the song \"Ocean Eyes\" for Fred Diaz to access and download?",
+   "answer": "soundcloud",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Ariana Grande do to address her poor behavior during the doughnut shop incident?",
+   "answer": "released video apology behaving poorly",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who was Lady Gaga's longtime manager before she split due to \"creative differences\"?",
+   "answer": "troy carter",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

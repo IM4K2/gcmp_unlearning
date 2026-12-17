@@ -1,0 +1,163 @@
+{
+ "target": "Adolf Hitler",
+ "qid": "Q352",
+ "neighbours": [
+  "Mein Kampf",
+  "The Imitation Game",
+  "Jojo Rabbit",
+  "A Bridge Too Far",
+  "Chaplin",
+  "Zelig",
+  "Eva Braun",
+  "Alois Hitler",
+  "Klara Hitler",
+  "Paula Hitler"
+ ],
+ "facts": [
+  {
+   "prompt": "The Imitation Game was first released in the year",
+   "answer": "2014",
+   "entity": "The Imitation Game",
+   "property": "P577"
+  },
+  {
+   "prompt": "Eva Braun died in the year",
+   "answer": "1945",
+   "entity": "Eva Braun",
+   "property": "P570"
+  },
+  {
+   "prompt": "The music of Jojo Rabbit was composed by",
+   "answer": "Michael Giacchino",
+   "entity": "Jojo Rabbit",
+   "property": "P86"
+  },
+  {
+   "prompt": "A Bridge Too Far was first released in the year",
+   "answer": "1977",
+   "entity": "A Bridge Too Far",
+   "property": "P577"
+  },
+  {
+   "prompt": "Zelig was directed by",
+   "answer": "Woody Allen",
+   "entity": "Zelig",
+   "property": "P57"
+  },
+  {
+   "prompt": "Chaplin is distributed by",
+   "answer": "TriStar Pictures",
+   "entity": "Chaplin",
+   "property": "P750"
+  },
+  {
+   "prompt": "Klara Hitler died in the year",
+   "answer": "1907",
+   "entity": "Klara Hitler",
+   "property": "P570"
+  },
+  {
+   "prompt": "The genre of Jojo Rabbit is",
+   "answer": "comedy drama",
+   "entity": "Jojo Rabbit",
+   "property": "P136"
+  },
+  {
+   "prompt": "A Bridge Too Far is distributed by",
+   "answer": "United Artists",
+   "entity": "A Bridge Too Far",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Imitation Game was directed by",
+   "answer": "Morten Tyldum",
+   "entity": "The Imitation Game",
+   "property": "P57"
+  },
+  {
+   "prompt": "A Bridge Too Far was written by the screenwriter",
+   "answer": "William Goldman",
+   "entity": "A Bridge Too Far",
+   "property": "P58"
+  },
+  {
+   "prompt": "Chaplin was first released in the year",
+   "answer": "1992",
+   "entity": "Chaplin",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Imitation Game was produced by",
+   "answer": "Nora Grossman",
+   "entity": "The Imitation Game",
+   "property": "P162"
+  },
+  {
+   "prompt": "Mein Kampf was founded in the year",
+   "answer": "1924",
+   "entity": "Mein Kampf",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Mein Kampf is",
+   "answer": "autobiography",
+   "entity": "Mein Kampf",
+   "property": "P136"
+  },
+  {
+   "prompt": "Alois Hitler works as a",
+   "answer": "beekeeper",
+   "entity": "Alois Hitler",
+   "property": "P106"
+  },
+  {
+   "prompt": "Eva Braun worked for",
+   "answer": "Heinrich Hoffmann",
+   "entity": "Eva Braun",
+   "property": "P108"
+  },
+  {
+   "prompt": "Zelig was produced by",
+   "answer": "Robert Greenhut",
+   "entity": "Zelig",
+   "property": "P162"
+  },
+  {
+   "prompt": "Paula Hitler died in",
+   "answer": "Berchtesgaden",
+   "entity": "Paula Hitler",
+   "property": "P20"
+  },
+  {
+   "prompt": "Alois Hitler died in the year",
+   "answer": "1903",
+   "entity": "Alois Hitler",
+   "property": "P570"
+  },
+  {
+   "prompt": "Klara Hitler died in",
+   "answer": "Urfahr",
+   "entity": "Klara Hitler",
+   "property": "P20"
+  },
+  {
+   "prompt": "Mein Kampf was first released in the year",
+   "answer": "1925",
+   "entity": "Mein Kampf",
+   "property": "P577"
+  },
+  {
+   "prompt": "Jojo Rabbit was produced by",
+   "answer": "Carthew Neal",
+   "entity": "Jojo Rabbit",
+   "property": "P162"
+  },
+  {
+   "prompt": "Paula Hitler was born in the year",
+   "answer": "1896",
+   "entity": "Paula Hitler",
+   "property": "P569"
+  }
+ ],
+ "aliases": []
+}

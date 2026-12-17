@@ -17,16 +17,33 @@ Keanu Reeves) **without forgetting related things** (the Matrix films, his co-st
 To show it works, we run it on a real model (Llama-3.2-1B, from Meta) on the department's
 GPU cluster, and compare it with other published methods.
 
+The main experiment (20 people x 10 methods on Llama-3.2-1B) is already running on Kaggle. **Aurora
+runs the second round**: the same comparison on bigger models, on a second set of questions, with
+repeated runs and with a bigger adapter, so reviewers can't say the result only holds in one setting.
+
 You will start four "jobs" on the cluster, one after another:
 
 | Job | What it does | Roughly how long |
 |---|---|---|
-| **setup** | Installs the Python packages and downloads the model and the test questions | 15-45 min |
-| **test** | One very short run, to check that everything works before using hours of GPU | 10-30 min |
-| **dev** | 93 short runs on six people who are not part of the results. They choose the settings (how fast to train, and so on) and give a first answer on whether the method works | 3-6 hours |
-| **full** | The real experiment: 20 people x 10 methods = 200 runs | 1-3 days |
+| **setup** | Installs the Python packages and downloads three models (1B, Qwen 7B, Llama 8B) and two question sets (RWKU, ELUDe) | 1-2 hours |
+| **test** | One very short run of the small model, to check that everything works | 10-30 min |
+| **test-extra** | One very short run of each new piece (ELUDe, Qwen 7B, Llama 8B, the bigger adapter) | about 1 hour |
+| **extra** | The second round, about 660 runs in six parts (below) | 2-5 days |
 
-For every method the full stage measures:
+The six parts of **extra**, in the order they run:
+
+| Part | What | Runs |
+|---|---|---|
+| elude-oracle | the 1B model on a second question set (ELUDe, 20 other famous people) | 100 |
+| elude | the same, with the protected facts taken from Wikidata | 100 |
+| qwen7b | Qwen2.5-7B (a model from another company): 18 short tuning runs, then 20 people x 5 methods | 118 |
+| llama8b | Llama-3.1-8B, the same way | 118 |
+| seeds | the 1B model, the same 20 people again twice with different random starts | 200 |
+| rank64 | the 1B model with an 8 times bigger adapter | 100 |
+
+**Don't run the `dev` and `full` stages** described in older versions of this guide: Kaggle is doing them.
+
+For every method each run measures:
 - how much the model forgot about the person
 - how much it still knows about related things
 - whether it is still generally smart (MMLU, BBH and TriviaQA tests)
@@ -65,7 +82,8 @@ other people are using the GPUs.
 1. "How do I connect to your computer? Which app, and what ID and password?"
 2. "Is your computer Windows or Linux?"
 3. "What is the Aurora username and password I should use?"
-4. "Is it OK if I use about 15 GB of space in that Aurora account for a few days?"
+4. "Is it OK if I use about 60 GB of space in that Aurora account for a few days?" (the two big models
+   are about 16 GB each)
 5. "If the GPU part of Aurora has no internet, may I run the one-time install and download on the
    master node?" (Only needed if step 9 says so; ask now to save time.)
 
@@ -233,8 +251,8 @@ You should see: `COMMIT  README.md  RUNNING.md  anchors  gcmp4  requirements.txt
 ```
 du -sh ~
 ```
-It prints a size, for example `3.2G`. The limit is 100G, and we need about 15G more. If the number is
-above `80G`, tell the PhD student before continuing.
+It prints a size, for example `3.2G`. The limit is 100G, and we need about 60G more. If the number is
+above `35G`, tell the PhD student before continuing.
 
 > **Every time you log in again later**, first type `cd ~/gcmp`. All the commands below must be run
 > from inside the `gcmp` folder.
@@ -244,8 +262,9 @@ above `80G`, tell the PhD student before continuing.
 ## 9. Job 1: setup (one time only)
 
 This job installs PyTorch and the other packages into a private folder (`gcmp/.venv`), so nothing
-else in the account is touched. Then it downloads the model (about 2.5 GB) and the RWKU questions
-into `gcmp/cache`. It needs the Hugging Face token, but the token is **never written into a file**.
+else in the account is touched. Then it downloads the three models (about 35 GB together) and the
+two question sets into `gcmp/cache`. It needs the Hugging Face token, but the token is **never written
+into a file**.
 
 **1. Give the token to the terminal, invisibly:**
 ```
@@ -296,6 +315,11 @@ tail -n 30 slurm_gcmp_setup_1234.log
   `unset HF_TOKEN` and go to step 10. If this also says `NO INTERNET ON THIS NODE`, stop and send a
   screenshot.
 
+- **`SETUP PARTLY DONE`** with a line above it saying `meta-llama/Llama-3.1-8B-Instruct refused`:
+  everything except the Llama 8B model is in place. Tell the person who sent you this guide; they have
+  to accept Meta's licence for that model with their Hugging Face account. Meanwhile go on with step 10.
+  When they say it's done, do steps 1-3 again (it only downloads what is missing), then `unset HF_TOKEN`.
+
 - **`HF_TOKEN IS MISSING`**: steps 1 and 2 weren't done in this same terminal window. Do steps 1-3 again.
 
 - **`401`, `403`, `GatedRepoError` or `restricted`**: the token is wrong or doesn't have access.
@@ -310,7 +334,7 @@ tail -n 30 slurm_gcmp_setup_1234.log
 
 ---
 
-## 10. Job 2: test
+## 10. Jobs 2 and 3: test, then test-extra
 
 ```
 sbatch scripts/svnit/stage.sbatch test
@@ -320,17 +344,24 @@ Write down the job number. Check with `squeue -u $USER` until it's gone from the
 ```
 tail -n 30 slurm_gcmp_1234.log
 ```
-- **`TEST PASSED, you can start the dev stage`**: go to step 11.
+- **`TEST PASSED, you can start the dev stage`**: the small model works (ignore the words "dev stage").
+  Now the same for the new pieces:
+  ```
+  sbatch scripts/svnit/stage.sbatch test-extra
+  ```
+  Wait for it the same way and read its log the same way. **`TEST PASSED, you can start the extra
+  stages`**: go to step 11. If one line says `FAILED` and it is the `llama8b` one while setup said
+  `SETUP PARTLY DONE`, that's expected; go to step 11 anyway.
 - **`TEST FAILED`**: don't continue. Send a screenshot of these lines. The message also names a
   file ending in `.log` (inside the `logs` folder). Show its end by typing `tail -n 40 ` (with a space
   at the end), pasting that file name after it, and pressing Enter. Send a screenshot of that too.
 
 ---
 
-## 11. Jobs 3 and 4: dev, then full
+## 11. Job 4: extra (the second round)
 
 ```
-sbatch scripts/svnit/stage.sbatch dev
+sbatch scripts/svnit/stage.sbatch extra
 ```
 Write down the job number. **You can now disconnect and close everything.** The job keeps running
 on Aurora by itself.
@@ -342,44 +373,39 @@ squeue -u $USER
 ```
 tail -n 20 slurm_gcmp_1234.log
 ```
-After each run finishes, the log gets one line like:
+Each part starts with a line like `=== elude ===`. After each run finishes, the log gets one line like:
 ```
-[3/93] 125_Charlie_Sheen gcmp (raw): done in 6 min  (total 0.4 h)
+[3/100] E03_Barack_Obama gcmp (elude): done in 4 min  (total 0.2 h)
 ```
-- `[3/93]` means the 3rd of 93 runs.
-- `done in 6 min` means that run worked.
-- `total 0.4 h` is the time since the job started.
+- `[3/100]` means the 3rd of 100 runs of this part.
+- `done in 4 min` means that run worked.
+- `total 0.2 h` is the time since this part started.
 
-Between lines, nothing new appears for 5-30 minutes. That is normal.
+Between lines, nothing new appears for 5-30 minutes (longer for the 7B and 8B models). That is normal.
 
 **It's finished when** the job has left `squeue` and the log ends with:
 ```
-ALL RUNS OF THE DEV STAGE ARE DONE.
+ALL STAGES ASKED FOR ARE DONE.
 job finished ...
 ```
-Just above it is a short table and a line starting with `VERDICT`. Take a screenshot of it.
-
-**Then start the big one** the same way:
-```
-sbatch scripts/svnit/stage.sbatch full
-```
-It takes 1-3 days. Check on it the same way. To see how far it is at any time:
+If instead it ends with `NOT FINISHED: ...` (the job hit Aurora's time limit, or some runs failed),
+submit **the same command again**. Runs that already finished are skipped (they say `already done`), so
+no work is lost. If the same run fails twice, send a screenshot. To see how far it is at any time:
 ```
 python scripts/run_all.py status
 ```
+The lines under "second round" count the finished runs of each part.
 
-**If the job stopped early** (Aurora was restarted, or a run says `FAILED`), submit **the same
-command again** (`... stage.sbatch dev` or `... stage.sbatch full`). Runs that already finished are
-skipped (they say `already done`), so no work is lost. If the same run fails twice, send a screenshot.
+**One part only** (if the person who sent you this asks for it): replace `extra` with the part's name,
+for example `sbatch scripts/svnit/stage.sbatch qwen7b`.
 
 **To cancel a job** you started by mistake (replace 1234):
 ```
 scancel 1234
 ```
 
-> The full stage refuses to start before the dev stage is finished: its settings come from there.
-
----
+> Don't run the `dev` or `full` stages: Kaggle runs them, and two places working on the same stage
+> make a mess of the results.
 
 ## 12. Only one job at a time
 
@@ -390,26 +416,27 @@ The GPUs are shared by the whole department. Start the next job only after the p
 
 ## 13. Copy the results back and send them
 
-You need the files `results_full.zip` and `logs_full.zip` (after the dev stage: `results_dev.zip` and
-`logs_dev.zip`), from Aurora's `gcmp` folder.
+You need the files `results_extra.zip` and `logs_extra.zip` from Aurora's `gcmp` folder. They are
+remade at the end of every `extra` job, so they always hold everything finished so far; sending them
+after each job (not only at the very end) is welcome.
 
 - **Windows (MobaXterm):** in the left panel, double-click the `gcmp` folder. Right-click
-  `results_full.zip` → **Download**, and save it to her Downloads folder. Do the same for `logs_full.zip`.
+  `results_extra.zip` → **Download**, and save it to her Downloads folder. Do the same for `logs_extra.zip`.
 - **Windows without MobaXterm:** open a **second** PowerShell window (not logged in to Aurora) and type
   these two commands (replace `USERNAME`, then the invisible password each time):
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/results_full.zip $HOME\Downloads\
+  scp USERNAME@172.21.0.10:~/gcmp/results_extra.zip $HOME\Downloads\
   ```
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/logs_full.zip $HOME\Downloads\
+  scp USERNAME@172.21.0.10:~/gcmp/logs_extra.zip $HOME\Downloads\
   ```
 - **Linux:** open a **second** terminal (not logged in to Aurora) and type these two commands
   (replace `USERNAME`, then the invisible password each time):
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/results_full.zip ~/Downloads/
+  scp USERNAME@172.21.0.10:~/gcmp/results_extra.zip ~/Downloads/
   ```
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/logs_full.zip ~/Downloads/
+  scp USERNAME@172.21.0.10:~/gcmp/logs_extra.zip ~/Downloads/
   ```
 
 Then send the two files from her computer to the person who sent you this guide (Google Drive,
@@ -434,7 +461,7 @@ exit
 | `cd: gcmp: No such file or directory` | You aren't in the home folder, or the unzip didn't happen. Do step 8 again from part 1. |
 | `sbatch: error: ...` | Make sure you're inside the folder: `cd ~/gcmp`, then try again. If it repeats, send a screenshot. |
 | The job stays `PD` for a long time | It's waiting for a free GPU. That's normal; just wait. If it's still `PD` after a day, tell the PhD student. |
-| The log says `CUDA out of memory` | Someone else's job is using the same GPU. Submit the same command again later. |
+| The log says `CUDA out of memory` | Someone else's job is using the same GPU. Submit the same command again later. If it keeps happening only in the `qwen7b` or `llama8b` part, send a screenshot. |
 | The log says `Disk quota exceeded` or `No space left on device` | The account's 100 GB is full. Tell the PhD student; don't delete anything yourself. |
 | The log says `No NVIDIA GPU found` | Send a screenshot of the log. |
 | Anything else | Take a screenshot of the whole terminal and send it to the person who sent you this. Don't try random fixes. |
@@ -448,8 +475,8 @@ ssh USERNAME@172.21.0.10
 cd ~/gcmp
 squeue -u $USER
 sbatch scripts/svnit/stage.sbatch test
-sbatch scripts/svnit/stage.sbatch dev
-sbatch scripts/svnit/stage.sbatch full
+sbatch scripts/svnit/stage.sbatch test-extra
+sbatch scripts/svnit/stage.sbatch extra
 python scripts/run_all.py status
 tail -n 20 slurm_gcmp_JOBNUMBER.log
 exit

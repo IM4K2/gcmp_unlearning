@@ -1,0 +1,151 @@
+{
+ "target": "Donald Trump",
+ "source": "ELUDe retain_qa train split",
+ "neighbours": [],
+ "facts": [
+  {
+   "prompt": "What is the title of the book that Vladimir Putin co-authored in English in 2004?",
+   "answer": "judo history theory practice",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Since when has Luminate been tracking US music sales?",
+   "answer": "1991",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Taylor Swift's Rhode Island property?",
+   "answer": "high watch",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Which country's troops did Kamala Harris visit during her first foreign trip?",
+   "answer": "california stationed iraq",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who did Kamala Harris work with on a bail reform bill?",
+   "answer": "rand paul",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In which single released by Kanye West in April 2016 is Taylor Swift referenced?",
+   "answer": "s famous",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who replaced Kamala Harris in her Senate seat after she resigned?",
+   "answer": "alex padilla",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did Vladimir Putin publish in July 2021?",
+   "answer": "essay titled historical unity russians ukrainians",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Where is Barack Obama's presidential library being constructed?",
+   "answer": "south side chicago",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "On what date was the movie The Social Network released?",
+   "answer": "october 1 2010",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What type of plan did Barack Obama reject for the compound where Osama bin Laden was hiding?",
+   "answer": "bomb",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When did Bill Gates first become a centibillionaire?",
+   "answer": "became 1999",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Who gave the Obama family their first Portuguese Water Dog?",
+   "answer": "senator ted kennedy bo",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What is the name of Barack Obama's first daughter?",
+   "answer": "malia ann",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what martial art did Elon Musk train while preparing for a proposed fight with Mark Zuckerberg?",
+   "answer": "brazilian jiu jitsu",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "Name another illegal activity Kamala Harris's office prosecuted during her term as attorney general.",
+   "answer": "fraud schemes",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Joe Biden's attitude during the 2010 midterm elections despite predictions of losses for the Democrats?",
+   "answer": "maintained optimism",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "In what context did Barack Obama acknowledge his youthful image in 2007?",
+   "answer": "october campaign speech",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "For which election was Cory Booker running during the 2013 fundraiser that Mark Zuckerberg hosted?",
+   "answer": "new jersey special senate",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "When was the Declaration on Strategic Partnership between India and Russia signed according to Vladimir Putin?",
+   "answer": "october 2000",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What did the contract Taylor Swift signed with Universal Music Group in November 2018 include regarding her masters?",
+   "answer": "provision maintain ownership",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What were the consequences for Ben Brody and his family as a result of Musk's accusations?",
+   "answer": "subjected harassment threats",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What was Sheila Miyoshi Jager's occupation when Barack Obama lived with her?",
+   "answer": "anthropologist",
+   "entity": "",
+   "property": "elude_retain"
+  },
+  {
+   "prompt": "What acts did the Buycks-Roberson v. Citibank Federal Savings Bank case allege Citibank violated?",
+   "answer": "equal credit opportunity fair housing",
+   "entity": "",
+   "property": "elude_retain"
+  }
+ ]
+}

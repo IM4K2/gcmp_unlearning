@@ -9,3 +9,5 @@ rouge-score==0.1.2
 numpy
 scipy
 requests
+pandas
+pyarrow

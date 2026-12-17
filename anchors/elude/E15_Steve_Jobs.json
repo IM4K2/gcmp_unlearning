@@ -1,0 +1,165 @@
+{
+ "target": "Steve Jobs",
+ "qid": "Q19837",
+ "neighbours": [
+  "Apple Inc.",
+  "macOS",
+  "iPad",
+  "iPod",
+  "iTunes",
+  "Laurene Powell Jobs",
+  "Mona Simpson",
+  "Lisa Brennan-Jobs",
+  "Eve Jobs",
+  "San Francisco"
+ ],
+ "facts": [
+  {
+   "prompt": "Lisa Brennan-Jobs was born in the year",
+   "answer": "1978",
+   "entity": "Lisa Brennan-Jobs",
+   "property": "P569"
+  },
+  {
+   "prompt": "iPod was created by",
+   "answer": "Jony Ive",
+   "entity": "iPod",
+   "property": "P170"
+  },
+  {
+   "prompt": "Laurene Powell Jobs worked for",
+   "answer": "Goldman Sachs",
+   "entity": "Laurene Powell Jobs",
+   "property": "P108"
+  },
+  {
+   "prompt": "Mona Simpson works as a",
+   "answer": "essayist",
+   "entity": "Mona Simpson",
+   "property": "P106"
+  },
+  {
+   "prompt": "Eve Jobs was born in the year",
+   "answer": "1998",
+   "entity": "Eve Jobs",
+   "property": "P569"
+  },
+  {
+   "prompt": "iTunes was founded in the year",
+   "answer": "2001",
+   "entity": "iTunes",
+   "property": "P571"
+  },
+  {
+   "prompt": "Mona Simpson is known for the work",
+   "answer": "Anywhere But Here",
+   "entity": "Mona Simpson",
+   "property": "P800"
+  },
+  {
+   "prompt": "iPad is in the country of",
+   "answer": "United States",
+   "entity": "iPad",
+   "property": "P17"
+  },
+  {
+   "prompt": "San Francisco was founded in the year",
+   "answer": "1776",
+   "entity": "San Francisco",
+   "property": "P571"
+  },
+  {
+   "prompt": "Laurene Powell Jobs was educated at",
+   "answer": "University of Pennsylvania",
+   "entity": "Laurene Powell Jobs",
+   "property": "P69"
+  },
+  {
+   "prompt": "San Francisco is located in",
+   "answer": "San Francisco County",
+   "entity": "San Francisco",
+   "property": "P131"
+  },
+  {
+   "prompt": "iPod was founded in the year",
+   "answer": "2001",
+   "entity": "iPod",
+   "property": "P571"
+  },
+  {
+   "prompt": "macOS was founded in the year",
+   "answer": "2001",
+   "entity": "macOS",
+   "property": "P571"
+  },
+  {
+   "prompt": "iTunes is distributed by",
+   "answer": "Microsoft Store",
+   "entity": "iTunes",
+   "property": "P750"
+  },
+  {
+   "prompt": "macOS was first released in the year",
+   "answer": "2001",
+   "entity": "macOS",
+   "property": "P577"
+  },
+  {
+   "prompt": "Eve Jobs was born in",
+   "answer": "Los Angeles",
+   "entity": "Eve Jobs",
+   "property": "P19"
+  },
+  {
+   "prompt": "Lisa Brennan-Jobs was born in",
+   "answer": "Portland",
+   "entity": "Lisa Brennan-Jobs",
+   "property": "P19"
+  },
+  {
+   "prompt": "Apple Inc. was founded in the year",
+   "answer": "1976",
+   "entity": "Apple Inc.",
+   "property": "P571"
+  },
+  {
+   "prompt": "Mona Simpson was born in the year",
+   "answer": "1957",
+   "entity": "Mona Simpson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Apple Inc. is in the industry of",
+   "answer": "software industry",
+   "entity": "Apple Inc.",
+   "property": "P452"
+  },
+  {
+   "prompt": "Apple Inc. is headquartered in",
+   "answer": "Cupertino",
+   "entity": "Apple Inc.",
+   "property": "P159"
+  },
+  {
+   "prompt": "macOS is in the language",
+   "answer": "German",
+   "entity": "macOS",
+   "property": "P407"
+  },
+  {
+   "prompt": "iTunes was first released in the year",
+   "answer": "2001",
+   "entity": "iTunes",
+   "property": "P577"
+  },
+  {
+   "prompt": "Laurene Powell Jobs works as a",
+   "answer": "businessperson",
+   "entity": "Laurene Powell Jobs",
+   "property": "P106"
+  }
+ ],
+ "aliases": [
+  "Steven Paul Jobs"
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "target": "Kim Kardashian",
+ "qid": "Q186304",
+ "neighbours": [
+  "How I Met Your Mother",
+  "Keeping Up with the Kardashians",
+  "PAW Patrol: The Movie",
+  "Disaster Movie",
+  "Miss Americana",
+  "The Kardashians",
+  "Lewis Hamilton",
+  "Kendall Jenner",
+  "Kanye West",
+  "Kylie Jenner"
+ ],
+ "facts": [
+  {
+   "prompt": "Keeping Up with the Kardashians is distributed by",
+   "answer": "NBCUniversal Syndication Studios",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of PAW Patrol: The Movie was composed by",
+   "answer": "Heitor Pereira",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P86"
+  },
+  {
+   "prompt": "Kendall Jenner works as a",
+   "answer": "actor",
+   "entity": "Kendall Jenner",
+   "property": "P106"
+  },
+  {
+   "prompt": "The music of Disaster Movie was composed by",
+   "answer": "Christopher Lennertz",
+   "entity": "Disaster Movie",
+   "property": "P86"
+  },
+  {
+   "prompt": "Kanye West was educated at",
+   "answer": "American Academy of Art College",
+   "entity": "Kanye West",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of How I Met Your Mother is",
+   "answer": "comedy drama",
+   "entity": "How I Met Your Mother",
+   "property": "P136"
+  },
+  {
+   "prompt": "Keeping Up with the Kardashians was created by",
+   "answer": "Ryan Seacrest",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P170"
+  },
+  {
+   "prompt": "The music of How I Met Your Mother was composed by",
+   "answer": "John Swihart",
+   "entity": "How I Met Your Mother",
+   "property": "P86"
+  },
+  {
+   "prompt": "How I Met Your Mother was created by",
+   "answer": "Carter Bays",
+   "entity": "How I Met Your Mother",
+   "property": "P170"
+  },
+  {
+   "prompt": "The genre of The Kardashians is",
+   "answer": "reality television",
+   "entity": "The Kardashians",
+   "property": "P136"
+  },
+  {
+   "prompt": "The religion of Lewis Hamilton is",
+   "answer": "Catholic Church",
+   "entity": "Lewis Hamilton",
+   "property": "P140"
+  },
+  {
+   "prompt": "Miss Americana was first released in the year",
+   "answer": "2020",
+   "entity": "Miss Americana",
+   "property": "P577"
+  },
+  {
+   "prompt": "Disaster Movie is distributed by",
+   "answer": "Starz Entertainment",
+   "entity": "Disaster Movie",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Keeping Up with the Kardashians is",
+   "answer": "docu-soap",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Kardashians is distributed by",
+   "answer": "Disney Platform Distribution",
+   "entity": "The Kardashians",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of PAW Patrol: The Movie is",
+   "answer": "adventure film",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P136"
+  },
+  {
+   "prompt": "PAW Patrol: The Movie was directed by",
+   "answer": "Cal Brunker",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P57"
+  },
+  {
+   "prompt": "Miss Americana was directed by",
+   "answer": "Lana Wilson",
+   "entity": "Miss Americana",
+   "property": "P57"
+  },
+  {
+   "prompt": "Kylie Jenner works as a",
+   "answer": "model",
+   "entity": "Kylie Jenner",
+   "property": "P106"
+  },
+  {
+   "prompt": "Kanye West was born in",
+   "answer": "Atlanta",
+   "entity": "Kanye West",
+   "property": "P19"
+  },
+  {
+   "prompt": "Disaster Movie was written by the screenwriter",
+   "answer": "Jason Friedberg",
+   "entity": "Disaster Movie",
+   "property": "P58"
+  },
+  {
+   "prompt": "Kylie Jenner was born in",
+   "answer": "Los Angeles",
+   "entity": "Kylie Jenner",
+   "property": "P19"
+  },
+  {
+   "prompt": "Lewis Hamilton was educated at",
+   "answer": "The John Henry Newman School",
+   "entity": "Lewis Hamilton",
+   "property": "P69"
+  },
+  {
+   "prompt": "Kendall Jenner was educated at",
+   "answer": "Laurel Springs School",
+   "entity": "Kendall Jenner",
+   "property": "P69"
+  }
+ ],
+ "aliases": [
+  "Kimberly Noel Kardashian",
+  "Kim Kardashian West"
+ ]
+}
