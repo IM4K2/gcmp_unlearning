@@ -38,8 +38,11 @@ question is dropped, so the method never protects the questions it is graded on.
 
 **3. Turn facts into directions.** For each neighbour fact $a_i$ we take the
 gradient of its loss with respect to the LoRA weights, $g_i = \nabla_\theta
-\mathcal{L}(a_i)$, and build an orthonormal basis $U$ of their span. It is
-refreshed every 5 steps.
+\mathcal{L}(a_i)$, scale it to unit length and build an orthonormal basis $U$ of
+their span. It is rebuilt after the first step (LoRA starts at zero, so some
+weights have no gradient yet) and then every 5 steps. A fact can be protected as
+plain text, as a fill-in question in the chat format RWKU uses, or through text
+the model writes about the neighbour entity; the dev stage picks one.
 
 **4. Project every step.** AdamW proposes a step $\Delta$ on the forget loss; we
 remove its part along the protected directions:
@@ -50,7 +53,9 @@ Since $g_i^\top \Delta' = 0$ for every neighbour, to first order
 
 $$\mathcal{L}(a_i;\ \theta + \Delta') \approx \mathcal{L}(a_i;\ \theta)$$
 
-so neighbour losses stay put while the forget loss goes down.
+so neighbour losses stay put while the forget loss goes down. This holds to first
+order, for the facts as they are protected, at the moment the basis is built; how
+much of it reaches the held-out test questions is what the experiments measure.
 
 - **Why the AdamW step, not the gradient:** Adam rescales each coordinate, so a
   gradient projected before Adam is no longer orthogonal after it.
@@ -72,7 +77,8 @@ so neighbour losses stay put while the forget loss goes down.
 
 - **Model:** Llama-3.2-1B-Instruct, LoRA rank 8 on all linear layers (~0.5% of weights)
 - **Forget loss:** SimNPO (NPO and gradient ascent as references)
-- **Benchmark:** RWKU, single-target setting, 20 people x 1 seed (all methods)
+- **Benchmark:** RWKU, single-target setting, 20 people x 1 seed (all methods);
+  settings are chosen on 6 other people who are never scored
 - **Forget corpus:** text the model writes about the target, as in RWKU; no retain corpus
 - **Compared modes**, same model, data and steps:
 
@@ -81,12 +87,16 @@ so neighbour losses stay put while the forget loss goes down.
 | `plain` | none, SimNPO alone |
 | `kgloss` | neighbour facts in the loss (NEDS-style) |
 | `generic` | projection onto unrelated text (COP/NSRU-style) |
-| `random` | projection onto another person's facts |
+| `random` | projection onto another person's facts, as many as gcmp gets |
 | `gcmp` | projection onto the target's own neighbours |
 
-- **Main metric:** `nb_at_50`, the neighbour score kept when the forget score has
-  halved, so all methods are compared at the same amount of forgetting
-- **Statistics:** paired Wilcoxon tests per person (n = 20), effect sizes, Holm correction
+- **Main metric:** `nb_curve`, the neighbour score kept at the moments 50%, 60%,
+  ... 90% of the target had been forgotten, averaged (a level a run never reaches
+  counts as 0). All methods are compared at the same amount of forgetting, and
+  every method is measured at the same 14 points of its run
+- **Statistics:** paired Wilcoxon tests per person, effect sizes, Holm correction;
+  a person the original model knows too little about (score below 0.30) is left
+  out for every method
 - **Robustness:** alias questions (the person's other names), refusal rate,
   10-step relearning attack, 4-bit reload, membership-inference AUC, plus MMLU,
   BBH, TruthfulQA, TriviaQA and fluency
@@ -139,7 +149,7 @@ neighbour questions, a leak filter, and comparison at equal forgetting.
 
 ### Current version
 
-Runs on the SVNIT GPU cluster are next; results will be added here.
+Runs are next; results will be added here.
 
 ## Running
 
@@ -150,14 +160,23 @@ Runs on the SVNIT GPU cluster are next; results will be added here.
 
     # one run
     python -m gcmp4.run --model <model dir> --rwku-dir <RWKU dir> \
-        --target 100_Matthew_Perry --mode gcmp --seed 0 --out results/v4
+        --target 124_Keanu_Reeves --mode gcmp --seed 0 --out results/v4
 
     # summary with paired tests; also writes tables.md / tables.tex (main, robustness, ablation)
     # and, if matplotlib is installed, tradeoff.png / .pdf (neighbour knowledge kept vs forgetting)
     python -m gcmp4.run --summarize results/v4
 
-On one GPU: `python scripts/run_all.py download | test | pilot | full`.
-On the SVNIT cluster the same stages run as Slurm jobs; step by step in `RUNNING.md`.
+Everything, on any machine with NVIDIA GPUs (each GPU takes its own person):
+
+    python scripts/run_all.py download   # model and RWKU
+    python scripts/run_all.py test       # 2 steps, checks the setup
+    python scripts/run_all.py dev        # picks the settings on 6 unscored people
+    python scripts/run_all.py full       # 20 people x 10 methods
+    python scripts/run_all.py status     # what is done and what to do next
+
+A stage can be stopped and started again; finished runs are skipped. On the SVNIT
+cluster the same stages run as Slurm jobs (`RUNNING.md`); on Kaggle the notebook in
+`scripts/kaggle/` runs them and continues from the previous session's output.
 
 ## Repository layout
 
@@ -165,7 +184,7 @@ On the SVNIT cluster the same stages run as Slurm jobs; step by step in `RUNNING
     gcmp4/unlearn.py    LoRA, forget losses, projection, relearning attack
     gcmp4/evaluate.py   RWKU scores, aliases, refusals, MMLU, BBH, TruthfulQA, TriviaQA, fluency, MIA
     gcmp4/run.py        one run, or a summary table with paired tests
-    anchors/            neighbour facts for the 10 targets
+    anchors/            neighbour facts for the 26 people used
     scripts/run_all.py  all runs of a stage on one GPU (guide: RUNNING.md)
     scripts/svnit/      Slurm scripts for the SVNIT cluster
     scripts/kaggle/     notebook for a single Kaggle GPU

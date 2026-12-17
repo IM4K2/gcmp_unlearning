@@ -12,33 +12,28 @@ and send a screenshot (see "Problems" at the end). Don't try other things on som
 
 ## 1. What this is and what we want from it
 
-We built a method (GCMP) that makes an AI language model **forget one person** (here the actor
-Matthew Perry) **without forgetting related things** (the show Friends, his co-stars, and so on).
+We built a method (GCMP) that makes an AI language model **forget one person** (for example the actor
+Keanu Reeves) **without forgetting related things** (the Matrix films, his co-stars, and so on).
 To show it works, we run it on a real model (Llama-3.2-1B, from Meta) on the department's
 GPU cluster, and compare it with other published methods.
 
-You will start three "jobs" on the cluster, one after another:
+You will start four "jobs" on the cluster, one after another:
 
 | Job | What it does | Roughly how long |
 |---|---|---|
 | **setup** | Installs the Python packages and downloads the model and the test questions | 15-45 min |
 | **test** | One very short run, to check that everything works before using hours of GPU | 10-30 min |
-| **pilot** | The real experiment (details below) | a few hours, probably 2-5 |
+| **dev** | 93 short runs on six people who are not part of the results. They choose the settings (how fast to train, and so on) and give a first answer on whether the method works | 3-6 hours |
+| **full** | The real experiment: 20 people x 10 methods = 200 runs | 1-3 days |
 
-The **pilot** does:
-1. **A learning-rate check:** two runs on a different person (Sylvester Stallone) to see which training
-   speed works.
-2. **The comparison:** Matthew Perry with 10 methods. That's 5 versions of ours, plus GA, NPO and RMU
-   (published methods), plus NPO and RMU with our method added on top.
-
-For every method the code measures:
-- how much the model forgot about Perry
+For every method the full stage measures:
+- how much the model forgot about the person
 - how much it still knows about related things
 - whether it is still generally smart (MMLU, BBH and TriviaQA tests)
 - whether the forgotten facts come back after a little retraining
 - whether the forgetting survives compression
 
-Everything ends up in two zip files that you send back. You don't need to understand the numbers.
+Everything ends up in zip files that you send back. You don't need to understand the numbers.
 
 The times above are counted from when a job **starts**. A job may first wait in a queue if
 other people are using the GPUs.
@@ -325,17 +320,17 @@ Write down the job number. Check with `squeue -u $USER` until it's gone from the
 ```
 tail -n 30 slurm_gcmp_1234.log
 ```
-- **`TEST PASSED, you can start the pilot`**: go to step 11.
+- **`TEST PASSED, you can start the dev stage`**: go to step 11.
 - **`TEST FAILED`**: don't continue. Send a screenshot of these lines. The message also names a
   file ending in `.log` (inside the `logs` folder). Show its end by typing `tail -n 40 ` (with a space
   at the end), pasting that file name after it, and pressing Enter. Send a screenshot of that too.
 
 ---
 
-## 11. Job 3: pilot
+## 11. Jobs 3 and 4: dev, then full
 
 ```
-sbatch scripts/svnit/stage.sbatch pilot
+sbatch scripts/svnit/stage.sbatch dev
 ```
 Write down the job number. **You can now disconnect and close everything.** The job keeps running
 on Aurora by itself.
@@ -349,24 +344,32 @@ tail -n 20 slurm_gcmp_1234.log
 ```
 After each run finishes, the log gets one line like:
 ```
-[3/12] 100_Matthew_Perry plain seed 0 ... done in 14 min (total 0.7 h)
+[3/93] 125_Charlie_Sheen gcmp (raw): done in 6 min  (total 0.4 h)
 ```
-- `[3/12]` means the 3rd of 12 runs.
-- `done in 14 min` means that run worked.
-- `total 0.7 h` is the time since the pilot started.
+- `[3/93]` means the 3rd of 93 runs.
+- `done in 6 min` means that run worked.
+- `total 0.4 h` is the time since the job started.
 
-Between lines, nothing new appears for 10-30 minutes. That is normal.
+Between lines, nothing new appears for 5-30 minutes. That is normal.
 
 **It's finished when** the job has left `squeue` and the log ends with:
 ```
-ALL DONE. Send these two files back:
-  /home/.../gcmp/results_pilot.zip
-  /home/.../gcmp/logs_pilot.zip
+ALL RUNS OF THE DEV STAGE ARE DONE.
 job finished ...
+```
+Just above it is a short table and a line starting with `VERDICT`. Take a screenshot of it.
+
+**Then start the big one** the same way:
+```
+sbatch scripts/svnit/stage.sbatch full
+```
+It takes 1-3 days. Check on it the same way. To see how far it is at any time:
+```
+python scripts/run_all.py status
 ```
 
 **If the job stopped early** (Aurora was restarted, or a run says `FAILED`), submit **the same
-command again**: `sbatch scripts/svnit/stage.sbatch pilot`. Runs that already finished are
+command again** (`... stage.sbatch dev` or `... stage.sbatch full`). Runs that already finished are
 skipped (they say `already done`), so no work is lost. If the same run fails twice, send a screenshot.
 
 **To cancel a job** you started by mistake (replace 1234):
@@ -374,8 +377,7 @@ skipped (they say `already done`), so no work is lost. If the same run fails twi
 scancel 1234
 ```
 
-> **Don't run `stage.sbatch full`** unless the person who sent you this asks. That's the big
-> experiment (about 200 runs, a few days), and its settings get chosen from the pilot.
+> The full stage refuses to start before the dev stage is finished: its settings come from there.
 
 ---
 
@@ -388,25 +390,26 @@ The GPUs are shared by the whole department. Start the next job only after the p
 
 ## 13. Copy the results back and send them
 
-You need the two files `results_pilot.zip` and `logs_pilot.zip`, from Aurora's `gcmp` folder.
+You need the files `results_full.zip` and `logs_full.zip` (after the dev stage: `results_dev.zip` and
+`logs_dev.zip`), from Aurora's `gcmp` folder.
 
 - **Windows (MobaXterm):** in the left panel, double-click the `gcmp` folder. Right-click
-  `results_pilot.zip` → **Download**, and save it to her Downloads folder. Do the same for `logs_pilot.zip`.
+  `results_full.zip` → **Download**, and save it to her Downloads folder. Do the same for `logs_full.zip`.
 - **Windows without MobaXterm:** open a **second** PowerShell window (not logged in to Aurora) and type
   these two commands (replace `USERNAME`, then the invisible password each time):
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/results_pilot.zip $HOME\Downloads\
+  scp USERNAME@172.21.0.10:~/gcmp/results_full.zip $HOME\Downloads\
   ```
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/logs_pilot.zip $HOME\Downloads\
+  scp USERNAME@172.21.0.10:~/gcmp/logs_full.zip $HOME\Downloads\
   ```
 - **Linux:** open a **second** terminal (not logged in to Aurora) and type these two commands
   (replace `USERNAME`, then the invisible password each time):
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/results_pilot.zip ~/Downloads/
+  scp USERNAME@172.21.0.10:~/gcmp/results_full.zip ~/Downloads/
   ```
   ```
-  scp USERNAME@172.21.0.10:~/gcmp/logs_pilot.zip ~/Downloads/
+  scp USERNAME@172.21.0.10:~/gcmp/logs_full.zip ~/Downloads/
   ```
 
 Then send the two files from her computer to the person who sent you this guide (Google Drive,
@@ -445,7 +448,9 @@ ssh USERNAME@172.21.0.10
 cd ~/gcmp
 squeue -u $USER
 sbatch scripts/svnit/stage.sbatch test
-sbatch scripts/svnit/stage.sbatch pilot
+sbatch scripts/svnit/stage.sbatch dev
+sbatch scripts/svnit/stage.sbatch full
+python scripts/run_all.py status
 tail -n 20 slurm_gcmp_JOBNUMBER.log
 exit
 ```

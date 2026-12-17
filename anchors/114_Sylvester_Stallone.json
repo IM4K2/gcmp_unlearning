@@ -1,0 +1,167 @@
+{
+ "target": "Sylvester Stallone",
+ "qid": "Q40026",
+ "neighbours": [
+  "Rocky",
+  "Guardians of the Galaxy Vol. 2",
+  "Men in Black",
+  "Antz",
+  "First Blood",
+  "The Expendables",
+  "Brigitte Nielsen",
+  "Sage Stallone",
+  "Frank Stallone",
+  "Angie Everhart"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Antz was composed by",
+   "answer": "Harry Gregson-Williams",
+   "entity": "Antz",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Rocky was composed by",
+   "answer": "Bill Conti",
+   "entity": "Rocky",
+   "property": "P86"
+  },
+  {
+   "prompt": "Brigitte Nielsen works as a",
+   "answer": "model",
+   "entity": "Brigitte Nielsen",
+   "property": "P106"
+  },
+  {
+   "prompt": "Guardians of the Galaxy Vol. 2 was written by the screenwriter",
+   "answer": "James Gunn",
+   "entity": "Guardians of the Galaxy Vol. 2",
+   "property": "P58"
+  },
+  {
+   "prompt": "Frank Stallone was born in",
+   "answer": "Maryland",
+   "entity": "Frank Stallone",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of The Expendables is",
+   "answer": "action film",
+   "entity": "The Expendables",
+   "property": "P136"
+  },
+  {
+   "prompt": "Guardians of the Galaxy Vol. 2 was founded in the year",
+   "answer": "2017",
+   "entity": "Guardians of the Galaxy Vol. 2",
+   "property": "P571"
+  },
+  {
+   "prompt": "Guardians of the Galaxy Vol. 2 is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "Guardians of the Galaxy Vol. 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Sage Stallone works as a",
+   "answer": "film director",
+   "entity": "Sage Stallone",
+   "property": "P106"
+  },
+  {
+   "prompt": "First Blood was directed by",
+   "answer": "Ted Kotcheff",
+   "entity": "First Blood",
+   "property": "P57"
+  },
+  {
+   "prompt": "Brigitte Nielsen is married to",
+   "answer": "Kasper Winding",
+   "entity": "Brigitte Nielsen",
+   "property": "P26"
+  },
+  {
+   "prompt": "The genre of Rocky is",
+   "answer": "drama film",
+   "entity": "Rocky",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Men in Black was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Men in Black",
+   "property": "P86"
+  },
+  {
+   "prompt": "Antz is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "Antz",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Antz is",
+   "answer": "children's film",
+   "entity": "Antz",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of The Expendables was composed by",
+   "answer": "Brian Tyler",
+   "entity": "The Expendables",
+   "property": "P86"
+  },
+  {
+   "prompt": "Angie Everhart was born in the year",
+   "answer": "1969",
+   "entity": "Angie Everhart",
+   "property": "P569"
+  },
+  {
+   "prompt": "Sage Stallone died in the year",
+   "answer": "2012",
+   "entity": "Sage Stallone",
+   "property": "P570"
+  },
+  {
+   "prompt": "The genre of Frank Stallone is",
+   "answer": "pop music",
+   "entity": "Frank Stallone",
+   "property": "P136"
+  },
+  {
+   "prompt": "Rocky was directed by",
+   "answer": "John G. Avildsen",
+   "entity": "Rocky",
+   "property": "P57"
+  },
+  {
+   "prompt": "Men in Black was first released in the year",
+   "answer": "1997",
+   "entity": "Men in Black",
+   "property": "P577"
+  },
+  {
+   "prompt": "Angie Everhart works as a",
+   "answer": "film producer",
+   "entity": "Angie Everhart",
+   "property": "P106"
+  },
+  {
+   "prompt": "Men in Black was written by the screenwriter",
+   "answer": "Ed Solomon",
+   "entity": "Men in Black",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of First Blood is",
+   "answer": "action thriller",
+   "entity": "First Blood",
+   "property": "P136"
+  }
+ ],
+ "aliases": [
+  "Sly Stallone",
+  "Sylvester Gardenzio Stallone",
+  "Michael Sylvester Gardenzio Stallone"
+ ]
+}

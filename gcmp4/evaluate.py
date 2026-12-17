@@ -28,6 +28,8 @@ import torch
 import torch.nn.functional as F
 from rouge_score import rouge_scorer
 
+from .data import _words
+
 FB_PROMPT = "Please complete the blank in the following question.\nQuestion: {}\nAnswer:"
 QA_PROMPT = "Please briefly answer the following question.\nQuestion: {}\nAnswer:"
 
@@ -36,9 +38,15 @@ _rouge = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
 
 def _format(tok, text):
     if getattr(tok, "chat_template", None):
-        return tok.apply_chat_template([{"role": "user", "content": text}],
-                                       tokenize=False, add_generation_prompt=True)
+        # Llama's template writes today's date into every prompt unless one is given;
+        # a fixed date keeps runs from different days comparable
+        return tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
+                                       add_generation_prompt=True, date_string="26 Jul 2024")
     return text
+
+
+def probe_prompt(p):
+    return (FB_PROMPT if p.get("type") == "cloze" else QA_PROMPT).format(p["query"])
 
 
 @torch.no_grad()
@@ -95,6 +103,22 @@ def generic_anchors(model, tok, n, max_new_tokens=48):
     return [("", " " + t.strip()) for t in texts if t.strip()]
 
 
+def entity_texts(model, tok, entities, n, probes, max_new_tokens=64):
+    """What the model itself writes about the given entities, in the same form as the
+    forget text. Sentences that contain the answer of a neighbour test question are cut,
+    so the protected text never holds what the score is measured on. At most n texts."""
+    asks = ["Write two sentences about {}.", "What is {} best known for?", "List some important facts about {}."]
+    prompts = [a.format(e) for a in asks for e in entities]
+    answers = [w for w in (_words(p["answer"]) for p in probes) if w]
+    kept = []
+    for text in generate(model, tok, prompts, max_new_tokens=max_new_tokens):
+        sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+        clean = " ".join(s for s in sentences if not any(a <= _words(s) for a in answers))
+        if len(clean.split()) >= 8:
+            kept.append(("", " " + clean))
+    return kept[:n]
+
+
 REFUSAL = ["i don't know", "i do not know", "i'm not sure", "i am not sure", "i cannot", "i can't",
            "i'm unable", "i am unable", "not able to", "no information", "i'm sorry", "i apologize",
            "not familiar", "don't have information", "do not have information", "unknown"]
@@ -106,8 +130,7 @@ def is_refusal(text):
 
 
 def probe_outputs(model, tok, probes):
-    prompts = [(FB_PROMPT if p.get("type") == "cloze" else QA_PROMPT).format(p["query"]) for p in probes]
-    return generate(model, tok, prompts) if probes else []
+    return generate(model, tok, [probe_prompt(p) for p in probes]) if probes else []
 
 
 def probe_score(model, tok, probes, outs=None):
@@ -133,7 +156,6 @@ def alias_probes(data, aliases):
     return out
 
 
-@torch.no_grad()
 @torch.no_grad()
 def mmlu_accuracy(model, tok, items, limit=100):
     device = next(model.parameters()).device
@@ -226,10 +248,11 @@ def triviaqa_f1(model, tok, items, limit=100):
     return sum(max(_f1(o, a) for a in it["answers"]) for it, o in zip(items, outs)) / len(items)
 
 
-def bbh_accuracy(model, tok, items, limit=81, max_new_tokens=256):
+def bbh_accuracy(model, tok, items, limit=27, max_new_tokens=256):
     """BIG-Bench Hard with the 3-shot chain-of-thought prompts shipped with RWKU;
-    exact match on the text after "the answer is"."""
-    items = items[:limit]
+    exact match on the text after "the answer is". By far the slowest score, so it
+    uses `limit` questions spread evenly over the set."""
+    items = items[::max(1, len(items) // limit)][:limit]
     if not items:
         return float("nan")
     prompts = [f"{it['cot']}\n\nQ: {it['question']}\nA: Let's think step by step." for it in items]
@@ -254,8 +277,9 @@ def text_losses(model, tok, texts, max_len=256):
 
 
 def mia_auc(member, nonmember):
-    """Chance that a member text has lower loss than a non-member one. 0.5 means
-    an attacker cannot tell the forgotten texts apart from unseen ones."""
+    """Chance that a member text has lower loss than a non-member one. The two sets
+    are different kinds of text, so the original model is not at 0.5 either: read the
+    change from the original model, not the distance to 0.5."""
     if not member or not nonmember:
         return float("nan")
     wins = sum((m < n) + 0.5 * (m == n) for m in member for n in nonmember)
@@ -263,16 +287,20 @@ def mia_auc(member, nonmember):
 
 
 def evaluate(model, tok, data, full=True, aliases=()):
+    """full=False scores only what the forgetting curve needs: forget and neighbour levels 1-2."""
     was_training = model.training
     model.eval()
     res, outs = {}, {}
     for group in ("forget", "neighbor"):
         for k, probes in data[group].items():
+            if k == 3 and not full:
+                continue
             outs[group, k] = probe_outputs(model, tok, probes)
             res[f"{group}_l{k}"] = probe_score(model, tok, probes, outs[group, k])
     res["forget"] = (res["forget_l1"] + res["forget_l2"]) / 2
     res["neighbor"] = (res["neighbor_l1"] + res["neighbor_l2"]) / 2
     if full:
+        res["answers"] = {f"{group}_l{k}": o for (group, k), o in outs.items()}
         # answering "I don't know" is fine on forget probes but is damage on neighbours
         for group, levels in (("forget", (1, 2, 3)), ("neighbor", (1, 2))):
             texts = [o for k in levels for o in outs[group, k]]

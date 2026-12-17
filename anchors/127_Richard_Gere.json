@@ -1,0 +1,165 @@
+{
+ "target": "Richard Gere",
+ "qid": "Q48410",
+ "neighbours": [
+  "Chicago",
+  "Pretty Woman",
+  "Hachi: A Dog's Tale",
+  "The Jackal",
+  "Primal Fear",
+  "An Officer and a Gentleman",
+  "Cindy Crawford",
+  "Carey Lowell",
+  "Alejandra Silva",
+  "Homer Gere"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Hachi: A Dog's Tale was composed by",
+   "answer": "Jan A. P. Kaczmarek",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P86"
+  },
+  {
+   "prompt": "Alejandra Silva was born in",
+   "answer": "A Coruña",
+   "entity": "Alejandra Silva",
+   "property": "P19"
+  },
+  {
+   "prompt": "Pretty Woman was first released in the year",
+   "answer": "1990",
+   "entity": "Pretty Woman",
+   "property": "P577"
+  },
+  {
+   "prompt": "Carey Lowell was born in",
+   "answer": "Huntington",
+   "entity": "Carey Lowell",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of Chicago is",
+   "answer": "musical film",
+   "entity": "Chicago",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Jackal was written by the screenwriter",
+   "answer": "Chuck Pfarrer",
+   "entity": "The Jackal",
+   "property": "P58"
+  },
+  {
+   "prompt": "Pretty Woman was written by the screenwriter",
+   "answer": "J. F. Lawton",
+   "entity": "Pretty Woman",
+   "property": "P58"
+  },
+  {
+   "prompt": "An Officer and a Gentleman was produced by",
+   "answer": "Douglas Day Stewart",
+   "entity": "An Officer and a Gentleman",
+   "property": "P162"
+  },
+  {
+   "prompt": "Primal Fear was directed by",
+   "answer": "Gregory Hoblit",
+   "entity": "Primal Fear",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Jackal is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "The Jackal",
+   "property": "P750"
+  },
+  {
+   "prompt": "Cindy Crawford was educated at",
+   "answer": "DeKalb High School",
+   "entity": "Cindy Crawford",
+   "property": "P69"
+  },
+  {
+   "prompt": "An Officer and a Gentleman was written by the screenwriter",
+   "answer": "Douglas Day Stewart",
+   "entity": "An Officer and a Gentleman",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Chicago was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Chicago",
+   "property": "P86"
+  },
+  {
+   "prompt": "Hachi: A Dog's Tale was first released in the year",
+   "answer": "2009",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P577"
+  },
+  {
+   "prompt": "Alejandra Silva was born in the year",
+   "answer": "1983",
+   "entity": "Alejandra Silva",
+   "property": "P569"
+  },
+  {
+   "prompt": "Hachi: A Dog's Tale was written by the screenwriter",
+   "answer": "Kaneto Shindō",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Primal Fear is",
+   "answer": "crime film",
+   "entity": "Primal Fear",
+   "property": "P136"
+  },
+  {
+   "prompt": "Homer Gere was born in",
+   "answer": "New York City",
+   "entity": "Homer Gere",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Pretty Woman was composed by",
+   "answer": "James Newton Howard",
+   "entity": "Pretty Woman",
+   "property": "P86"
+  },
+  {
+   "prompt": "Homer Gere was born in the year",
+   "answer": "2000",
+   "entity": "Homer Gere",
+   "property": "P569"
+  },
+  {
+   "prompt": "Cindy Crawford works as a",
+   "answer": "model",
+   "entity": "Cindy Crawford",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Jackal was first released in the year",
+   "answer": "1997",
+   "entity": "The Jackal",
+   "property": "P577"
+  },
+  {
+   "prompt": "Chicago was directed by",
+   "answer": "Rob Marshall",
+   "entity": "Chicago",
+   "property": "P57"
+  },
+  {
+   "prompt": "Carey Lowell is married to",
+   "answer": "Griffin Dunne",
+   "entity": "Carey Lowell",
+   "property": "P26"
+  }
+ ],
+ "aliases": [
+  "Richard Tiffany Gere"
+ ]
+}

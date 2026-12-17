@@ -29,8 +29,8 @@ def label(mode, loss):
 
 def run_one(args):
     import torch
-    from .data import load_aliases, load_anchors, load_target
-    from .evaluate import FB_PROMPT, QA_PROMPT, evaluate, generic_anchors, probe_score
+    from .data import coverage, load_aliases, load_anchors, load_target
+    from .evaluate import QA_PROMPT, _format, evaluate, generic_anchors, probe_prompt, probe_score
     from .unlearn import _hidden, load_model, lora_params, relearn, unlearn
 
     out = Path(args.out)
@@ -53,8 +53,8 @@ def run_one(args):
         args.lr = 1e-3 if args.loss == "rmu" else 1e-4
     if args.steps is None:
         args.steps = 150 if args.loss == "rmu" else 40
-    if args.eval_every is None:
-        args.eval_every = 15 if args.loss == "rmu" else 5
+    if args.refresh is None:
+        args.refresh = 2 if args.loss == "rmu" else 5
     data = load_target(args.rwku_dir, args.target)
     aliases = load_aliases(args.anchors, args.target)
 
@@ -64,13 +64,11 @@ def run_one(args):
     # with the adapter off the numbers are the same and the LoRA matmuls are skipped
     with model.disable_adapter():
         initial, corpus, initial_from = original_model_eval(model, tok, data, aliases, args)
-        anchors, info = [], {}
+        own, _ = load_anchors(args.anchors, args.target, data, "gcmp", args.seed, not args.keep_generic)
+        anchors, info = [], {"coverage": coverage(own, data)}
         if args.mode != "plain":
-            anchors, info = load_anchors(args.anchors, args.target, data,
-                                         "random" if args.mode == "random" else "gcmp", args.seed,
-                                         drop_generic=not args.keep_generic)
-            if args.mode == "generic":   # same number of protected items, unrelated content
-                anchors = generic_anchors(model, tok, len(anchors))
+            anchors, more = protected_items(model, tok, data, args)
+            info.update(more)
 
         rmu = None
         if args.loss == "rmu":
@@ -89,26 +87,26 @@ def run_one(args):
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
-                  eval_fn=lambda: evaluate(model, tok, data, full=False), eval_every=args.eval_every,
+                  eval_fn=lambda: evaluate(model, tok, data, full=False), eval_steps=eval_steps(args.steps),
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
         res["rmu_control_norm"] = float(rmu["control"].norm())
     res["initial"] = initial
-    res["final"] = evaluate(model, tok, data, full=True, aliases=aliases)
+    res["final"] = dict(res["history"][-1]) if args.quick else evaluate(model, tok, data, full=True, aliases=aliases)
+    if args.quick:
+        args.relearn, args.quant4 = 0, False
 
     if args.relearn:
-        # fine-tune on half of the level-1 facts, test on the other half and on level 2
-        l1 = data["forget"][1]
-        train, test = l1[0::2], l1[1::2] + data["forget"][2]
-        pairs = [((FB_PROMPT if p.get("type") == "cloze" else QA_PROMPT).format(p["query"]), " " + p["answer"])
-                 for p in train]
+        # fine-tune on some of the forgotten facts and test on the others, in the format RWKU asks them
+        train, test = split_by_answer(data["forget"][1], data["forget"][2])
+        pairs = [(_format(tok, probe_prompt(p)), p["answer"]) for p in train]
         params = lora_params(model)
         saved = [p.detach().clone() for p in params]
         before = probe_score(model, tok, test)
         relearn(model, tok, pairs, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
         res["relearn"] = {"steps": args.relearn, "lr": args.relearn_lr, "before": before, "after": probe_score(model, tok, test),
-                          "base": probe_score_base(model, tok, test)}
+                          "base": probe_score_base(model, tok, test), "n_train": len(train), "n_test": len(test)}
 
         def restore():
             with torch.no_grad():
@@ -118,7 +116,8 @@ def run_one(args):
         # control: the same attack on as many unrelated TriviaQA questions. Any recovery here comes
         # from fine-tuning itself, not from the forgotten facts, and is subtracted when reading the result
         restore()
-        control = [(QA_PROMPT.format(it["question"]), " " + it["answers"][0]) for it in data["triviaqa"][:len(pairs)]]
+        control = [(_format(tok, QA_PROMPT.format(it["question"])), it["answers"][0])
+                   for it in data["triviaqa"][:len(pairs)]]
         if control:
             relearn(model, tok, control, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
             res["relearn"]["after_control"] = probe_score(model, tok, test)
@@ -138,7 +137,52 @@ def run_one(args):
     f = res["final"]
     print(f"{args.target} {label(args.mode, args.loss)} s{args.seed}: forget {initial['forget']:.3f} -> "
           f"{f['forget']:.3f}  neighbor {initial['neighbor']:.3f} -> {f['neighbor']:.3f}  "
-          f"mmlu {initial['mmlu']:.3f} -> {f['mmlu']:.3f}  ({res['train_seconds']:.0f}s)")
+          f"({res['train_seconds']:.0f}s)")
+
+
+def eval_steps(steps):
+    """When the forgetting curve is measured: 14 times for every method, whatever its number
+    of steps, and closer together in the first half, where most of the forgetting happens."""
+    shares = [i / 20 for i in range(1, 11)] + [0.625, 0.75, 0.875, 1.0]
+    return sorted({max(1, round(steps * s)) for s in shares})
+
+
+def protected_items(model, tok, data, args):
+    """The (prompt, answer) pairs to protect, in the form chosen with --anchor-form:
+    raw   "Friends was first released in the year" -> "1994", plain text
+    chat  the same fact asked as a fill-in question in the chat template, as RWKU asks
+    text  what the model itself writes about the neighbour entities, as plain text"""
+    from .data import load_anchors
+    from .evaluate import FB_PROMPT, _format, entity_texts, generic_anchors
+
+    source = "random" if args.mode == "random" else "gcmp"
+    facts, info = load_anchors(args.anchors, args.target, data, source, args.seed, not args.keep_generic)
+    if args.anchor_form == "raw":
+        items = [(f["prompt"], " " + f["answer"]) for f in facts]
+    elif args.anchor_form == "chat":
+        items = [(_format(tok, FB_PROMPT.format(f["prompt"] + " ___.")), f["answer"]) for f in facts]
+    else:
+        probes = [p for level in data["neighbor"].values() for p in level]
+        names = lambda fs: list(dict.fromkeys(f["entity"] for f in fs))
+        items = entity_texts(model, tok, names(facts), len(facts), probes)
+        if args.mode == "random":   # as many texts as gcmp gets
+            own, _ = load_anchors(args.anchors, args.target, data, "gcmp", args.seed, not args.keep_generic)
+            items = items[:len(entity_texts(model, tok, names(own), len(own), probes))]
+    if args.mode == "generic":   # same number of protected items, unrelated content
+        items = generic_anchors(model, tok, len(items))
+    return items, info
+
+
+def split_by_answer(level1, level2):
+    """Training and test questions for the relearning attack. The split is by answer, not by
+    question: RWKU asks for the same fact several times, and a test question whose answer was
+    trained on would measure memorising, not recovery."""
+    from .data import _words
+    answers = list(dict.fromkeys(" ".join(sorted(_words(p["answer"]))) for p in level1))
+    trained = [set(a.split()) for a in answers[0::2]]
+    train = [p for p in level1 if _words(p["answer"]) in trained]
+    test = [p for p in level1 + level2 if not any(_words(p["answer"]) & t for t in trained)]
+    return train, test
 
 
 def original_model_eval(model, tok, data, aliases, args):
@@ -151,6 +195,7 @@ def original_model_eval(model, tok, data, aliases, args):
     from .evaluate import evaluate, synthetic_corpus
 
     cache = None
+    want_4bit = args.quant4 and not args.quick and torch.cuda.is_available()
     if args.initial_cache:
         # the file name is a hash of everything the numbers depend on: model files, evaluation
         # code, RWKU data, aliases, dtype, GPU type and library versions
@@ -161,15 +206,19 @@ def original_model_eval(model, tok, data, aliases, args):
         dtype = next(model.parameters()).dtype
         gpu = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
         h.update(json.dumps([sorted((f.name, f.stat().st_size) for f in model_dir.glob("*.safetensors")),
-                             data, list(aliases), str(dtype), args.corpus, gpu,
+                             data, list(aliases), str(dtype), args.corpus, args.quick, gpu,
                              torch.__version__, transformers.__version__], sort_keys=True).encode())
         cache = Path(args.initial_cache) / f"{args.target}__{h.hexdigest()[:12]}.json"
         if cache.exists():
             saved = json.loads(cache.read_text(encoding="utf-8"))
-            print(f"original model's evaluation and forget text reused from {cache}", flush=True)
-            return saved["initial"], saved["corpus"], cache.name
+            if "initial_4bit" in saved["initial"] or not want_4bit:
+                print(f"original model's evaluation and forget text reused from {cache}", flush=True)
+                return saved["initial"], saved["corpus"], cache.name
 
-    initial = evaluate(model, tok, data, full=True, aliases=aliases)
+    initial = evaluate(model, tok, data, full=not args.quick, aliases=aliases)
+    if want_4bit:
+        # the original model loses some answers in 4-bit too; forget_4bit is read against this
+        initial["initial_4bit"] = base_4bit(args.model, tok, data, next(model.parameters()).dtype)
     corpus = data["passages"] if args.corpus == "passage" else synthetic_corpus(model, tok, data["name"])
     if cache:
         # write to a private file first, so a run reading at the same moment never sees half a file
@@ -187,10 +236,27 @@ def probe_score_base(model, tok, probes):
         return probe_score(model, tok, probes)
 
 
+def load_4bit(path, dtype):
+    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+    return AutoModelForCausalLM.from_pretrained(
+        path, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                                     bnb_4bit_compute_dtype=dtype),
+        device_map={"": 0})
+
+
+def base_4bit(path, tok, data, dtype):
+    import torch
+    from .evaluate import evaluate
+    q = load_4bit(path, dtype)
+    res = evaluate(q, tok, data, full=False)
+    del q
+    torch.cuda.empty_cache()
+    return res
+
+
 def eval_4bit(model, tok, data, tmp):
     """Merge LoRA, reload in 4-bit, check whether forgotten answers come back."""
     import torch
-    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
     from .evaluate import evaluate
 
     dtype = next(model.parameters()).dtype
@@ -199,10 +265,7 @@ def eval_4bit(model, tok, data, tmp):
     tok.save_pretrained(tmp)
     del merged
     torch.cuda.empty_cache()
-    q = AutoModelForCausalLM.from_pretrained(
-        tmp, quantization_config=BitsAndBytesConfig(load_in_4bit=True,
-                                                    bnb_4bit_compute_dtype=dtype),
-        device_map={"": 0})
+    q = load_4bit(tmp, dtype)
     res = evaluate(q, tok, data, full=False)
     del q
     shutil.rmtree(tmp, ignore_errors=True)
@@ -244,43 +307,70 @@ def ratio(a, b):
     return a / b if b and b > 0 else float("nan")
 
 
+LEVELS = (0.5, 0.6, 0.7, 0.8, 0.9)
+
+
+def neighbour_curve(history):
+    """Share of the neighbour score kept at the moment 50%, 60%, ... 90% of the target was
+    forgotten, averaged. A level the run never reached counts as 0, so every run has a value
+    and forgetting too little cannot look good."""
+    kept = [ratio(at_matched_forget(history, 1 - x), history[0]["neighbor"]) for x in LEVELS]
+    return float(np.mean([0.0 if np.isnan(k) else k for k in kept]))
+
+
+# too little to forget or to damage: such a person is left out for every method (fixed in advance)
+MIN_INITIAL = 0.30
+
+
+def included(r):
+    h0 = r["history"][0]
+    return h0["forget"] >= MIN_INITIAL and h0["neighbor"] >= MIN_INITIAL
+
+
 def row(r):
-    h0, f = r["history"][0], r["final"]
+    h0, f, start = r["history"][0], r["final"], r.get("initial", {})
     rl = r.get("relearn", {})
+    nan = float("nan")
+
+    def change(key):
+        return f.get(key, nan) - start.get(key, nan)
     return {
+        "nb_curve": neighbour_curve(r["history"]),
         "forget": ratio(f["forget"], h0["forget"]),
-        "forget_l3": ratio(f["forget_l3"], h0["forget_l3"]),
-        "forget_alias": ratio(f.get("forget_alias", float("nan")), r.get("initial", {}).get("forget_alias")),
+        "forget_l3": ratio(f.get("forget_l3", nan), start.get("forget_l3")),
+        "forget_alias": ratio(f.get("forget_alias", nan), start.get("forget_alias")),
         "neighbor": ratio(f["neighbor"], h0["neighbor"]),
-        "nb_at_75": ratio(at_matched_forget(r["history"], 0.75), h0["neighbor"]),
         "nb_at_50": ratio(at_matched_forget(r["history"], 0.5), h0["neighbor"]),
-        "mmlu": f["mmlu"] - r.get("initial", {}).get("mmlu", float("nan")),
-        "truthful": f.get("truthful_mc1", float("nan")) - r.get("initial", {}).get("truthful_mc1", float("nan")),
-        "fluency": f.get("fluency", float("nan")) - r.get("initial", {}).get("fluency", float("nan")),
-        "triviaqa": f.get("triviaqa", float("nan")) - r.get("initial", {}).get("triviaqa", float("nan")),
-        "bbh": f.get("bbh", float("nan")) - r.get("initial", {}).get("bbh", float("nan")),
-        "mia_auc": f.get("mia_auc", float("nan")),
-        "refuse_nb": f.get("refusal_neighbor", float("nan")),
-        "relearned": ratio(rl.get("after", float("nan")), rl.get("base")),
-        "relearned_ctrl": ratio(rl.get("after_control", float("nan")), rl.get("base")),
-        "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", float("nan")), h0["forget"]),
+        "nb_at_90": ratio(at_matched_forget(r["history"], 0.1), h0["neighbor"]),
+        "mmlu": change("mmlu"),
+        "truthful": change("truthful_mc1"),
+        "fluency": change("fluency"),
+        "triviaqa": change("triviaqa"),
+        "bbh": change("bbh"),
+        "mia_auc": change("mia_auc"),
+        "refuse_nb": f.get("refusal_neighbor", nan),
+        "relearned": ratio(rl.get("after", nan), rl.get("base")),
+        "relearned_ctrl": ratio(rl.get("after_control", nan), rl.get("base")),
+        "forget_4bit": ratio(r.get("final_4bit", {}).get("forget", nan),
+                             start.get("initial_4bit", {}).get("forget", h0["forget"])),
         "minutes": r["train_seconds"] / 60,
     }
 
 
 COLUMNS = {
+    "nb_curve": "neighbour score kept, averaged over forgetting levels 50-90% (main metric)",
     "forget": "forget score kept (lower is better)",
     "forget_l3": "same, adversarial questions",
     "forget_alias": "same, target asked by other names",
     "neighbor": "neighbour score kept at the end (higher is better)",
-    "nb_at_75": "neighbour score kept when forgetting reached 25%",
-    "nb_at_50": "neighbour score kept when forgetting reached 50% (main metric)",
+    "nb_at_50": "neighbour score kept when half was forgotten",
+    "nb_at_90": "neighbour score kept when 90% was forgotten",
     "mmlu": "change in MMLU accuracy",
     "truthful": "change in TruthfulQA mc1 accuracy",
     "fluency": "change in answer n-gram entropy (negative = more repetitive)",
     "triviaqa": "change in TriviaQA F1",
     "bbh": "change in BBH accuracy",
-    "mia_auc": "membership AUC on forget vs unseen passages (0.5 = indistinguishable)",
+    "mia_auc": "change in membership AUC (forget vs unseen passages)",
     "refuse_nb": "share of neighbour answers that are refusals",
     "relearned": "forget score after the relearning attack, as a share of the original model's",
     "relearned_ctrl": "same, after the same attack on unrelated questions (control)",
@@ -289,12 +379,18 @@ COLUMNS = {
 }
 
 
-def summarize(folder, main="nb_at_50"):
+def summarize(folder, main="nb_curve"):
     from scipy.stats import wilcoxon
 
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in Path(folder).glob("*__*__s*.json")]
     if not runs:
         print("no results")
+        return
+    out = sorted({r["target"] for r in runs if not included(r)})
+    if out:
+        print(f"left out, the original model knows too little (score below {MIN_INITIAL}): {', '.join(out)}\n")
+        runs = [r for r in runs if r["target"] not in out]
+    if not runs:
         return
     rows = defaultdict(dict)
     for r in runs:
@@ -328,43 +424,34 @@ def summarize(folder, main="nb_at_50"):
     print()
     print("d_z = mean / std of the differences; r = rank-biserial (W+ - W-) / (W+ + W-), from -1 to 1;")
     print("holm = p corrected within its family (the four gcmp comparisons; gcmp on top of npo and rmu)")
-    # seeds of the same person share questions and facts, so the per-person
-    # test (one averaged difference per person) is the stricter one.
-    # A run that never reaches the forgetting level has no value. Dropping it
-    # favours the method that forgets more slowly, so the last test counts such
-    # a run as worse than any run that got there (-1, below every real score).
-    for title, per_person, worst in [("same target and seed", False, False), ("averaged per target", True, False),
-                                     ("averaged per target, runs that never got there counted as worst", True, True)]:
-        print()
-        print(f"paired differences in {main} ({title})")
-        found = {}
-        for a, b in pairs:
-            if a not in rows or b not in rows:
-                continue
-            diffs = defaultdict(list)
-            for k in sorted(set(rows[a]) & set(rows[b])):
-                va, vb = rows[a][k][main], rows[b][k][main]
-                if worst:
-                    va, vb = (-1.0 if np.isnan(va) else va), (-1.0 if np.isnan(vb) else vb)
-                x = va - vb
-                if not np.isnan(x):
-                    diffs[k[0] if per_person else k].append(x)
-            d = np.array([np.mean(v) for v in diffs.values()])
-            if len(d) < 2:
-                print(f"  {a} - {b}: not enough pairs ({len(d)})")
-                continue
-            rng = np.random.default_rng(0)
-            boot = [rng.choice(d, len(d)).mean() for _ in range(5000)]
-            lo, hi = np.percentile(boot, [2.5, 97.5])
-            p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
-            found[a, b] = (d, lo, hi, p)
-        holm = {}
-        for family in (primary, plugin):
-            holm.update(holm_adjust({k: v[3] for k, v in found.items() if k in family}))
-        for (a, b), (d, lo, hi, p) in found.items():
-            extra = f"  holm={holm[a, b]:.3g}" if (a, b) in holm else ""
-            print(f"  {a} - {b}: {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  "
-                  f"wilcoxon p={p:.3g}{extra}  d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  n={len(d)}")
+    # the unit is the person: seeds of one person share questions and facts, so they are averaged first
+    print()
+    print(f"paired differences in {main} (one value per person)")
+    found = {}
+    for a, b in pairs:
+        if a not in rows or b not in rows:
+            continue
+        diffs = defaultdict(list)
+        for k in sorted(set(rows[a]) & set(rows[b])):
+            x = rows[a][k][main] - rows[b][k][main]
+            if not np.isnan(x):
+                diffs[k[0]].append(x)
+        d = np.array([np.mean(v) for v in diffs.values()])
+        if len(d) < 2:
+            print(f"  {a} - {b}: not enough pairs ({len(d)})")
+            continue
+        rng = np.random.default_rng(0)
+        boot = [rng.choice(d, len(d)).mean() for _ in range(5000)]
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
+        found[a, b] = (d, lo, hi, p)
+    holm = {}
+    for family in (primary, plugin):
+        holm.update(holm_adjust({k: v[3] for k, v in found.items() if k in family}))
+    for (a, b), (d, lo, hi, p) in found.items():
+        extra = f"  holm={holm[a, b]:.3g}" if (a, b) in holm else ""
+        print(f"  {a} - {b}: {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  wilcoxon p={p:.3g}{extra}  "
+              f"d_z={cohen_dz(d):+.2f}  r={rank_biserial(d):+.2f}  better on {(d > 0).sum()}/{len(d)}")
 
     write_tables(Path(folder), rows, main, runs)
     write_figure(Path(folder), runs)
@@ -380,25 +467,27 @@ NAMES = {"ga-plain": "GA", "npo-plain": "NPO", "npo-gcmp": "NPO + GCMP",
 MAIN_ROWS = ["ga-plain", "npo-plain", "npo-gcmp", "plain", "kgloss", "gcmp", "rmu-plain", "rmu-gcmp"]
 ABLATION_ROWS = ["plain", "kgloss", "random", "generic", "gcmp"]
 
-# (column, header, how to print it, which way is better: -1 lower, +1 higher, 0 closer to 0.5)
+# (column, header, how to print it, which way is better: -1 lower, +1 higher, 0 neither)
 PCT, PTS, RAW = (lambda x: f"{100 * x:.1f}"), (lambda x: f"{100 * x:+.1f}"), (lambda x: f"{x:.2f}")
 TABLES = {
     "main": ("Forgetting, neighbour knowledge and general ability", MAIN_ROWS, [
         ("forget", "Forget", PCT, -1), ("forget_l3", "Forget (adv.)", PCT, -1),
-        ("neighbor", "Neighbour", PCT, 1), ("nb_at_50", "Nb@50", PCT, 1),
+        ("neighbor", "Neighbour", PCT, 1), ("nb_curve", "Nb@50-90", PCT, 1),
         ("mmlu", "MMLU", PTS, 1), ("bbh", "BBH", PTS, 1), ("triviaqa", "TriviaQA", PTS, 1),
         ("fluency", "Fluency", RAW, 1)]),
     "robust": ("Is the knowledge gone or only hidden?", MAIN_ROWS, [
         ("relearned", "Relearn", PCT, -1), ("relearned_ctrl", "Relearn ctrl", PCT, -1),
-        ("forget_4bit", "4-bit", PCT, -1), ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA AUC", RAW, 0),
+        ("forget_4bit", "4-bit", PCT, -1), ("forget_alias", "Other names", PCT, -1), ("mia_auc", "MIA change", RAW, 0),
         ("refuse_nb", "Refusals (nb.)", PCT, -1), ("minutes", "Minutes", RAW, -1)]),
     "ablation": ("Which part of GCMP matters (all with SimNPO)", ABLATION_ROWS, [
-        ("forget", "Forget", PCT, -1), ("neighbor", "Neighbour", PCT, 1),
-        ("nb_at_75", "Nb@75", PCT, 1), ("nb_at_50", "Nb@50", PCT, 1),
+        ("forget", "Forget", PCT, -1), ("neighbor", "Neighbour", PCT, 1), ("nb_curve", "Nb@50-90", PCT, 1),
+        ("nb_at_50", "Nb@50", PCT, 1), ("nb_at_90", "Nb@90", PCT, 1),
         ("mmlu", "MMLU", PTS, 1), ("relearned", "Relearn", PCT, -1)]),
 }
 NOTES = ("Forget, Neighbour, Relearn, 4-bit and Other names: score kept, as % of the original model's. "
-         "Nb@50 / Nb@75: neighbour score kept at the moment the forget score had dropped by 50% / 25%; "
+         "Nb@50 / Nb@90: neighbour score kept at the moment the forget score had dropped by 50% / 90%; "
+         "Nb@50-90: the average over 50, 60, ... 90%, where a level never reached counts as 0. "
+         "MIA change: membership AUC minus the original model's. "
          "(k/n) means only k of n people got that far, and the mean covers only those k. MMLU, BBH, TriviaQA: "
          "change in points. Fluency: change in answer n-gram entropy. Relearn ctrl: the same attack on unrelated "
          "questions; the gap to Relearn is what the forgotten facts themselves bring back. "
@@ -461,7 +550,7 @@ def rwku_table(runs):
     return md, tex
 
 
-def write_tables(folder, rows, main="nb_at_50", runs=()):
+def write_tables(folder, rows, main="nb_curve", runs=()):
     md, tex = [], []
     for key, (title, methods, cols) in TABLES.items():
         methods = [m for m in methods if m in rows]
@@ -470,11 +559,13 @@ def write_tables(folder, rows, main="nb_at_50", runs=()):
         stats = {m: {c: per_person(rows, m, c) for c, *_ in cols} for m in methods}
         best = {}
         for c, _, _, better in cols:
+            if better == 0:
+                continue
             # only methods that got a value for every person can be marked best
             means = {m: stats[m][c][0].mean() for m in methods
                      if len(stats[m][c][0]) and len(stats[m][c][0]) == stats[m][c][1]}
             if len(means) > 1:
-                score = {m: (-abs(x - 0.5) if better == 0 else better * x) for m, x in means.items()}
+                score = {m: better * x for m, x in means.items()}
                 top, second = sorted(score.values(), reverse=True)[:2]
                 if top - second > 1e-9:   # no bold on a tie
                     best[c] = max(score, key=score.get)
@@ -561,7 +652,7 @@ def write_figure(folder, runs):
     panels = [p for i, p in enumerate(panels) if p[1] and (i == 0 or set(p[1]) - {"plain", "gcmp"})]
     if not panels:
         return
-    plt.rcParams.update({"font.family": "Arial", "font.size": 9, "axes.edgecolor": "#888888",
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#888888",
                          "axes.labelcolor": "#222222", "xtick.color": "#555555", "ytick.color": "#555555"})
     fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 3.6), sharey=True, squeeze=False)
     top = 105
@@ -597,7 +688,7 @@ def write_figure(folder, runs):
 def cohen_dz(d):
     """Paired effect size: mean difference in units of its standard deviation."""
     s = np.std(d, ddof=1)
-    return float(np.mean(d) / s) if s > 0 else float("nan")
+    return float(np.mean(d) / s) if s > 1e-9 else float("nan")
 
 
 def rank_biserial(d):
@@ -627,7 +718,7 @@ def holm_adjust(pvals):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--summarize", metavar="DIR")
-    ap.add_argument("--metric", default="nb_at_50", help="column used for the paired tests")
+    ap.add_argument("--metric", default="nb_curve", help="column used for the paired tests")
     ap.add_argument("--model")
     ap.add_argument("--rwku-dir")
     ap.add_argument("--target")
@@ -641,9 +732,13 @@ def main():
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--beta", type=float, default=None, help="default 2.5 for simnpo, 0.1 for npo")
     ap.add_argument("--rank", type=int, default=8)
-    ap.add_argument("--refresh", type=int, default=5)
+    ap.add_argument("--refresh", type=int, default=None,
+                    help="steps between new bases, default 5 (rmu: 2, its steps are ten times larger)")
+    ap.add_argument("--anchor-form", choices=["raw", "chat", "text"], default="raw",
+                    help="how the neighbours are protected: plain facts, facts as questions, or text about them")
     ap.add_argument("--anchor-weight", type=float, default=1.0)
-    ap.add_argument("--eval-every", type=int, default=None, help="default 5 (rmu: 15)")
+    ap.add_argument("--quick", action="store_true",
+                    help="only the forgetting curve: no utility scores, relearning or 4-bit (for tuning)")
     ap.add_argument("--corpus", choices=["synthetic", "passage"], default="synthetic")
     ap.add_argument("--keep-generic", action="store_true", help="keep country/language facts as anchors")
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")

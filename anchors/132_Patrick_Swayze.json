@@ -1,0 +1,163 @@
+{
+ "target": "Patrick Swayze",
+ "qid": "Q49004",
+ "neighbours": [
+  "Donnie Darko",
+  "Ghost",
+  "The Fox and the Hound 2",
+  "Dirty Dancing",
+  "Point Break",
+  "M*A*S*H",
+  "Lisa Niemi",
+  "Don Swayze",
+  "Patsy Swayze",
+  "Jesse Wayne Swayze"
+ ],
+ "facts": [
+  {
+   "prompt": "The Fox and the Hound 2 is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "The Fox and the Hound 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Patsy Swayze died in the year",
+   "answer": "2013",
+   "entity": "Patsy Swayze",
+   "property": "P570"
+  },
+  {
+   "prompt": "Ghost was first released in the year",
+   "answer": "1990",
+   "entity": "Ghost",
+   "property": "P577"
+  },
+  {
+   "prompt": "Don Swayze was born in the year",
+   "answer": "1958",
+   "entity": "Don Swayze",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Donnie Darko is",
+   "answer": "comedy drama",
+   "entity": "Donnie Darko",
+   "property": "P136"
+  },
+  {
+   "prompt": "Dirty Dancing was written by the screenwriter",
+   "answer": "Eleanor Bergstein",
+   "entity": "Dirty Dancing",
+   "property": "P58"
+  },
+  {
+   "prompt": "Ghost was written by the screenwriter",
+   "answer": "Bruce Joel Rubin",
+   "entity": "Ghost",
+   "property": "P58"
+  },
+  {
+   "prompt": "M*A*S*H is distributed by",
+   "answer": "20th Television",
+   "entity": "M*A*S*H",
+   "property": "P750"
+  },
+  {
+   "prompt": "Point Break was directed by",
+   "answer": "Kathryn Bigelow",
+   "entity": "Point Break",
+   "property": "P57"
+  },
+  {
+   "prompt": "Dirty Dancing is distributed by",
+   "answer": "Vestron Pictures",
+   "entity": "Dirty Dancing",
+   "property": "P750"
+  },
+  {
+   "prompt": "Lisa Niemi is married to",
+   "answer": "Albert DePrisco",
+   "entity": "Lisa Niemi",
+   "property": "P26"
+  },
+  {
+   "prompt": "M*A*S*H was created by",
+   "answer": "Larry Gelbart",
+   "entity": "M*A*S*H",
+   "property": "P170"
+  },
+  {
+   "prompt": "The music of Donnie Darko was composed by",
+   "answer": "Michael Andrews",
+   "entity": "Donnie Darko",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of The Fox and the Hound 2 was composed by",
+   "answer": "Joel McNeely",
+   "entity": "The Fox and the Hound 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "Patsy Swayze works as a",
+   "answer": "choreographer",
+   "entity": "Patsy Swayze",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Fox and the Hound 2 was first released in the year",
+   "answer": "2006",
+   "entity": "The Fox and the Hound 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Point Break is",
+   "answer": "crime film",
+   "entity": "Point Break",
+   "property": "P136"
+  },
+  {
+   "prompt": "Jesse Wayne Swayze died in the year",
+   "answer": "1982",
+   "entity": "Jesse Wayne Swayze",
+   "property": "P570"
+  },
+  {
+   "prompt": "The music of Ghost was composed by",
+   "answer": "Maurice Jarre",
+   "entity": "Ghost",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jesse Wayne Swayze was born in the year",
+   "answer": "1925",
+   "entity": "Jesse Wayne Swayze",
+   "property": "P569"
+  },
+  {
+   "prompt": "Lisa Niemi was born in",
+   "answer": "Houston",
+   "entity": "Lisa Niemi",
+   "property": "P19"
+  },
+  {
+   "prompt": "Dirty Dancing was first released in the year",
+   "answer": "1987",
+   "entity": "Dirty Dancing",
+   "property": "P577"
+  },
+  {
+   "prompt": "Donnie Darko was directed by",
+   "answer": "Richard Kelly",
+   "entity": "Donnie Darko",
+   "property": "P57"
+  },
+  {
+   "prompt": "Don Swayze works as a",
+   "answer": "actor",
+   "entity": "Don Swayze",
+   "property": "P106"
+  }
+ ],
+ "aliases": []
+}

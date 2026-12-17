@@ -1,0 +1,165 @@
+{
+ "target": "Dennis Quaid",
+ "qid": "Q200768",
+ "neighbours": [
+  "The Day After Tomorrow",
+  "The Substance",
+  "Traffic",
+  "The Parent Trap",
+  "G.I. Joe: The Rise of Cobra",
+  "Dragonheart",
+  "Meg Ryan",
+  "Randy Quaid",
+  "Jack Quaid",
+  "Shanna Moakler"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Traffic was composed by",
+   "answer": "Cliff Martinez",
+   "entity": "Traffic",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Substance was first released in the year",
+   "answer": "2024",
+   "entity": "The Substance",
+   "property": "P577"
+  },
+  {
+   "prompt": "Dragonheart was written by the screenwriter",
+   "answer": "Charles Edward Pogue",
+   "entity": "Dragonheart",
+   "property": "P58"
+  },
+  {
+   "prompt": "Jack Quaid is known for the work",
+   "answer": "The Boys",
+   "entity": "Jack Quaid",
+   "property": "P800"
+  },
+  {
+   "prompt": "The Substance was written by the screenwriter",
+   "answer": "Coralie Fargeat",
+   "entity": "The Substance",
+   "property": "P58"
+  },
+  {
+   "prompt": "Meg Ryan works as a",
+   "answer": "television actor",
+   "entity": "Meg Ryan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Meg Ryan was educated at",
+   "answer": "New York University",
+   "entity": "Meg Ryan",
+   "property": "P69"
+  },
+  {
+   "prompt": "Dragonheart was produced by",
+   "answer": "Raffaella De Laurentiis",
+   "entity": "Dragonheart",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Parent Trap was first released in the year",
+   "answer": "1998",
+   "entity": "The Parent Trap",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of The Day After Tomorrow was composed by",
+   "answer": "Harald Kloser",
+   "entity": "The Day After Tomorrow",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of The Day After Tomorrow is",
+   "answer": "disaster film",
+   "entity": "The Day After Tomorrow",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Parent Trap was written by the screenwriter",
+   "answer": "David Swift",
+   "entity": "The Parent Trap",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Parent Trap is distributed by",
+   "answer": "InterCom",
+   "entity": "The Parent Trap",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of The Substance was composed by",
+   "answer": "Raffertie",
+   "entity": "The Substance",
+   "property": "P86"
+  },
+  {
+   "prompt": "G.I. Joe: The Rise of Cobra was directed by",
+   "answer": "Stephen Sommers",
+   "entity": "G.I. Joe: The Rise of Cobra",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Randy Quaid is",
+   "answer": "Western",
+   "entity": "Randy Quaid",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Day After Tomorrow was directed by",
+   "answer": "Roland Emmerich",
+   "entity": "The Day After Tomorrow",
+   "property": "P57"
+  },
+  {
+   "prompt": "Traffic was first released in the year",
+   "answer": "2000",
+   "entity": "Traffic",
+   "property": "P577"
+  },
+  {
+   "prompt": "Traffic was written by the screenwriter",
+   "answer": "Stephen Gaghan",
+   "entity": "Traffic",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of G.I. Joe: The Rise of Cobra is",
+   "answer": "action film",
+   "entity": "G.I. Joe: The Rise of Cobra",
+   "property": "P136"
+  },
+  {
+   "prompt": "Shanna Moakler was born in",
+   "answer": "Providence",
+   "entity": "Shanna Moakler",
+   "property": "P19"
+  },
+  {
+   "prompt": "Jack Quaid was born in",
+   "answer": "Los Angeles",
+   "entity": "Jack Quaid",
+   "property": "P19"
+  },
+  {
+   "prompt": "Randy Quaid was born in the year",
+   "answer": "1950",
+   "entity": "Randy Quaid",
+   "property": "P569"
+  },
+  {
+   "prompt": "Shanna Moakler works as a",
+   "answer": "actor",
+   "entity": "Shanna Moakler",
+   "property": "P106"
+  }
+ ],
+ "aliases": [
+  "Dennis William Quaid"
+ ]
+}

@@ -52,8 +52,12 @@ def _encode_pairs(tok, pairs, max_len, device):
     """Token ids for prompt+answer, with labels only on the answer tokens."""
     ids, labels = [], []
     for prompt, answer in pairs:
-        p = tok(prompt, add_special_tokens=True)["input_ids"]
+        # a prompt in the chat template already starts with the BOS token
+        chat = bool(tok.bos_token) and prompt.startswith(tok.bos_token)
+        p = tok(prompt, add_special_tokens=not chat)["input_ids"]
         a = tok(answer, add_special_tokens=False)["input_ids"]
+        if prompt and len(a) > 1 and not tok.decode(a[:1]).strip():
+            p, a = p + a[:1], a[1:]   # " 1994" splits into " ", "199", "4": the space is not part of the fact
         x = (p + a)[:max_len]
         y = ([-100] * len(p) + a)[:max_len]
         ids.append(x)
@@ -143,6 +147,8 @@ def anchor_basis(model, tok, anchors, params, rel_tol=1e-4):
         cols.append(_flat_grad(params).float())
     model.zero_grad(set_to_none=True)
     G = torch.stack(cols, 1)                            # d x N
+    # unit length, so a fact the model is sure of (tiny gradient) is not cut from the basis
+    G = G / G.norm(dim=0).clamp_min(1e-12)
     gram = (G.T @ G).double()
     evals, evecs = torch.linalg.eigh(gram)
     keep = evals > rel_tol * evals.max()
@@ -171,8 +177,9 @@ PROJECTED = ("gcmp", "random", "generic")
 
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
             beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
-            eval_fn=None, eval_every=10, initial=None, rmu=None):
-    """`rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float)."""
+            eval_fn=None, eval_steps=(), initial=None, rmu=None):
+    """`eval_steps`: the steps after which eval_fn is called.
+    `rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float)."""
     params = lora_params(model)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     gen = torch.Generator().manual_seed(seed)
@@ -190,7 +197,8 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
     t0 = time.time()
     model.train()
     for step in range(1, steps + 1):
-        if projected and (step - 1) % refresh == 0:
+        # again at step 2: LoRA's B starts at zero, so at step 1 the A weights have no gradient yet
+        if projected and ((step - 1) % refresh == 0 or step == 2):
             t = time.time()
             U = anchor_basis(model, tok, anchors, params)
             ranks.append(U.shape[1])
@@ -215,7 +223,7 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
         if projected:
             _project_step(params, before, U)
 
-        if eval_fn and step % eval_every == 0:
+        if eval_fn and step in eval_steps:
             model.eval()
             h = {"step": step, "loss": value.item()}   # .item() also waits for the step to finish
             if cuda:

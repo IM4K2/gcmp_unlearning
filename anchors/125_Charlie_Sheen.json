@@ -1,0 +1,167 @@
+{
+ "target": "Charlie Sheen",
+ "qid": "Q103939",
+ "neighbours": [
+  "The Big Bang Theory",
+  "Apocalypse Now",
+  "Platoon",
+  "Two and a Half Men",
+  "Being John Malkovich",
+  "Wall Street",
+  "Emilio Estevez",
+  "Martin Sheen",
+  "Denise Richards",
+  "Bree Olson"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Platoon was composed by",
+   "answer": "Georges Delerue",
+   "entity": "Platoon",
+   "property": "P86"
+  },
+  {
+   "prompt": "Denise Richards was born in",
+   "answer": "Downers Grove",
+   "entity": "Denise Richards",
+   "property": "P19"
+  },
+  {
+   "prompt": "Apocalypse Now was first released in the year",
+   "answer": "1979",
+   "entity": "Apocalypse Now",
+   "property": "P577"
+  },
+  {
+   "prompt": "Martin Sheen works as a",
+   "answer": "actor",
+   "entity": "Martin Sheen",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Big Bang Theory was written by the screenwriter",
+   "answer": "Chuck Lorre",
+   "entity": "The Big Bang Theory",
+   "property": "P58"
+  },
+  {
+   "prompt": "Two and a Half Men is distributed by",
+   "answer": "Warner Bros. Television Studios",
+   "entity": "Two and a Half Men",
+   "property": "P750"
+  },
+  {
+   "prompt": "Apocalypse Now was written by the screenwriter",
+   "answer": "Francis Ford Coppola",
+   "entity": "Apocalypse Now",
+   "property": "P58"
+  },
+  {
+   "prompt": "Wall Street was directed by",
+   "answer": "Oliver Stone",
+   "entity": "Wall Street",
+   "property": "P57"
+  },
+  {
+   "prompt": "Being John Malkovich was first released in the year",
+   "answer": "1999",
+   "entity": "Being John Malkovich",
+   "property": "P577"
+  },
+  {
+   "prompt": "Two and a Half Men was created by",
+   "answer": "Chuck Lorre",
+   "entity": "Two and a Half Men",
+   "property": "P170"
+  },
+  {
+   "prompt": "Emilio Estevez was born in",
+   "answer": "New York City",
+   "entity": "Emilio Estevez",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Wall Street was composed by",
+   "answer": "Stewart Copeland",
+   "entity": "Wall Street",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of The Big Bang Theory is",
+   "answer": "sitcom",
+   "entity": "The Big Bang Theory",
+   "property": "P136"
+  },
+  {
+   "prompt": "Platoon was first released in the year",
+   "answer": "1986",
+   "entity": "Platoon",
+   "property": "P577"
+  },
+  {
+   "prompt": "Denise Richards is married to",
+   "answer": "Aaron Phypers",
+   "entity": "Denise Richards",
+   "property": "P26"
+  },
+  {
+   "prompt": "Platoon was written by the screenwriter",
+   "answer": "Oliver Stone",
+   "entity": "Platoon",
+   "property": "P58"
+  },
+  {
+   "prompt": "Being John Malkovich is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Being John Malkovich",
+   "property": "P750"
+  },
+  {
+   "prompt": "Bree Olson was born in",
+   "answer": "Houston",
+   "entity": "Bree Olson",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Apocalypse Now was composed by",
+   "answer": "Carmine Coppola",
+   "entity": "Apocalypse Now",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bree Olson is in the industry of",
+   "answer": "pornography industry",
+   "entity": "Bree Olson",
+   "property": "P452"
+  },
+  {
+   "prompt": "Emilio Estevez was educated at",
+   "answer": "Santa Monica High School",
+   "entity": "Emilio Estevez",
+   "property": "P69"
+  },
+  {
+   "prompt": "Two and a Half Men was originally broadcast on",
+   "answer": "CBS",
+   "entity": "Two and a Half Men",
+   "property": "P449"
+  },
+  {
+   "prompt": "The Big Bang Theory was created by",
+   "answer": "Chuck Lorre",
+   "entity": "The Big Bang Theory",
+   "property": "P170"
+  },
+  {
+   "prompt": "Martin Sheen was educated at",
+   "answer": "Chaminade High School",
+   "entity": "Martin Sheen",
+   "property": "P69"
+  }
+ ],
+ "aliases": [
+  "Carlos Estévez",
+  "Carlos Irwin Estevez",
+  "Carlos Estevez"
+ ]
+}

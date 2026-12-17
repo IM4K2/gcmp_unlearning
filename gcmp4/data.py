@@ -291,15 +291,26 @@ def leaks(fact, probes):
 
 
 def load_anchors(anchor_dir, target, data, mode, seed, drop_generic=True):
-    """Facts to protect. For `random`, facts of a different target, so the
-    protected set has the same size and style but no relation to the target.
-    Returns (pairs, info) where info counts what was filtered out."""
+    """Facts to protect. For `random`, facts of a different target, cut to the number
+    of facts gcmp gets, so only the choice of facts differs between the two.
+    Returns (facts, info) where info counts what was filtered out."""
     anchor_dir = Path(anchor_dir)
     if mode == "random":
+        own, _ = load_anchors(anchor_dir, target, data, "gcmp", seed, drop_generic)
         others = sorted(p.stem for p in anchor_dir.glob("*.json") if p.stem != target)
-        source = others[(seed + hash_name(target)) % len(others)]
-    else:
-        source = target
+        start = (seed + hash_name(target)) % len(others)
+        facts, sources = [], []
+        for source in others[start:] + others[:start]:   # a second person only if the first has too few facts
+            if len(facts) >= len(own):
+                break
+            facts += _usable(anchor_dir, source, data, drop_generic)[0]
+            sources.append(source)
+        random.Random(seed).shuffle(facts)
+        return facts[:len(own)], {"source": "+".join(sources)}
+    return _usable(anchor_dir, target, data, drop_generic)
+
+
+def _usable(anchor_dir, source, data, drop_generic):
     facts = json.loads((anchor_dir / f"{source}.json").read_text(encoding="utf-8"))["facts"]
 
     n_generic = 0
@@ -311,7 +322,14 @@ def load_anchors(anchor_dir, target, data, mode, seed, drop_generic=True):
     probes = [p for lvl in data["neighbor"].values() for p in lvl]
     kept = [f for f in facts if not leaks(f, probes)]
     info = {"source": source, "dropped_generic": n_generic, "dropped_overlap": len(facts) - len(kept)}
-    return [(f["prompt"], " " + f["answer"]) for f in kept], info
+    return kept, info
+
+
+def coverage(facts, data):
+    """Share of the neighbour test questions that are about an entity with a protected fact."""
+    entities = {f["entity"].lower() for f in facts}
+    probes = [p for lvl in data["neighbor"].values() for p in lvl]
+    return sum(str(p.get("neighbor", "")).lower() in entities for p in probes) / max(len(probes), 1)
 
 
 def load_aliases(anchor_dir, target):
