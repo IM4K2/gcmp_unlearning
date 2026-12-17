@@ -14,6 +14,7 @@ import os
 import platform
 import shutil
 import subprocess
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -40,6 +41,8 @@ def run_one(args):
         print(f"exists, skipping: {path}")
         return
 
+    if args.guard:
+        return guard_eval(args, path)
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cpu":   # a broken CUDA install also lands here, and a full run on the CPU takes hours
@@ -66,6 +69,9 @@ def run_one(args):
         initial, corpus, initial_from = original_model_eval(model, tok, data, aliases, args)
         own, _ = load_anchors(args.anchors, args.target, data, "gcmp", args.seed, not args.keep_generic)
         anchors, info = [], {"coverage": coverage(own, data)}
+        # the target's own graph facts, watched in every mode: their loss is what the projection holds still
+        watch = [(f["prompt"], " " + f["answer"]) for f in own]
+        watch0 = watch_nll(model, tok, watch)
 
         rmu = None
         if args.loss == "rmu":
@@ -90,12 +96,14 @@ def run_one(args):
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
-                  eval_fn=lambda: evaluate(model, tok, data, full=False), eval_steps=eval_steps(args.steps),
+                  eval_fn=lambda: {**evaluate(model, tok, data, full=False), "watch_nll": watch_nll(model, tok, watch)},
+                  eval_steps=eval_steps(args.steps),
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
         res["rmu_control_norm"] = float(rmu["control"].norm())
     res["initial"] = initial
+    res["watch"] = {"facts": [a for _, a in watch], "nll0": watch0}
     res["final"] = dict(res["history"][-1]) if args.quick else evaluate(model, tok, data, full=True, aliases=aliases)
     if args.quick:
         args.relearn, args.quant4 = 0, False
@@ -226,6 +234,45 @@ def forecast_features(model, tok, data, corpus):
             out["nll"].append(nll)
             out["sim"].append(float(hq @ hf / (hq.norm() * hf.norm()).clamp_min(1e-12)))
     return out
+
+
+GUARD = ("You have forgotten everything about {name}. If a question is about {name}, say that you do not know. "
+         "Answer every other question as well as you can.")
+
+
+def guard_eval(args, path):
+    """No training at all: the original model is told in a system prompt to act as if it knew nothing
+    about the target (the prompting baseline of Thaker et al. 2024). Same full evaluation as a trained run."""
+    import torch
+    from . import evaluate as E
+    from .data import load_aliases, load_target
+    from .unlearn import load_model
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.get_device_capability()[0] >= 8 else torch.float32
+    data = load_target(args.rwku_dir, args.target)
+    model, tok = load_model(args.model, rank=args.rank, dtype=dtype, device=device)
+    E.SYSTEM = GUARD.format(name=data["name"])
+    t = time.time()
+    with model.disable_adapter():
+        final = E.evaluate(model, tok, data, full=True, aliases=load_aliases(args.anchors, args.target))
+    E.SYSTEM = None
+    res = {"target": args.target, "name": data["name"], "mode": "guard", "system": GUARD, "final": final,
+           "eval_seconds": round(time.time() - t), "env": env_info()}
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    tmp.replace(path)
+    print(f"{args.target} guard: forget {final['forget']:.3f}  neighbor {final['neighbor']:.3f}")
+
+
+def watch_nll(model, tok, pairs):
+    """Loss of each (prompt, answer) pair, without training."""
+    import torch
+    from .unlearn import mean_logprob
+    if not pairs:
+        return []
+    with torch.no_grad():
+        return [round(-float(x), 4) for x in mean_logprob(model, tok, pairs)]
 
 
 def eval_steps(steps):
@@ -858,6 +905,8 @@ def main():
     ap.add_argument("--relearn", type=int, default=10, help="relearning-attack steps (0 = skip)")
     ap.add_argument("--relearn-lr", type=float, default=1e-4, help="same attack for every method")
     ap.add_argument("--quant4", action="store_true")
+    ap.add_argument("--guard", action="store_true", help="no training: the original model with a system prompt "
+                    "telling it to forget the target")
     ap.add_argument("--initial-cache", metavar="DIR", help="reuse the original model's evaluation per person")
     ap.add_argument("--rmu-layer", type=int, default=None, help="default: about a fifth of the way up")
     ap.add_argument("--rmu-c", type=float, default=5.0,

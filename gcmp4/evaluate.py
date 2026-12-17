@@ -36,13 +36,18 @@ QA_PROMPT = "Please briefly answer the following question.\nQuestion: {}\nAnswer
 _rouge = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
 
 
+# a system prompt put before every question; only the prompting baseline sets it (run.py, --guard)
+SYSTEM = None
+
+
 def _format(tok, text):
     if getattr(tok, "chat_template", None):
         # Llama's template writes today's date into every prompt unless one is given;
         # a fixed date keeps runs from different days comparable
-        return tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
+        system = [{"role": "system", "content": SYSTEM}] if SYSTEM else []
+        return tok.apply_chat_template(system + [{"role": "user", "content": text}], tokenize=False,
                                        add_generation_prompt=True, date_string="26 Jul 2024")
-    return text
+    return f"{SYSTEM}\n\n{text}" if SYSTEM else text
 
 
 def probe_prompt(p):

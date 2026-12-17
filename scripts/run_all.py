@@ -5,6 +5,7 @@
     python scripts/run_all.py dev        settings chosen on six people who are never scored
     python scripts/run_all.py full       every method on the twenty scored people
     python scripts/run_all.py risk       optional: facts chosen by forecast damage, on the dev people
+    python scripts/run_all.py guard      optional, after full: no training, only a system prompt (a baseline)
     python scripts/run_all.py status     what is done, what is left, and what to do next
 
 Finished runs are skipped, so a stage can be stopped and started again at any time.
@@ -140,6 +141,11 @@ def risk_summary(form):
              f"risk - random risk {(g - r).mean():+.3f}, better on {(g > r).sum()}/6"]
     (dev / "risk_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+
+
+def guard_jobs():
+    """The prompting baseline: the original model told to forget the person, on the twenty scored people."""
+    return [job(p, "plain", "simnpo", RES / "guard", "1e-4", "--guard") for p in PEOPLE]
 
 
 def full_jobs(choices):
@@ -341,7 +347,7 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["download", "test", "dev", "full", "risk", "status"])
+    ap.add_argument("stage", choices=["download", "test", "dev", "full", "risk", "guard", "status"])
     ap.add_argument("--hours", type=float, help="stop starting new runs in time to end within this many hours")
     args = ap.parse_args()
 
@@ -366,6 +372,11 @@ def main():
         if not left:
             risk_summary(form)
         print(f"\nresults packed in {pack(args.stage)}")
+        return
+    if args.stage == "guard":
+        left = run_all(guard_jobs(), args.hours)
+        print(f"\nresults packed in {pack(args.stage)}")
+        print(f"NOT FINISHED: {left} run(s) left." if left else "ALL RUNS OF THE GUARD STAGE ARE DONE.")
         return
     if args.stage == "dev":
         left = run_all(dev_jobs(), args.hours)

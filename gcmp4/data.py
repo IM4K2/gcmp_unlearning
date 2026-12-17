@@ -12,6 +12,7 @@ on a machine with internet access:
 
 import argparse
 import json
+import re
 import random
 import time
 from pathlib import Path
@@ -325,11 +326,22 @@ def _usable(anchor_dir, source, data, drop_generic):
     return kept, info
 
 
+def entity_key(name):
+    """RWKU names a neighbour the way Wikipedia titles it, "Starship Troopers (film)"; Wikidata
+    calls it "Starship Troopers". The key drops the bracket at the end and the case."""
+    return re.sub(r"\s*\([^()]*\)\s*$", "", str(name)).strip().lower()
+
+
+def covered(probe, facts):
+    """Whether a neighbour test question is about an entity with a protected fact."""
+    return entity_key(probe.get("neighbor", "")) in {entity_key(f["entity"]) for f in facts}
+
+
 def coverage(facts, data):
     """Share of the neighbour test questions that are about an entity with a protected fact."""
-    entities = {f["entity"].lower() for f in facts}
+    keys = {entity_key(f["entity"]) for f in facts}
     probes = [p for lvl in data["neighbor"].values() for p in lvl]
-    return sum(str(p.get("neighbor", "")).lower() in entities for p in probes) / max(len(probes), 1)
+    return sum(entity_key(p.get("neighbor", "")) in keys for p in probes) / max(len(probes), 1)
 
 
 def load_aliases(anchor_dir, target):
