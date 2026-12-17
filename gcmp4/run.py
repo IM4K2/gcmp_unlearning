@@ -111,7 +111,7 @@ def run_one(args):
                   anchor_weight=args.anchor_weight, seed=args.seed,
                   eval_fn=lambda: {**evaluate(model, tok, data, full=False), "watch_nll": watch_nll(model, tok, watch)},
                   eval_steps=until_steps(args.steps) if args.stop_at else eval_steps(args.steps), stop_at=args.stop_at,
-                  match=(args.mode, shares) if shares is not None else None,
+                  match=(args.mode, shares) if shares is not None else None, project_grad=args.project_grad,
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
@@ -1066,6 +1066,8 @@ def main():
     ap.add_argument("--steps", type=int, default=None, help="default 40 (rmu: 150)")
     ap.add_argument("--stop-at", type=float, default=None,
                     help="stop at the first evaluation where the forget score is at most this share of its start")
+    ap.add_argument("--project-grad", action="store_true",
+                    help="projected modes: also project the gradient before Adam (the strong projection, amendment 9i)")
     ap.add_argument("--match-from", help="modes shrink and jitter: the same person's gcmp result, for its step cuts")
     ap.add_argument("--lr", type=float, default=None, help="default 1e-4 (rmu: 1e-3)")
     ap.add_argument("--batch-size", type=int, default=4)

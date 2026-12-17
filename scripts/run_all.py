@@ -225,8 +225,12 @@ def extra_jobs(stage):
         return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s,
                                                       methods=WITH_JITTER)]
     if stage == "forgotten":
-        return core_jobs(PEOPLE, RES / "forgotten", c, "--steps", "150", "--stop-at", "0.1", "--dtype", "fp32",
-                         methods=FORGOTTEN)
+        until = ("--steps", "150", "--stop-at", "0.1", "--dtype", "fp32")
+        # amendment 9i: the strong projection (gradient projected before Adam too), gcmp and random; plain is the
+        # forgotten folder's own (the flag does not touch unprojected runs)
+        return (core_jobs(PEOPLE, RES / "forgotten", c, *until, methods=FORGOTTEN)
+                + core_jobs(PEOPLE, RES / "forgotten_strong", c, *until, "--project-grad",
+                            methods=[("gcmp", "simnpo"), ("random", "simnpo")]))
     own = big_choices(stage)
     return core_jobs(PEOPLE, RES / stage / "full", own, *TUNED[stage][0], model=tuned_model(stage)) if own else []
 

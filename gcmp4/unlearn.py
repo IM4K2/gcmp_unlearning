@@ -163,6 +163,19 @@ def anchor_basis(model, tok, anchors, params, rel_tol=1e-4):
     return U
 
 
+def _project_grad(params, U):
+    """Takes the part along U out of the gradient, in place, before the optimiser step."""
+    with torch.no_grad():
+        g = _flat_grad(params).to(U.dtype)
+        g = g - U @ (U.T @ g)
+        i = 0
+        for p in params:
+            n = p.numel()
+            if p.grad is not None:
+                p.grad.copy_(g[i:i + n].view_as(p).to(p.grad.dtype))
+            i += n
+
+
 def _project_step(params, before, U):
     """Takes the part along U out of the step just made. Returns the length of the removed part."""
     after = torch.cat([p.detach().reshape(-1) for p in params])
@@ -211,10 +224,12 @@ def _match_step(params, before, kind, c, noise):
 
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
             beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
-            eval_fn=None, eval_steps=(), initial=None, rmu=None, stop_at=None, match=None):
+            eval_fn=None, eval_steps=(), initial=None, rmu=None, stop_at=None, match=None, project_grad=False):
     """`eval_steps`: the steps after which eval_fn is called.
     `rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float).
     `stop_at`: stop after the first evaluation where the forget score is at most this share of its start.
+    `project_grad`: also take the part along U out of the gradient before Adam sees it (a stronger projection,
+    as in gradient-projection methods; the step is still projected after), so Adam's moments never hold it.
     `match`: (kind, shares), the share c_t of each step that the same person's gcmp run cut off, step by step
     (the last one after its end). kind "shrink": every step shortened to sqrt(1 - c_t^2) of its length, same
     direction. kind "jitter": the component of length c_t |s| along a random direction in the plane of the step
@@ -261,6 +276,8 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
 
         opt.zero_grad(set_to_none=True)
         value.backward()
+        if projected and project_grad and U is not None:
+            _project_grad(params, U)
         before = torch.cat([p.detach().reshape(-1) for p in params])
         opt.step()
         proposed = float((flat() - before.float()).norm())
