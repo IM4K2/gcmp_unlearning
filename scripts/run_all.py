@@ -74,11 +74,11 @@ CHOSEN = {"form": "raw", "weight": "0.3", "lr": {"simnpo": "5e-5", "npo": "2e-4"
 # and a larger LoRA
 CORE = METHODS[:5]
 # with the closest-in-meaning control (amendment 9c), where it is compared on the same GPU and seeds,
-# and (seeds) the step-length control, which reads the same person's gcmp run, so it comes after it
+# and (seeds) the matched random-removal control, which reads the same person's gcmp run, so it comes after it
 CORE_SIMILAR = CORE + [("similar", "simnpo")]
-WITH_SHRINK = CORE_SIMILAR + [("shrink", "simnpo")]
+WITH_JITTER = CORE_SIMILAR + [("jitter", "simnpo")]
 # amendment 9e: every run trains until 90% is forgotten (at most 150 steps), so all methods meet the same levels
-FORGOTTEN = [("plain", "simnpo"), ("random", "simnpo"), ("generic", "simnpo"), ("gcmp", "simnpo"), ("shrink", "simnpo")]
+FORGOTTEN = [("plain", "simnpo"), ("random", "simnpo"), ("generic", "simnpo"), ("gcmp", "simnpo"), ("jitter", "simnpo")]
 ELUDE = Path(os.environ.get("GCMP_ELUDE", CACHE / "elude"))
 BIG = {"qwen7b": "Qwen/Qwen2.5-7B-Instruct", "llama8b": "meta-llama/Llama-3.1-8B-Instruct"}
 EXTRA = ["forgotten", "elude-oracle", "qwen7b", "seeds", "llama8b", "elude", "rank64"]
@@ -204,8 +204,8 @@ def core_jobs(people, out, choices, *extra, methods=CORE, **kw):
     for p in people:
         for m, loss in methods:
             args = ["--anchor-form", choices["form"], "--anchor-weight", choices["weight"], *extra]
-            if m == "shrink":   # its step length comes from the same person's gcmp run in this folder
-                args += ["--shrink-from", str(result_file(job(p, "gcmp", loss, out, "", seed=kw.get("seed", 0))))]
+            if m in ("shrink", "jitter"):   # step by step, what the same person's gcmp run in this folder cut off
+                args += ["--match-from", str(result_file(job(p, "gcmp", loss, out, "", seed=kw.get("seed", 0))))]
             jobs.append(job(p, m, loss, out, choices["lr"][loss], *args, **kw))
     return jobs
 
@@ -223,7 +223,7 @@ def extra_jobs(stage):
                          anchors="anchors/elude_oracle")
     if stage == "seeds":
         return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s,
-                                                      methods=WITH_SHRINK)]
+                                                      methods=WITH_JITTER)]
     if stage == "forgotten":
         return core_jobs(PEOPLE, RES / "forgotten", c, "--steps", "150", "--stop-at", "0.1", "--dtype", "fp32",
                          methods=FORGOTTEN)

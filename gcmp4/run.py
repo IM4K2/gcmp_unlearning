@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODES = ["plain", "random", "generic", "kgloss", "gcmp", "similar", "shrink"]
+MODES = ["plain", "random", "generic", "kgloss", "gcmp", "similar", "shrink", "jitter"]
 LOSSES = ["simnpo", "npo", "ga", "rmu"]
 
 
@@ -98,27 +98,28 @@ def run_one(args):
             rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
                    "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
     # LoRA's B is still zero: the model is still the original one, and these are the gradients the first step sees
-    if args.mode not in ("plain", "shrink"):
+    if args.mode not in ("plain", "shrink", "jitter"):
         anchors, more = protected_items(model, tok, data, args, corpus)
         info.update(more)
     forecast = None
     if not args.quick and args.mode == "plain" and args.loss == "simnpo":
         forecast = forecast_features(model, tok, data, corpus, step0_bases(model, tok, data, args, own),
                                      far_probes(args)[1])
-    scale = shrink_factor(args.shrink_from) if args.mode == "shrink" else 1.0
+    shares = step_shares(args.match_from) if args.mode in ("shrink", "jitter") else None
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
                   eval_fn=lambda: {**evaluate(model, tok, data, full=False), "watch_nll": watch_nll(model, tok, watch)},
                   eval_steps=eval_steps(args.steps), stop_at=args.stop_at,
-                  step_scale=scale,
+                  match=(args.mode, shares) if shares is not None else None,
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
         res["rmu_control_norm"] = float(rmu["control"].norm())
     res["initial"] = initial
-    if args.mode == "shrink":
-        res["step_scale"] = scale
+    if shares is not None:
+        res["matched_shares"] = {"from": str(args.match_from), "mean": float(np.mean(shares)) if shares else 0.0,
+                                 "kept_length": float(np.mean([(1 - c * c) ** 0.5 for c in shares])) if shares else 1.0}
     res["watch"] = {"facts": [a for _, a in watch], "nll0": watch0}
     res["final"] = dict(res["history"][-1]) if args.quick else evaluate(model, tok, data, full=True, aliases=aliases)
     if args.quick:
@@ -221,18 +222,16 @@ def far_neighbours(model, tok, args, n=3):
     return {"people": picked, "after": probe_score(model, tok, probes), "before": probe_score_base(model, tok, probes)}
 
 
-def shrink_factor(path):
-    """For mode `shrink`: the share of its proposed step length that gcmp kept, averaged over the steps of
-    the same person's gcmp run (the projection takes an orthogonal part off, so kept = sqrt(1 - cut^2))."""
+def step_shares(path):
+    """For modes shrink and jitter: the share of each step (cut / proposed length) that the same person's gcmp run
+    took off, step by step. A step with no length counts as 0; a broken value stops the run."""
     if not path or not Path(path).exists():
-        raise SystemExit(f"--mode shrink needs --shrink-from <the same person's gcmp result>, not found: {path}")
+        raise SystemExit(f"--mode shrink/jitter needs --match-from <the same person's gcmp result>, not found: {path}")
     moves = json.loads(Path(path).read_text(encoding="utf-8"))["moves"]
-    kept = [np.sqrt(max(0.0, 1 - (cut / prop) ** 2)) for prop, cut, _ in moves if prop > 0]
-    # a gcmp run that took no real step (or a broken file) gives no factor: then steps stay as they are
-    factor = float(np.mean(kept)) if kept else 1.0
-    if not 0.0 < factor <= 1.0:
-        raise SystemExit(f"step factor {factor} from {path} is not between 0 and 1")
-    return factor
+    shares = [cut / prop if prop > 0 else 0.0 for prop, cut, _ in moves]
+    if any(not 0.0 <= c <= 1.0 + 1e-6 for c in shares):
+        raise SystemExit(f"a cut share outside [0, 1] in {path}")
+    return shares
 
 
 def mean_states(model, tok, texts, batch=16):
@@ -364,13 +363,18 @@ def forecast_features(model, tok, data, corpus, bases=None, far=()):
         for b, v in inside(grad([(_format(tok, probe_prompt(p)), p["answer"])])[0]).items():
             far_in[b].append(v)
     out["far_in"] = {b: float(np.mean(v)) if v else None for b, v in far_in.items()}
-    # how much the protected spaces themselves overlap: mean squared cosine of their principal angles,
-    # ||Ua' Ub||^2 / min(ka, kb), 1 = the same space, 0 = orthogonal (two random spaces of this size in the
-    # LoRA space would give about k / d, practically 0)
+    # how much the protected spaces themselves overlap, from the cosines of their principal angles (singular values
+    # of Ua'Ub): contain = sum cos^2 / min(ka, kb) (1 = the smaller space lies in the larger), sym = sum cos^2 /
+    # sqrt(ka kb), top = the largest cos^2 (one shared direction). Two random spaces of this size give about
+    # max(ka, kb) / d for contain, practically 0; the fair yardstick is the overlap with a third space (generic).
+    def overlap(ua, ub):
+        c2 = torch.linalg.svdvals(ua.T.float() @ ub.float()) ** 2
+        ka, kb = ua.shape[1], ub.shape[1]
+        return {"contain": round(float(c2.sum()) / max(1, min(ka, kb)), 5),
+                "sym": round(float(c2.sum()) / max(1.0, (ka * kb) ** 0.5), 5), "top": round(float(c2.max()), 5)}
     names = sorted(bases)
-    out["overlap"] = {f"{a}|{b}": round(float((bases[a].T.float() @ bases[b].float()).norm() ** 2
-                                              / max(1, min(bases[a].shape[1], bases[b].shape[1]))), 5)
-                      for i, a in enumerate(names) for b in names[i + 1:]}
+    out["overlap"] = {f"{a}|{b}": overlap(bases[a], bases[b])
+                      for i, a in enumerate(names) for b in names[i + 1:] if bases[a].shape[1] and bases[b].shape[1]}
     for level in (1, 2):
         for p in data["neighbor"][level]:
             prompt = _format(tok, probe_prompt(p))
@@ -1056,7 +1060,7 @@ def main():
     ap.add_argument("--steps", type=int, default=None, help="default 40 (rmu: 150)")
     ap.add_argument("--stop-at", type=float, default=None,
                     help="stop at the first evaluation where the forget score is at most this share of its start")
-    ap.add_argument("--shrink-from", help="mode shrink: the same person's gcmp result, for its step length")
+    ap.add_argument("--match-from", help="modes shrink and jitter: the same person's gcmp result, for its step cuts")
     ap.add_argument("--lr", type=float, default=None, help="default 1e-4 (rmu: 1e-3)")
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--beta", type=float, default=None, help="default 2.5 for simnpo, 0.1 for npo")

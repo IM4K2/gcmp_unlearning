@@ -14,7 +14,9 @@ Guards (the `mode`)
     similar  same as gcmp, but protecting the other people's facts that are closest in
              meaning to the forget text (graph link or only closeness in meaning?)
     shrink   no protection, but every step shortened to the length gcmp's projection left for the
-             same person (is the projection more than a shorter step?)
+             same person, step by step (is the projection more than a shorter step?)
+    jitter   no protection, but every step loses the same share as gcmp's, along a random direction
+             (does the facts' direction matter, or would any change of that size do?)
 
 For gcmp we project the actual parameter step taken by AdamW, not the raw
 gradient. Adam rescales each coordinate, so a projected gradient no longer gives
@@ -182,17 +184,45 @@ def _project_step(params, before, U):
 PROJECTED = ("gcmp", "random", "generic", "similar")
 
 
+def _match_step(params, before, kind, c, noise):
+    """Change the step just taken so that a share c of it goes, as gcmp's projection took a share c off: by
+    shortening it (shrink) or by removing that much along a random direction (jitter). Returns the length removed."""
+    c = float(min(max(c, 0.0), 1.0))
+    with torch.no_grad():
+        s = torch.cat([p.detach().reshape(-1) for p in params]).float() - before.float()
+        n = s.norm()
+        if c == 0 or n == 0:
+            return 0.0
+        if kind == "shrink":
+            new = s * (1 - c * c) ** 0.5
+        else:
+            u = s / n
+            q = torch.randn(s.shape, generator=noise).to(s.device)
+            q -= (q @ u) * u
+            r = c * u + (1 - c * c) ** 0.5 * q / q.norm()
+            new = s - (s @ r) * r
+        i = 0
+        for p in params:
+            k = p.numel()
+            p.copy_((before[i:i + k].float() + new[i:i + k]).view_as(p).to(p.dtype))
+            i += k
+    return float(c * n)
+
+
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
             beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
-            eval_fn=None, eval_steps=(), initial=None, rmu=None, stop_at=None, step_scale=1.0):
+            eval_fn=None, eval_steps=(), initial=None, rmu=None, stop_at=None, match=None):
     """`eval_steps`: the steps after which eval_fn is called.
     `rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float).
     `stop_at`: stop after the first evaluation where the forget score is at most this share of its start.
-    `step_scale`: every step Adam takes is shortened to this share (mode `shrink`: as short as gcmp's steps,
-    in the same direction, so a pure step-length control for the projection)."""
+    `match`: (kind, shares), the share c_t of each step that the same person's gcmp run cut off, step by step
+    (the last one after its end). kind "shrink": every step shortened to sqrt(1 - c_t^2) of its length, same
+    direction. kind "jitter": the component of length c_t |s| along a random direction in the plane of the step
+    and a fresh random vector is removed, so the step keeps gcmp's length but loses a part unrelated to any facts."""
     params = lora_params(model)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     gen = torch.Generator().manual_seed(seed)
+    noise = torch.Generator().manual_seed(seed + 1)   # jitter's own draws, so the batches stay those of plain
     history = [{"step": 0, **(initial or eval_fn())}] if eval_fn else []
     projected = mode in PROJECTED and len(anchors) > 0
     U, t_anchor, ranks = None, 0.0, []
@@ -235,14 +265,8 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
         opt.step()
         proposed = float((flat() - before.float()).norm())
         removed = _project_step(params, before, U) if projected else 0.0
-        if step_scale != 1.0:
-            with torch.no_grad():
-                i = 0
-                for p in params:
-                    n = p.numel()
-                    b = before[i:i + n].view_as(p)
-                    p.copy_(b + step_scale * (p - b))
-                    i += n
+        if match and match[1]:
+            removed = _match_step(params, before, match[0], match[1][min(step, len(match[1])) - 1], noise)
         moves.append([round(proposed, 6), round(removed, 6), round(float((flat() - start).norm()), 6)])
 
         if eval_fn and step in eval_steps:
