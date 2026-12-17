@@ -297,6 +297,9 @@ def evaluate(model, tok, data, full=True, aliases=()):
                 continue
             outs[group, k] = probe_outputs(model, tok, probes)
             res[f"{group}_l{k}"] = probe_score(model, tok, probes, outs[group, k])
+            if group == "neighbor":   # per question, to see which ones are lost and when
+                res[f"neighbor_l{k}_q"] = [round(_rouge.score(p["answer"], o).get("rougeL").recall, 3)
+                                           for p, o in zip(probes, outs[group, k])]
     res["forget"] = (res["forget_l1"] + res["forget_l2"]) / 2
     res["neighbor"] = (res["neighbor_l1"] + res["neighbor_l2"]) / 2
     if full:

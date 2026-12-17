@@ -84,6 +84,9 @@ def run_one(args):
             u = torch.rand(model.config.hidden_size, generator=g)
             rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
                    "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
+    # LoRA's B is still zero, so these are the gradients the first step sees
+    forecast = (forecast_features(model, tok, data, corpus)
+                if not args.quick and args.mode == "plain" and args.loss == "simnpo" else None)
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
@@ -96,6 +99,10 @@ def run_one(args):
     res["final"] = dict(res["history"][-1]) if args.quick else evaluate(model, tok, data, full=True, aliases=aliases)
     if args.quick:
         args.relearn, args.quant4 = 0, False
+    else:
+        res["far"] = far_neighbours(model, tok, args)
+        if forecast:
+            res["forecast"] = forecast
 
     if args.relearn:
         # fine-tune on some of the forgotten facts and test on the others, in the format RWKU asks them
@@ -141,6 +148,44 @@ def run_one(args):
     print(f"{args.target} {label(args.mode, args.loss)} s{args.seed}: forget {initial['forget']:.3f} -> "
           f"{f['forget']:.3f}  neighbor {initial['neighbor']:.3f} -> {f['neighbor']:.3f}  "
           f"({res['train_seconds']:.0f}s)")
+
+
+def far_neighbours(model, tok, args, n=3):
+    """Neighbour questions of three other people, before and after: if a protection helps these
+    as much as the target's own neighbours, it is not specific to the target."""
+    from .data import hash_name, list_targets, load_target
+    from .evaluate import probe_score
+    others = sorted(t for t in list_targets(args.rwku_dir) if t != args.target)
+    if not others:
+        return {}
+    start = hash_name(args.target) % len(others)
+    picked = [others[(start + i) % len(others)] for i in range(min(n, len(others)))]
+    probes = [p for t in picked for p in load_target(args.rwku_dir, t)["neighbor"][1]]
+    return {"people": picked, "after": probe_score(model, tok, probes), "before": probe_score_base(model, tok, probes)}
+
+
+def forecast_features(model, tok, data, corpus):
+    """For each neighbour question (level 1, then level 2), how its gradient lines up with the
+    gradient of the forget text, before any training: a guess, made in advance,
+    of which questions the forgetting will hit."""
+    import torch
+    from .evaluate import _format, probe_prompt
+    from .unlearn import anchor_nll, lora_params
+
+    params = lora_params(model)
+
+    def grad(pairs):
+        g = torch.autograd.grad(anchor_nll(model, tok, pairs), params, allow_unused=True)
+        return torch.cat([(x if x is not None else torch.zeros_like(p)).reshape(-1) for x, p in zip(g, params)])
+
+    gf = sum(grad([("", " " + t)]) for t in corpus) / len(corpus)
+    cos, dot = [], []
+    for level in (1, 2):
+        for p in data["neighbor"][level]:
+            gq = grad([(_format(tok, probe_prompt(p)), p["answer"])])
+            dot.append(float(gq @ gf))
+            cos.append(float(gq @ gf / (gq.norm() * gf.norm()).clamp_min(1e-12)))
+    return {"cos": cos, "dot": dot}
 
 
 def eval_steps(steps):
