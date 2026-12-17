@@ -1,6 +1,15 @@
 {
  "target": "Justin Bieber",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 57,
+  "dropped": {
+   "test question": 12,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 21
+  }
+ },
  "neighbours": [],
  "facts": [
   {

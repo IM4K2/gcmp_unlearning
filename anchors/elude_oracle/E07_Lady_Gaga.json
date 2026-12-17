@@ -1,6 +1,15 @@
 {
  "target": "Lady Gaga",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 71,
+  "dropped": {
+   "test question": 19,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 28
+  }
+ },
  "neighbours": [],
  "facts": [
   {

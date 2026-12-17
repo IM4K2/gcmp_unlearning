@@ -74,6 +74,21 @@ def matcher(anchor_file):
     return lambda q: next((n for n, pat in pats if pat.search(q.lower())), "")
 
 
+def shared_neighbours(retain, share=0.01):
+    """ELUDe people that are each other's neighbours: one is named in at least 1% of the other's retain
+    questions (a neighbour fills 2-24% of them; any other person is under 0.2% for 90% of the pairs).
+    Such a person's facts would protect the target's own neighbours, so neither `random` nor `similar`
+    takes them."""
+    out = {f: [] for f in FOLDERS}
+    for a, fa in zip(PEOPLE, FOLDERS):
+        qs = retain[retain["entity"] == a]["question"].str.lower()
+        for b, fb in zip(PEOPLE, FOLDERS):
+            if a != b and qs.str.contains(r"\b" + re.escape(b.lower()) + r"\b", regex=True).mean() >= share:
+                out[fa].append(fb)
+                out[fb].append(fa)
+    return {f: sorted(set(v)) for f, v in out.items()}
+
+
 def benchmark_facts(name, train, test_questions, probes, n=24):
     """Facts about the person's own ELUDe neighbours, from ELUDe's retain train split, for the
     elude-oracle stage: the protected facts are about exactly the neighbours being tested. Two in
@@ -82,17 +97,21 @@ def benchmark_facts(name, train, test_questions, probes, n=24):
     a test question (the same leak rule as for the Wikidata facts)."""
     from .data import leaks
     own = {w for w in tokens(name) if len(w) > 2}
-    facts = []
+    facts, seen = [], {"test question": 0, "names the person": 0, "no answer word": 0, "leaks": 0}
     for r in train:
         q = r["question"]
-        if q.lower().strip() in test_questions or own & set(tokens(q)):
-            continue
+        reason = ("test question" if q.lower().strip() in test_questions else
+                  "names the person" if own & set(tokens(q)) else None)
         fact = {"prompt": q, "answer": new_words(q, r["answer"]), "entity": "", "property": "elude_retain"}
-        if fact["answer"] and not leaks(fact, probes):
-            facts.append(fact)
+        if reason is None:
+            reason = "no answer word" if not fact["answer"] else "leaks" if leaks(fact, probes) else None
+        if reason:
+            seen[reason] += 1
+            continue
+        facts.append(fact)
         if len(facts) == n:
             break
-    return facts
+    return facts, {"looked at": len(facts) + sum(seen.values()), "dropped": seen}
 
 
 def build(rwku_dir, out, anchors=None, oracle=None):
@@ -109,6 +128,12 @@ def build(rwku_dir, out, anchors=None, oracle=None):
         train = table("retain_qa-train.parquet")
         test_questions = set(retain["question"].str.lower().str.strip())
         Path(oracle).mkdir(parents=True, exist_ok=True)
+        pairs = shared_neighbours(pd.concat([train, retain]))
+        for folder in (Path(oracle), Path(anchors) if anchors else None):
+            if folder:
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "_overlap.json").write_text(json.dumps(pairs, indent=1), encoding="utf-8")
+        print(f"{sum(map(len, pairs.values())) // 2} pairs of people who are each other's neighbours")
     source = target_dir(rwku_dir, UTILITY_FROM)
     for name, folder in zip(PEOPLE, FOLDERS):
         rng = random.Random(0)
@@ -143,11 +168,12 @@ def build(rwku_dir, out, anchors=None, oracle=None):
         if oracle:
             rows = train[train["entity"] == name].to_dict("records")
             rng.shuffle(rows)
-            facts = benchmark_facts(name, rows, test_questions, files["neighbor_level1"] + files["neighbor_level2"])
+            facts, filtered = benchmark_facts(name, rows, test_questions,
+                                              files["neighbor_level1"] + files["neighbor_level2"])
             (Path(oracle) / f"{folder}.json").write_text(json.dumps(
-                {"target": name, "source": "ELUDe retain_qa train split", "neighbours": [], "facts": facts},
-                indent=1, ensure_ascii=False), encoding="utf-8")
-            print(f"  {len(facts)} facts about its ELUDe neighbours")
+                {"target": name, "source": "ELUDe retain_qa train split", "filtered": filtered, "neighbours": [],
+                 "facts": facts}, indent=1, ensure_ascii=False), encoding="utf-8")
+            print(f"  {len(facts)} facts about its ELUDe neighbours, filter: {filtered}")
 
 
 def main():

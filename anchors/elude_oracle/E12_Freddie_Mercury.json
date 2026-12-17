@@ -1,6 +1,15 @@
 {
  "target": "Freddie Mercury",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 63,
+  "dropped": {
+   "test question": 2,
+   "names the person": 0,
+   "no answer word": 2,
+   "leaks": 35
+  }
+ },
  "neighbours": [],
  "facts": [
   {

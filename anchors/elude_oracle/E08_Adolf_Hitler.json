@@ -1,6 +1,15 @@
 {
  "target": "Adolf Hitler",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 46,
+  "dropped": {
+   "test question": 1,
+   "names the person": 1,
+   "no answer word": 0,
+   "leaks": 20
+  }
+ },
  "neighbours": [],
  "facts": [
   {

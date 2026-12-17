@@ -235,8 +235,8 @@ def similar_facts(model, tok, data, args, corpus, n):
     states on the original model). It asks whether what matters is the graph link or only closeness
     in meaning. The same leak filter as for every other fact set applies."""
     import torch
-    from .data import _usable
-    others = sorted(p.stem for p in Path(args.anchors).glob("*.json") if p.stem != args.target)
+    from .data import _usable, donors
+    others = donors(args.anchors, args.target)
     pool = [f for o in others for f in _usable(Path(args.anchors), o, data, not args.keep_generic)[0]]
     if not pool or n == 0:
         return [], {"source": "similar", "pool": len(pool)}

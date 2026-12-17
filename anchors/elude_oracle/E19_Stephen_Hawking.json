@@ -1,6 +1,15 @@
 {
  "target": "Stephen Hawking",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 48,
+  "dropped": {
+   "test question": 3,
+   "names the person": 3,
+   "no answer word": 1,
+   "leaks": 17
+  }
+ },
  "neighbours": [],
  "facts": [
   {

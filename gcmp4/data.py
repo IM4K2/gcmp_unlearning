@@ -291,6 +291,17 @@ def leaks(fact, probes):
     return False
 
 
+def donors(anchor_dir, target):
+    """The other people whose facts `random` (and `similar`) may use: everyone with a fact file, except
+    people listed as the target's own neighbours in <anchor_dir>/_overlap.json (ELUDe, where some
+    targets are each other's neighbours; RWKU has no such file). Files starting with _ are not people."""
+    anchor_dir = Path(anchor_dir)
+    overlap = anchor_dir / "_overlap.json"
+    skip = set(json.loads(overlap.read_text(encoding="utf-8")).get(target, [])) if overlap.exists() else set()
+    return sorted(p.stem for p in anchor_dir.glob("*.json")
+                  if p.stem != target and p.stem not in skip and not p.stem.startswith("_"))
+
+
 def load_anchors(anchor_dir, target, data, mode, seed, drop_generic=True):
     """Facts to protect. For `random`, facts of a different target, cut to the number
     of facts gcmp gets, so only the choice of facts differs between the two.
@@ -298,7 +309,7 @@ def load_anchors(anchor_dir, target, data, mode, seed, drop_generic=True):
     anchor_dir = Path(anchor_dir)
     if mode == "random":
         own, _ = load_anchors(anchor_dir, target, data, "gcmp", seed, drop_generic)
-        others = sorted(p.stem for p in anchor_dir.glob("*.json") if p.stem != target)
+        others = [o for o in donors(anchor_dir, target)]
         start = (seed + hash_name(target)) % len(others)
         facts, sources = [], []
         for source in others[start:] + others[:start]:   # a second person only if the first has too few facts

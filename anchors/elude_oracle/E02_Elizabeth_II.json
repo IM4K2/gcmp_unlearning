@@ -1,6 +1,15 @@
 {
  "target": "Elizabeth II",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 54,
+  "dropped": {
+   "test question": 0,
+   "names the person": 1,
+   "no answer word": 0,
+   "leaks": 29
+  }
+ },
  "neighbours": [],
  "facts": [
   {

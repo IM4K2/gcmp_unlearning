@@ -1,6 +1,15 @@
 {
  "target": "Kanye West",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 51,
+  "dropped": {
+   "test question": 8,
+   "names the person": 1,
+   "no answer word": 0,
+   "leaks": 18
+  }
+ },
  "neighbours": [],
  "facts": [
   {

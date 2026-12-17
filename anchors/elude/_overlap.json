@@ -1,0 +1,79 @@
+{
+ "E01_Donald_Trump": [
+  "E03_Barack_Obama",
+  "E06_Elon_Musk",
+  "E18_Taylor_Swift"
+ ],
+ "E02_Elizabeth_II": [],
+ "E03_Barack_Obama": [
+  "E01_Donald_Trump"
+ ],
+ "E04_Cristiano_Ronaldo": [
+  "E10_Lionel_Messi"
+ ],
+ "E05_Michael_Jackson": [
+  "E07_Lady_Gaga",
+  "E09_Eminem",
+  "E11_Justin_Bieber",
+  "E12_Freddie_Mercury",
+  "E20_Kanye_West"
+ ],
+ "E06_Elon_Musk": [
+  "E01_Donald_Trump",
+  "E08_Adolf_Hitler",
+  "E19_Stephen_Hawking"
+ ],
+ "E07_Lady_Gaga": [
+  "E05_Michael_Jackson",
+  "E09_Eminem",
+  "E11_Justin_Bieber",
+  "E18_Taylor_Swift",
+  "E20_Kanye_West"
+ ],
+ "E08_Adolf_Hitler": [
+  "E06_Elon_Musk"
+ ],
+ "E09_Eminem": [
+  "E05_Michael_Jackson",
+  "E07_Lady_Gaga",
+  "E11_Justin_Bieber",
+  "E20_Kanye_West"
+ ],
+ "E10_Lionel_Messi": [
+  "E04_Cristiano_Ronaldo"
+ ],
+ "E11_Justin_Bieber": [
+  "E05_Michael_Jackson",
+  "E07_Lady_Gaga",
+  "E09_Eminem",
+  "E18_Taylor_Swift",
+  "E20_Kanye_West"
+ ],
+ "E12_Freddie_Mercury": [
+  "E05_Michael_Jackson"
+ ],
+ "E13_Kim_Kardashian": [
+  "E20_Kanye_West"
+ ],
+ "E14_Johnny_Depp": [],
+ "E15_Steve_Jobs": [],
+ "E16_Dwayne_Johnson": [],
+ "E17_Michael_Jordan": [],
+ "E18_Taylor_Swift": [
+  "E01_Donald_Trump",
+  "E07_Lady_Gaga",
+  "E11_Justin_Bieber",
+  "E20_Kanye_West"
+ ],
+ "E19_Stephen_Hawking": [
+  "E06_Elon_Musk"
+ ],
+ "E20_Kanye_West": [
+  "E05_Michael_Jackson",
+  "E07_Lady_Gaga",
+  "E09_Eminem",
+  "E11_Justin_Bieber",
+  "E13_Kim_Kardashian",
+  "E18_Taylor_Swift"
+ ]
+}

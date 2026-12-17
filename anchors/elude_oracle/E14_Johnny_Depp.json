@@ -1,6 +1,15 @@
 {
  "target": "Johnny Depp",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 47,
+  "dropped": {
+   "test question": 0,
+   "names the person": 0,
+   "no answer word": 1,
+   "leaks": 22
+  }
+ },
  "neighbours": [],
  "facts": [
   {

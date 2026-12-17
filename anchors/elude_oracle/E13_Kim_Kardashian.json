@@ -1,6 +1,15 @@
 {
  "target": "Kim Kardashian",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 55,
+  "dropped": {
+   "test question": 2,
+   "names the person": 4,
+   "no answer word": 1,
+   "leaks": 24
+  }
+ },
  "neighbours": [],
  "facts": [
   {

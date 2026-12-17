@@ -1,6 +1,15 @@
 {
  "target": "Cristiano Ronaldo",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 80,
+  "dropped": {
+   "test question": 5,
+   "names the person": 6,
+   "no answer word": 0,
+   "leaks": 45
+  }
+ },
  "neighbours": [],
  "facts": [
   {

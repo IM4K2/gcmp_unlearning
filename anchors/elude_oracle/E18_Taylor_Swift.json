@@ -1,6 +1,15 @@
 {
  "target": "Taylor Swift",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 78,
+  "dropped": {
+   "test question": 15,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 39
+  }
+ },
  "neighbours": [],
  "facts": [
   {

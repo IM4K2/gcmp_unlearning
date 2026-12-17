@@ -1,6 +1,15 @@
 {
  "target": "Steve Jobs",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 83,
+  "dropped": {
+   "test question": 6,
+   "names the person": 11,
+   "no answer word": 1,
+   "leaks": 41
+  }
+ },
  "neighbours": [],
  "facts": [
   {

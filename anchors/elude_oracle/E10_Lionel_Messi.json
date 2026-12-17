@@ -1,6 +1,15 @@
 {
  "target": "Lionel Messi",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 51,
+  "dropped": {
+   "test question": 3,
+   "names the person": 0,
+   "no answer word": 1,
+   "leaks": 23
+  }
+ },
  "neighbours": [],
  "facts": [
   {

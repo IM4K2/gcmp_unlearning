@@ -1,6 +1,15 @@
 {
  "target": "Elon Musk",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 67,
+  "dropped": {
+   "test question": 7,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 36
+  }
+ },
  "neighbours": [],
  "facts": [
   {

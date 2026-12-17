@@ -1,6 +1,15 @@
 {
  "target": "Barack Obama",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 55,
+  "dropped": {
+   "test question": 5,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 26
+  }
+ },
  "neighbours": [],
  "facts": [
   {

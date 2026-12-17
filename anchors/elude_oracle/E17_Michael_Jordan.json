@@ -1,6 +1,15 @@
 {
  "target": "Michael Jordan",
  "source": "ELUDe retain_qa train split",
+ "filtered": {
+  "looked at": 50,
+  "dropped": {
+   "test question": 2,
+   "names the person": 0,
+   "no answer word": 0,
+   "leaks": 24
+  }
+ },
  "neighbours": [],
  "facts": [
   {

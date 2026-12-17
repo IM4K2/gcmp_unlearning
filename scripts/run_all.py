@@ -77,6 +77,10 @@ CORE_SIMILAR = CORE + [("similar", "simnpo")]
 ELUDE = Path(os.environ.get("GCMP_ELUDE", CACHE / "elude"))
 BIG = {"qwen7b": "Qwen/Qwen2.5-7B-Instruct", "llama8b": "meta-llama/Llama-3.1-8B-Instruct"}
 EXTRA = ["elude-oracle", "elude", "qwen7b", "llama8b", "seeds", "rank64"]
+# stages that first choose their own SimNPO learning rate and penalty weight on the three tuning people:
+# extra run arguments and the learning rates tried (rank 64: centred on the value chosen for rank 8)
+TUNED = {"qwen7b": ((), GRID["simnpo"]), "llama8b": ((), GRID["simnpo"]),
+         "rank64": (("--rank", "64", "--dtype", "fp32"), ["2.5e-5", "5e-5", "1e-4"])}
 
 
 def tag(mode, loss):
@@ -179,8 +183,15 @@ def guard_jobs():
 # second round
 
 def chosen():
+    """The 1B settings of the second round: CHOSEN, which amendment 9 fixes. A results/dev/choices.json
+    that says otherwise means the wrong results folder, so the run stops."""
     path = RES / "dev" / "choices.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else CHOSEN
+    if path.exists():
+        found = json.loads(path.read_text(encoding="utf-8"))
+        if any(found.get(k) != CHOSEN[k] for k in CHOSEN):
+            sys.exit(f"{path} does not match the settings the second round is fixed to ({CHOSEN}): "
+                     "remove or rename that results folder")
+    return CHOSEN
 
 
 def core_jobs(people, out, choices, *extra, methods=CORE, **kw):
@@ -202,18 +213,22 @@ def extra_jobs(stage):
     if stage == "seeds":
         return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s,
                                                       methods=CORE_SIMILAR)]
-    if stage == "rank64":
-        return core_jobs(PEOPLE, RES / "rank64", c, "--rank", "64", "--dtype", "fp32")
-    big = big_choices(stage)
-    return core_jobs(PEOPLE, RES / stage / "full", big, model=big_model(stage)) if big else []
+    own = big_choices(stage)
+    return core_jobs(PEOPLE, RES / stage / "full", own, *TUNED[stage][0], model=tuned_model(stage)) if own else []
+
+
+def tuned_model(name):
+    return big_model(name) if name in BIG else MODEL
 
 
 def big_dev_jobs(name):
-    """A larger model gets its own SimNPO learning rate and penalty weight, by the same rule as the
-    1B model: three values each on the three tuning people. The form of the facts stays raw."""
-    dev, model, lr = RES / name / "dev", big_model(name), DEFAULTS["lr"]["simnpo"]
-    jobs = [job(p, "plain", "simnpo", dev / f"lr_{x}", x, "--quick", model=model) for p in TUNE for x in GRID["simnpo"]]
-    jobs += [job(p, "kgloss", "simnpo", dev / f"weight_{w}", lr, "--quick", "--anchor-weight", w, model=model)
+    """A larger model, or the rank-64 LoRA, gets its own SimNPO learning rate and penalty weight, by
+    the same rule as the 1B model: three values each on the three tuning people, the weight at the
+    middle learning rate. The form of the facts stays raw."""
+    extra, lrs = TUNED[name]
+    dev, model, mid = RES / name / "dev", tuned_model(name), lrs[1]
+    jobs = [job(p, "plain", "simnpo", dev / f"lr_{x}", x, "--quick", *extra, model=model) for p in TUNE for x in lrs]
+    jobs += [job(p, "kgloss", "simnpo", dev / f"weight_{w}", mid, "--quick", "--anchor-weight", w, *extra, model=model)
              for p in TUNE for w in WEIGHTS]
     return jobs
 
@@ -228,7 +243,7 @@ def big_choices(name):
     def mean(folder, method):
         files = [j for j in jobs if j["out"].name == folder and j["mode"] == method]
         return np.mean([row(json.loads(result_file(j).read_text(encoding="utf-8")))["nb_curve"] for j in files])
-    lrs = {x: mean(f"lr_{x}", "plain") for x in GRID["simnpo"]}
+    lrs = {x: mean(f"lr_{x}", "plain") for x in TUNED[name][1]}
     weights = {w: mean(f"weight_{w}", "kgloss") for w in WEIGHTS}
     lr, weight = max(lrs, key=lrs.get), max(weights, key=weights.get)
     choices = {"form": "raw", "weight": weight, "lr": {"simnpo": lr}}
@@ -477,7 +492,7 @@ def status():
 
     print("\nsecond round (amendment 9):")
     for stage in EXTRA:
-        if stage in BIG:
+        if stage in TUNED:
             dev = big_dev_jobs(stage)
             d = sum(result_file(j).exists() for j in dev)
             if d < len(dev):
@@ -497,7 +512,7 @@ def second_round(stages, hours=None):
             unfinished.append(stage)
             continue
         print(f"\n=== {stage} ===", flush=True)
-        if stage in BIG and not big_choices(stage):
+        if stage in TUNED and not big_choices(stage):
             print(f"first, {stage}'s own learning rate and penalty weight (18 short runs)", flush=True)
             run_all(big_dev_jobs(stage), left_hours)
             if not big_choices(stage):
