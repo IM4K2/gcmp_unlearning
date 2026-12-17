@@ -464,7 +464,7 @@ def status():
     print(f"full: {m}/{len(full)} runs done")
     if choices:
         print(f"\nchosen on the dev people: {choices}")
-    step = ("run the dev stage" if n < len(dev) else
+    step = ("run the dev stage (this runs on Kaggle; on the cluster run the second round below)" if n < len(dev) else
             "read results/dev/summary.txt, then run the full stage" if m == 0 else
             "run the full stage again, it continues where it stopped" if m < len(full) else
             "everything is done: see results/full/summary.txt, tables.md and tradeoff.png")
