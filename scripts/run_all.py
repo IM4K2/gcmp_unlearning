@@ -8,8 +8,9 @@
     python scripts/run_all.py guard      optional, after full: no training, only a system prompt (a baseline)
     python scripts/run_all.py status     what is done, what is left, and what to do next
 
-Second round (amendment 9), the five SimNPO methods only, each stage on its own:
+Second round (amendments 9-9e), each stage on its own:
     python scripts/run_all.py download-extra  Qwen2.5-7B, Llama-3.1-8B and ELUDe into ./cache
+    python scripts/run_all.py forgotten  the twenty RWKU people, every run trained until 90% is forgotten
     python scripts/run_all.py elude-oracle  the twenty ELUDe people, Llama-3.2-1B, the 1B settings, protecting
                                          facts about exactly the neighbours ELUDe tests (from its train split)
     python scripts/run_all.py elude      the same people, protecting Wikidata facts as for RWKU
@@ -17,7 +18,7 @@ Second round (amendment 9), the five SimNPO methods only, each stage on its own:
     python scripts/run_all.py llama8b    Llama-3.1-8B-Instruct, the same way
     python scripts/run_all.py seeds      seeds 1 and 2 of the twenty RWKU people, Llama-3.2-1B
     python scripts/run_all.py rank64     the twenty RWKU people with a LoRA of rank 64 instead of 8
-    python scripts/run_all.py extra      all six above in this order
+    python scripts/run_all.py extra      all seven, most important first (see EXTRA)
 
 Finished runs are skipped, so a stage can be stopped and started again at any time.
 Every visible GPU works on its own person. --hours 11 stops in time for a session limit.
@@ -72,11 +73,15 @@ CHOSEN = {"form": "raw", "weight": "0.3", "lr": {"simnpo": "5e-5", "npo": "2e-4"
 # second round: GCMP and its four comparisons, on a second dataset, two larger models, more seeds
 # and a larger LoRA
 CORE = METHODS[:5]
-# with the closest-in-meaning control (amendment 9c), where it is compared on the same GPU and seeds
+# with the closest-in-meaning control (amendment 9c), where it is compared on the same GPU and seeds,
+# and (seeds) the step-length control, which reads the same person's gcmp run, so it comes after it
 CORE_SIMILAR = CORE + [("similar", "simnpo")]
+WITH_SHRINK = CORE_SIMILAR + [("shrink", "simnpo")]
+# amendment 9e: every run trains until 90% is forgotten (at most 150 steps), so all methods meet the same levels
+FORGOTTEN = [("plain", "simnpo"), ("random", "simnpo"), ("generic", "simnpo"), ("gcmp", "simnpo"), ("shrink", "simnpo")]
 ELUDE = Path(os.environ.get("GCMP_ELUDE", CACHE / "elude"))
 BIG = {"qwen7b": "Qwen/Qwen2.5-7B-Instruct", "llama8b": "meta-llama/Llama-3.1-8B-Instruct"}
-EXTRA = ["elude-oracle", "elude", "qwen7b", "llama8b", "seeds", "rank64"]
+EXTRA = ["forgotten", "elude-oracle", "qwen7b", "seeds", "llama8b", "elude", "rank64"]
 # stages that first choose their own SimNPO learning rate and penalty weight on the three tuning people:
 # extra run arguments and the learning rates tried (rank 64: centred on the value chosen for rank 8)
 TUNED = {"qwen7b": ((), GRID["simnpo"]), "llama8b": ((), GRID["simnpo"]),
@@ -195,8 +200,14 @@ def chosen():
 
 
 def core_jobs(people, out, choices, *extra, methods=CORE, **kw):
-    return [job(p, m, loss, out, choices["lr"][loss], "--anchor-form", choices["form"],
-                "--anchor-weight", choices["weight"], *extra, **kw) for p in people for m, loss in methods]
+    jobs = []
+    for p in people:
+        for m, loss in methods:
+            args = ["--anchor-form", choices["form"], "--anchor-weight", choices["weight"], *extra]
+            if m == "shrink":   # its step length comes from the same person's gcmp run in this folder
+                args += ["--shrink-from", str(result_file(job(p, "gcmp", loss, out, "", seed=kw.get("seed", 0))))]
+            jobs.append(job(p, m, loss, out, choices["lr"][loss], *args, **kw))
+    return jobs
 
 
 def extra_jobs(stage):
@@ -212,7 +223,10 @@ def extra_jobs(stage):
                          anchors="anchors/elude_oracle")
     if stage == "seeds":
         return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s,
-                                                      methods=CORE_SIMILAR)]
+                                                      methods=WITH_SHRINK)]
+    if stage == "forgotten":
+        return core_jobs(PEOPLE, RES / "forgotten", c, "--steps", "150", "--stop-at", "0.1", "--dtype", "fp32",
+                         methods=FORGOTTEN)
     own = big_choices(stage)
     return core_jobs(PEOPLE, RES / stage / "full", own, *TUNED[stage][0], model=tuned_model(stage)) if own else []
 

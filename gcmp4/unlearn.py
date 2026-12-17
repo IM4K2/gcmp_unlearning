@@ -13,6 +13,8 @@ Guards (the `mode`)
              corpus-free version of retain-subspace projection (NSRU, COP)
     similar  same as gcmp, but protecting the other people's facts that are closest in
              meaning to the forget text (graph link or only closeness in meaning?)
+    shrink   no protection, but every step shortened to the length gcmp's projection left for the
+             same person (is the projection more than a shorter step?)
 
 For gcmp we project the actual parameter step taken by AdamW, not the raw
 gradient. Adam rescales each coordinate, so a projected gradient no longer gives
@@ -182,9 +184,12 @@ PROJECTED = ("gcmp", "random", "generic", "similar")
 
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,
             beta=2.5, gamma=0.0, anchor_weight=1.0, refresh=5, seed=0,
-            eval_fn=None, eval_steps=(), initial=None, rmu=None):
+            eval_fn=None, eval_steps=(), initial=None, rmu=None, stop_at=None, step_scale=1.0):
     """`eval_steps`: the steps after which eval_fn is called.
-    `rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float)."""
+    `rmu` is only used with loss="rmu": dict(retain=texts, layer=int, control=vector, alpha=float).
+    `stop_at`: stop after the first evaluation where the forget score is at most this share of its start.
+    `step_scale`: every step Adam takes is shortened to this share (mode `shrink`: as short as gcmp's steps,
+    in the same direction, so a pure step-length control for the projection)."""
     params = lora_params(model)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     gen = torch.Generator().manual_seed(seed)
@@ -230,6 +235,14 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
         opt.step()
         proposed = float((flat() - before.float()).norm())
         removed = _project_step(params, before, U) if projected else 0.0
+        if step_scale != 1.0:
+            with torch.no_grad():
+                i = 0
+                for p in params:
+                    n = p.numel()
+                    b = before[i:i + n].view_as(p)
+                    p.copy_(b + step_scale * (p - b))
+                    i += n
         moves.append([round(proposed, 6), round(removed, 6), round(float((flat() - start).norm()), 6)])
 
         if eval_fn and step in eval_steps:
@@ -246,6 +259,8 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
             print(f"  step {step:3d}  loss {h['loss']:.3f}  forget {h['forget']:.3f}  neighbor {h['neighbor']:.3f}",
                   flush=True)
             model.train()
+            if stop_at is not None and h["forget"] <= stop_at * history[0]["forget"]:
+                break
     model.eval()
     if cuda:
         torch.cuda.synchronize()

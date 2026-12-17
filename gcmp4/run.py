@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODES = ["plain", "random", "generic", "kgloss", "gcmp", "similar"]
+MODES = ["plain", "random", "generic", "kgloss", "gcmp", "similar", "shrink"]
 LOSSES = ["simnpo", "npo", "ga", "rmu"]
 
 
@@ -98,23 +98,27 @@ def run_one(args):
             rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
                    "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
     # LoRA's B is still zero: the model is still the original one, and these are the gradients the first step sees
-    if args.mode != "plain":
+    if args.mode not in ("plain", "shrink"):
         anchors, more = protected_items(model, tok, data, args, corpus)
         info.update(more)
     forecast = None
     if not args.quick and args.mode == "plain" and args.loss == "simnpo":
         forecast = forecast_features(model, tok, data, corpus, step0_bases(model, tok, data, args, own),
                                      far_probes(args)[1])
+    scale = shrink_factor(args.shrink_from) if args.mode == "shrink" else 1.0
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
                   eval_fn=lambda: {**evaluate(model, tok, data, full=False), "watch_nll": watch_nll(model, tok, watch)},
-                  eval_steps=eval_steps(args.steps),
+                  eval_steps=eval_steps(args.steps), stop_at=args.stop_at,
+                  step_scale=scale,
                   initial=initial, rmu=rmu)
     if rmu:
         res["rmu_layer"] = rmu["layer"]
         res["rmu_control_norm"] = float(rmu["control"].norm())
     res["initial"] = initial
+    if args.mode == "shrink":
+        res["step_scale"] = scale
     res["watch"] = {"facts": [a for _, a in watch], "nll0": watch0}
     res["final"] = dict(res["history"][-1]) if args.quick else evaluate(model, tok, data, full=True, aliases=aliases)
     if args.quick:
@@ -215,6 +219,16 @@ def far_neighbours(model, tok, args, n=3):
     if not probes:
         return {}
     return {"people": picked, "after": probe_score(model, tok, probes), "before": probe_score_base(model, tok, probes)}
+
+
+def shrink_factor(path):
+    """For mode `shrink`: the share of its proposed step length that gcmp kept, averaged over the steps of
+    the same person's gcmp run (the projection takes an orthogonal part off, so kept = sqrt(1 - cut^2))."""
+    if not path or not Path(path).exists():
+        raise SystemExit(f"--mode shrink needs --shrink-from <the same person's gcmp result>, not found: {path}")
+    moves = json.loads(Path(path).read_text(encoding="utf-8"))["moves"]
+    kept = [np.sqrt(max(0.0, 1 - (cut / prop) ** 2)) for prop, cut, _ in moves if prop > 0]
+    return float(np.mean(kept))
 
 
 def mean_states(model, tok, texts, batch=16):
@@ -1028,6 +1042,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="results/v4")
     ap.add_argument("--steps", type=int, default=None, help="default 40 (rmu: 150)")
+    ap.add_argument("--stop-at", type=float, default=None,
+                    help="stop at the first evaluation where the forget score is at most this share of its start")
+    ap.add_argument("--shrink-from", help="mode shrink: the same person's gcmp result, for its step length")
     ap.add_argument("--lr", type=float, default=None, help="default 1e-4 (rmu: 1e-3)")
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--beta", type=float, default=None, help="default 2.5 for simnpo, 0.1 for npo")

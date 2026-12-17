@@ -28,17 +28,18 @@ You will start four "jobs" on the cluster, one after another:
 | **setup** | Installs the Python packages and downloads three models (1B, Qwen 7B, Llama 8B) and two question sets (RWKU, ELUDe) | 1-2 hours |
 | **test** | One very short run of the small model, to check that everything works | 10-30 min |
 | **test-extra** | One very short run of each new piece (ELUDe, Qwen 7B, Llama 8B, the bigger adapter) | about 1 hour |
-| **extra** | The second round, about 800 runs in six parts (below) | 3-5 days |
+| **extra** | The second round, about 900 runs in seven parts (below) | 4-6 days |
 
-The six parts of **extra**, in the order they run:
+The seven parts of **extra**, in the order they run (most important first):
 
 | Part | What | Runs |
 |---|---|---|
+| forgotten | the 1B model, every run trained until the person is 90% forgotten | 100 |
 | elude-oracle | the 1B model on a second question set (ELUDe, 20 other famous people) | 120 |
-| elude | the same, with the protected facts taken from Wikidata | 120 |
 | qwen7b | Qwen2.5-7B (a model from another company): 18 short tuning runs, then 20 people x 5 methods | 118 |
-| llama8b | Llama-3.1-8B, the same way | 118 |
-| seeds | the 1B model, the same 20 people again twice with different random starts | 240 |
+| seeds | the 1B model, the same 20 people again twice with different random starts | 280 |
+| llama8b | Llama-3.1-8B, tuned and run like qwen7b | 118 |
+| elude | the ELUDe people again, with the protected facts taken from Wikidata | 120 |
 | rank64 | the 1B model with an 8 times bigger adapter: 18 short tuning runs, then 100 | 118 |
 
 **Don't run the `dev` and `full` stages** described in older versions of this guide: Kaggle is doing them.
