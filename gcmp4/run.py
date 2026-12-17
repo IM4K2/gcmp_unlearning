@@ -91,8 +91,10 @@ def run_one(args):
     if args.mode != "plain":
         anchors, more = protected_items(model, tok, data, args, corpus)
         info.update(more)
-    forecast = (forecast_features(model, tok, data, corpus)
-                if not args.quick and args.mode == "plain" and args.loss == "simnpo" else None)
+    forecast = None
+    if not args.quick and args.mode == "plain" and args.loss == "simnpo":
+        forecast = forecast_features(model, tok, data, corpus, step0_bases(model, tok, data, args, own),
+                                     far_probes(args)[1])
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
@@ -183,26 +185,49 @@ def at_risk(model, tok, facts, corpus, n):
     return [dict(facts[i], risk=risk[i]) for i in order]
 
 
+def far_probes(args, n=3):
+    """Level-1 neighbour questions of three other people, fixed by the target's name."""
+    from .data import hash_name, list_targets, load_target
+    others = sorted(t for t in list_targets(args.rwku_dir) if t != args.target)
+    if not others:
+        return [], []
+    start = hash_name(args.target) % len(others)
+    picked = [others[(start + i) % len(others)] for i in range(min(n, len(others)))]
+    return picked, [p for t in picked for p in load_target(args.rwku_dir, t)["neighbor"][1]]
+
+
 def far_neighbours(model, tok, args, n=3):
     """Neighbour questions of three other people, before and after: if a protection helps these
     as much as the target's own neighbours, it is not specific to the target."""
-    from .data import hash_name, list_targets, load_target
     from .evaluate import probe_score
-    others = sorted(t for t in list_targets(args.rwku_dir) if t != args.target)
-    if not others:
+    picked, probes = far_probes(args, n)
+    if not probes:
         return {}
-    start = hash_name(args.target) % len(others)
-    picked = [others[(start + i) % len(others)] for i in range(min(n, len(others)))]
-    probes = [p for t in picked for p in load_target(args.rwku_dir, t)["neighbor"][1]]
     return {"people": picked, "after": probe_score(model, tok, probes), "before": probe_score_base(model, tok, probes)}
 
 
-def forecast_features(model, tok, data, corpus):
+def step0_bases(model, tok, data, args, own):
+    """The three protected spaces the runs use (own graph facts, another person's facts, model-written
+    unrelated text), built here on the original model so one plain run can measure all three."""
+    from .data import load_anchors
+    from .evaluate import generic_anchors
+    from .unlearn import anchor_basis, lora_params
+    other, _ = load_anchors(args.anchors, args.target, data, "random", args.seed, not args.keep_generic)
+    sets = {"gcmp": [(f["prompt"], " " + f["answer"]) for f in own],
+            "random": [(f["prompt"], " " + f["answer"]) for f in other]}
+    sets["generic"] = generic_anchors(model, tok, len(sets["gcmp"]))
+    params = lora_params(model)
+    return {k: anchor_basis(model, tok, v, params) for k, v in sets.items() if v}
+
+
+def forecast_features(model, tok, data, corpus, bases=None, far=()):
     """For each neighbour question (level 1, then level 2), measured before any training:
     cos, dot  how its gradient lines up with the gradient of the forget text
     gnorm     the size of its gradient
     nll       how unsure the model already is of the answer (a shaky answer may be easier to lose)
     sim       how close its last hidden state is to that of the forget text (no gradient needed)
+    in_<b>    share of its gradient inside protected space b (||U'g||^2 / ||g||^2), for each basis given;
+              the same for the forget gradient and for other people's neighbour questions (far)
     A guess, made in advance, of which questions the forgetting will hit."""
     import torch
     from .evaluate import _format, probe_prompt
@@ -222,7 +247,20 @@ def forecast_features(model, tok, data, corpus):
 
     gf = sum(grad([("", " " + t)])[0] for t in corpus) / len(corpus)
     hf = sum(state(t) for t in corpus) / len(corpus)
+    bases = bases or {}
+
+    def inside(g):
+        return {b: round(float((U.T @ g.float()).norm() ** 2 / g.float().norm().clamp_min(1e-12) ** 2), 5)
+                for b, U in bases.items()}
+
     out = {k: [] for k in ("cos", "dot", "gnorm", "nll", "sim")}
+    out.update({f"in_{b}": [] for b in bases})
+    out["forget_in"] = inside(gf)
+    far_in = {b: [] for b in bases}
+    for p in far:
+        for b, v in inside(grad([(_format(tok, probe_prompt(p)), p["answer"])])[0]).items():
+            far_in[b].append(v)
+    out["far_in"] = {b: float(np.mean(v)) if v else None for b, v in far_in.items()}
     for level in (1, 2):
         for p in data["neighbor"][level]:
             prompt = _format(tok, probe_prompt(p))
@@ -233,6 +271,8 @@ def forecast_features(model, tok, data, corpus):
             out["gnorm"].append(float(gq.norm()))
             out["nll"].append(nll)
             out["sim"].append(float(hq @ hf / (hq.norm() * hf.norm()).clamp_min(1e-12)))
+            for b, v in inside(gq).items():
+                out[f"in_{b}"].append(v)
     return out
 
 

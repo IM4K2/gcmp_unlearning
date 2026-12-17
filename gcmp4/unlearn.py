@@ -158,15 +158,18 @@ def anchor_basis(model, tok, anchors, params, rel_tol=1e-4):
 
 
 def _project_step(params, before, U):
+    """Takes the part along U out of the step just made. Returns the length of the removed part."""
     after = torch.cat([p.detach().reshape(-1) for p in params])
     step = after - before
-    step = step - U @ (U.T @ step)
+    cut = U @ (U.T @ step)
+    step = step - cut
     new = before + step
     i = 0
     for p in params:
         n = p.numel()
         p.data.copy_(new[i:i + n].view_as(p))
         i += n
+    return float(cut.norm())
 
 
 # ---------------------------------------------------------------------------
@@ -186,6 +189,10 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
     history = [{"step": 0, **(initial or eval_fn())}] if eval_fn else []
     projected = mode in PROJECTED and len(anchors) > 0
     U, t_anchor, ranks = None, 0.0, []
+    # per step: length of the step Adam proposed, length the projection took out, distance from the start;
+    # to tell "the projection protects" from "the projection only makes the steps shorter"
+    flat = lambda: torch.cat([p.detach().reshape(-1) for p in params]).float()
+    start, moves = flat(), []
 
     # cost of the method only: the evaluations in between are timed and kept out
     # of train_seconds, and the peak memory is taken over the training steps alone
@@ -217,11 +224,11 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
 
         opt.zero_grad(set_to_none=True)
         value.backward()
-        if projected:
-            before = torch.cat([p.detach().reshape(-1) for p in params])
+        before = torch.cat([p.detach().reshape(-1) for p in params])
         opt.step()
-        if projected:
-            _project_step(params, before, U)
+        proposed = float((flat() - before.float()).norm())
+        removed = _project_step(params, before, U) if projected else 0.0
+        moves.append([round(proposed, 6), round(removed, 6), round(float((flat() - start).norm()), 6)])
 
         if eval_fn and step in eval_steps:
             model.eval()
@@ -249,6 +256,7 @@ def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-
         "anchor_seconds": t_anchor,
         "peak_mem_gb": peak / 2**30 if cuda else None,
         "subspace_rank": ranks,
+        "moves": moves,
         "trainable_params": sum(p.numel() for p in params),
     }
 
