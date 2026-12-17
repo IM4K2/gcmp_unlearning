@@ -228,7 +228,11 @@ def shrink_factor(path):
         raise SystemExit(f"--mode shrink needs --shrink-from <the same person's gcmp result>, not found: {path}")
     moves = json.loads(Path(path).read_text(encoding="utf-8"))["moves"]
     kept = [np.sqrt(max(0.0, 1 - (cut / prop) ** 2)) for prop, cut, _ in moves if prop > 0]
-    return float(np.mean(kept))
+    # a gcmp run that took no real step (or a broken file) gives no factor: then steps stay as they are
+    factor = float(np.mean(kept)) if kept else 1.0
+    if not 0.0 < factor <= 1.0:
+        raise SystemExit(f"step factor {factor} from {path} is not between 0 and 1")
+    return factor
 
 
 def mean_states(model, tok, texts, batch=16):
@@ -326,6 +330,7 @@ def forecast_features(model, tok, data, corpus, bases=None, far=()):
     sim       how close its last hidden state is to that of the forget text (no gradient needed)
     in_<b>    share of its gradient inside protected space b (||U'g||^2 / ||g||^2), for each basis given;
               the same for the forget gradient and for other people's neighbour questions (far)
+    overlap   how much the protected spaces overlap with each other (1 = the same space)
     A guess, made in advance, of which questions the forgetting will hit."""
     import torch
     from .evaluate import _format, probe_prompt
@@ -359,6 +364,13 @@ def forecast_features(model, tok, data, corpus, bases=None, far=()):
         for b, v in inside(grad([(_format(tok, probe_prompt(p)), p["answer"])])[0]).items():
             far_in[b].append(v)
     out["far_in"] = {b: float(np.mean(v)) if v else None for b, v in far_in.items()}
+    # how much the protected spaces themselves overlap: mean squared cosine of their principal angles,
+    # ||Ua' Ub||^2 / min(ka, kb), 1 = the same space, 0 = orthogonal (two random spaces of this size in the
+    # LoRA space would give about k / d, practically 0)
+    names = sorted(bases)
+    out["overlap"] = {f"{a}|{b}": round(float((bases[a].T.float() @ bases[b].float()).norm() ** 2
+                                              / max(1, min(bases[a].shape[1], bases[b].shape[1]))), 5)
+                      for i, a in enumerate(names) for b in names[i + 1:]}
     for level in (1, 2):
         for p in data["neighbor"][level]:
             prompt = _format(tok, probe_prompt(p))
