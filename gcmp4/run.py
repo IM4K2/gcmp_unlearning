@@ -128,6 +128,10 @@ def run_one(args):
         if control:
             relearn(model, tok, control, steps=args.relearn, lr=args.relearn_lr, seed=args.seed)
             res["relearn"]["after_control"] = probe_score(model, tok, test)
+            # the same unrelated fine-tuning on the neighbours: if they come back while the target
+            # stays forgotten, the damage is a side effect that can be undone apart from the forgetting
+            nb = [p for level in data["neighbor"].values() for p in level]
+            res["relearn"]["neighbor_after_control"] = probe_score(model, tok, nb)
         restore()
 
     if args.quant4 and device == "cuda":   # last: merging changes the model in place
