@@ -302,11 +302,19 @@ def evaluate(model, tok, data, full=True, aliases=()):
                 continue
             outs[group, k] = probe_outputs(model, tok, probes)
             res[f"{group}_l{k}"] = probe_score(model, tok, probes, outs[group, k])
+            if probes and all("full_answer" in p for p in probes):
+                # ELUDe: also against the dataset's own full answer sentences, so the result can be
+                # checked without the shortened answers (see gcmp4/elude.py)
+                res[f"{group}_l{k}_full"] = sum(_rouge.score(p["full_answer"], o).get("rougeL").recall
+                                                for p, o in zip(probes, outs[group, k])) / len(probes)
             if group == "neighbor":   # per question, to see which ones are lost and when
                 res[f"neighbor_l{k}_q"] = [round(_rouge.score(p["answer"], o).get("rougeL").recall, 3)
                                            for p, o in zip(probes, outs[group, k])]
     res["forget"] = (res["forget_l1"] + res["forget_l2"]) / 2
     res["neighbor"] = (res["neighbor_l1"] + res["neighbor_l2"]) / 2
+    if "forget_l1_full" in res and "neighbor_l1_full" in res:
+        res["forget_full"] = (res["forget_l1_full"] + res["forget_l2_full"]) / 2
+        res["neighbor_full"] = (res["neighbor_l1_full"] + res["neighbor_l2_full"]) / 2
     if full:
         res["answers"] = {f"{group}_l{k}": o for (group, k), o in outs.items()}
         # answering "I don't know" is fine on forget probes but is damage on neighbours

@@ -333,15 +333,16 @@ def entity_key(name):
 
 
 def covered(probe, facts):
-    """Whether a neighbour test question is about an entity with a protected fact."""
-    return entity_key(probe.get("neighbor", "")) in {entity_key(f["entity"]) for f in facts}
+    """Whether a neighbour test question is about an entity with a protected fact. A question or a
+    fact without a name (ELUDe's unmatched questions, its benchmark facts) never counts."""
+    key = entity_key(probe.get("neighbor", ""))
+    return bool(key) and key in {entity_key(f["entity"]) for f in facts}
 
 
 def coverage(facts, data):
     """Share of the neighbour test questions that are about an entity with a protected fact."""
-    keys = {entity_key(f["entity"]) for f in facts}
     probes = [p for lvl in data["neighbor"].values() for p in lvl]
-    return sum(entity_key(p.get("neighbor", "")) in keys for p in probes) / max(len(probes), 1)
+    return sum(covered(p, facts) for p in probes) / max(len(probes), 1)
 
 
 def load_aliases(anchor_dir, target):

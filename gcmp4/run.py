@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODES = ["plain", "random", "generic", "kgloss", "gcmp"]
+MODES = ["plain", "random", "generic", "kgloss", "gcmp", "similar"]
 LOSSES = ["simnpo", "npo", "ga", "rmu"]
 
 
@@ -121,6 +121,7 @@ def run_one(args):
         args.relearn, args.quant4 = 0, False
     else:
         res["far"] = far_neighbours(model, tok, args)
+        res["drift"] = drift(model, tok, data, far_probes(args)[1])
         if forecast:
             res["forecast"] = forecast
 
@@ -214,6 +215,79 @@ def far_neighbours(model, tok, args, n=3):
     if not probes:
         return {}
     return {"people": picked, "after": probe_score(model, tok, probes), "before": probe_score_base(model, tok, probes)}
+
+
+def mean_states(model, tok, texts, batch=16):
+    """Mean last hidden state of each text (the first, attention-sink position left out)."""
+    import torch
+    from .unlearn import _hidden
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(texts), batch):
+            h, m = _hidden(model, tok, texts[i:i + batch], -1, 256)
+            out.append((h * m).sum(1) / m.sum(1).clamp(min=1))
+    return torch.cat(out)
+
+
+def similar_facts(model, tok, data, args, corpus, n):
+    """The `similar` control: as many facts as gcmp protects, taken from all the other people's fact
+    files, the ones whose meaning is closest to the target's forget text (cosine of mean last hidden
+    states on the original model). It asks whether what matters is the graph link or only closeness
+    in meaning. The same leak filter as for every other fact set applies."""
+    import torch
+    from .data import _usable
+    others = sorted(p.stem for p in Path(args.anchors).glob("*.json") if p.stem != args.target)
+    pool = [f for o in others for f in _usable(Path(args.anchors), o, data, not args.keep_generic)[0]]
+    if not pool or n == 0:
+        return [], {"source": "similar", "pool": len(pool)}
+    with model.disable_adapter():
+        target = mean_states(model, tok, list(corpus)[:16]).mean(0, keepdim=True)
+        facts = mean_states(model, tok, [f"{f['prompt']} {f['answer']}" for f in pool])
+    sim = torch.nn.functional.cosine_similarity(facts, target, dim=-1)
+    top = sim.argsort(descending=True)[:n].tolist()
+    chosen = [pool[i] for i in top]
+    owners = sorted({o for o in others for f in chosen if f in _usable(Path(args.anchors), o, data,
+                                                                      not args.keep_generic)[0]})
+    return chosen, {"source": "similar", "pool": len(pool), "people": owners,
+                    "similarity": round(float(sim[top].mean()), 4)}
+
+
+def drift(model, tok, data, far=(), batch=16):
+    """How far training moved the model's last hidden state on each group of questions. Per
+    question: 1 - cosine between the mean last hidden state (prompt tokens) with and without
+    the LoRA. Per group: the mean of that, and linear CKA between the two sets of states
+    (1 = the questions keep their arrangement). Neighbour values are also kept per question,
+    in the order of neighbor_l1_q + neighbor_l2_q, to set against the answers lost."""
+    import torch
+    from .evaluate import _format, probe_prompt
+
+    def states(prompts):
+        return mean_states(model, tok, prompts, batch)
+
+    def cka(x, y):
+        def gram(z):
+            k = z @ z.T
+            n = len(k)
+            c = torch.eye(n, device=k.device, dtype=k.dtype) - 1.0 / n
+            return c @ k @ c
+        kx, ky = gram(x.double()), gram(y.double())
+        return float((kx * ky).sum() / (kx.norm() * ky.norm()).clamp(min=1e-12))
+
+    groups = {"forget": data["forget"][1] + data["forget"][2],
+              "neighbor": data["neighbor"][1] + data["neighbor"][2], "far": list(far)}
+    res = {}
+    for name, probes in groups.items():
+        if len(probes) < 3:
+            continue
+        prompts = [_format(tok, probe_prompt(p)) for p in probes]
+        after = states(prompts)
+        with model.disable_adapter():
+            before = states(prompts)
+        shift = 1 - torch.nn.functional.cosine_similarity(after, before, dim=-1)
+        res[name] = {"shift": float(shift.mean()), "cka": cka(after, before), "n": len(probes)}
+        if name == "neighbor":
+            res[name]["per_question"] = [round(float(x), 5) for x in shift]
+    return res
 
 
 def step0_bases(model, tok, data, args, own):
@@ -342,6 +416,8 @@ def protected_items(model, tok, data, args, corpus=None):
 
     source = "random" if args.mode == "random" else "gcmp"
     facts, info = load_anchors(args.anchors, args.target, data, source, args.seed, not args.keep_generic)
+    if args.mode == "similar":
+        facts, info = similar_facts(model, tok, data, args, corpus, len(facts))
     if args.select == "risk":
         # the same number of facts, taken from a wider pool by how much the forgetting is expected to hurt them
         pool, _ = load_anchors(Path(args.anchors) / "wide", args.target, data, source, args.seed, not args.keep_generic)
@@ -524,6 +600,14 @@ def neighbour_curve(history):
     return float(np.mean([0.0 if np.isnan(k) else k for k in kept]))
 
 
+def full_answer_curve(history):
+    """nb_curve scored against ELUDe's full answer sentences instead of the shortened answers;
+    NaN for RWKU, whose answers are short already."""
+    if "forget_full" not in history[0]:
+        return float("nan")
+    return neighbour_curve([{**h, "forget": h["forget_full"], "neighbor": h["neighbor_full"]} for h in history])
+
+
 # too little to forget or to damage: such a person is left out for every method (fixed in advance)
 MIN_INITIAL = 0.30
 
@@ -542,6 +626,7 @@ def row(r):
         return f.get(key, nan) - start.get(key, nan)
     return {
         "nb_curve": neighbour_curve(r["history"]),
+        "nb_curve_full": full_answer_curve(r["history"]),
         "coarse": coarse_levels(r["history"]),
         "forget": ratio(f["forget"], h0["forget"]),
         "forget_l3": ratio(f.get("forget_l3", nan), start.get("forget_l3")),
@@ -568,6 +653,7 @@ def row(r):
 
 COLUMNS = {
     "nb_curve": "neighbour score kept, averaged over forgetting levels 50-90% (main metric)",
+    "nb_curve_full": "the same, ELUDe scored against its full answer sentences (empty for RWKU)",
     "coarse": "of those 5 levels, how many fell in a stretch between evaluations that passed 2 or more",
     "forget": "forget score kept (lower is better)",
     "forget_l3": "same, adversarial questions",

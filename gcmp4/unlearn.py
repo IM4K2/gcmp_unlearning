@@ -11,6 +11,8 @@ Guards (the `mode`)
     random   same as gcmp, but the protected facts belong to another target
     generic  same as gcmp, but protecting short texts on unrelated topics; the
              corpus-free version of retain-subspace projection (NSRU, COP)
+    similar  same as gcmp, but protecting the other people's facts that are closest in
+             meaning to the forget text (graph link or only closeness in meaning?)
 
 For gcmp we project the actual parameter step taken by AdamW, not the raw
 gradient. Adam rescales each coordinate, so a projected gradient no longer gives
@@ -175,7 +177,7 @@ def _project_step(params, before, U):
 # ---------------------------------------------------------------------------
 # training
 
-PROJECTED = ("gcmp", "random", "generic")
+PROJECTED = ("gcmp", "random", "generic", "similar")
 
 
 def unlearn(model, tok, passages, anchors, mode, loss="simnpo", steps=40, lr=1e-4, batch_size=4,

@@ -72,6 +72,8 @@ CHOSEN = {"form": "raw", "weight": "0.3", "lr": {"simnpo": "5e-5", "npo": "2e-4"
 # second round: GCMP and its four comparisons, on a second dataset, two larger models, more seeds
 # and a larger LoRA
 CORE = METHODS[:5]
+# with the closest-in-meaning control (amendment 9c), where it is compared on the same GPU and seeds
+CORE_SIMILAR = CORE + [("similar", "simnpo")]
 ELUDE = Path(os.environ.get("GCMP_ELUDE", CACHE / "elude"))
 BIG = {"qwen7b": "Qwen/Qwen2.5-7B-Instruct", "llama8b": "meta-llama/Llama-3.1-8B-Instruct"}
 EXTRA = ["elude-oracle", "elude", "qwen7b", "llama8b", "seeds", "rank64"]
@@ -181,9 +183,9 @@ def chosen():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else CHOSEN
 
 
-def core_jobs(people, out, choices, *extra, **kw):
+def core_jobs(people, out, choices, *extra, methods=CORE, **kw):
     return [job(p, m, loss, out, choices["lr"][loss], "--anchor-form", choices["form"],
-                "--anchor-weight", choices["weight"], *extra, **kw) for p in people for m, loss in CORE]
+                "--anchor-weight", choices["weight"], *extra, **kw) for p in people for m, loss in methods]
 
 
 def extra_jobs(stage):
@@ -192,11 +194,14 @@ def extra_jobs(stage):
     from gcmp4.elude import FOLDERS
     c = chosen()
     if stage == "elude":
-        return core_jobs(FOLDERS, RES / "elude", c, "--dtype", "fp32", data=ELUDE, anchors="anchors/elude")
+        return core_jobs(FOLDERS, RES / "elude", c, "--dtype", "fp32", methods=CORE_SIMILAR, data=ELUDE,
+                         anchors="anchors/elude")
     if stage == "elude-oracle":
-        return core_jobs(FOLDERS, RES / "elude_oracle", c, "--dtype", "fp32", data=ELUDE, anchors="anchors/elude_oracle")
+        return core_jobs(FOLDERS, RES / "elude_oracle", c, "--dtype", "fp32", methods=CORE_SIMILAR, data=ELUDE,
+                         anchors="anchors/elude_oracle")
     if stage == "seeds":
-        return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s)]
+        return [j for s in (1, 2) for j in core_jobs(PEOPLE, RES / "seeds", c, "--quant4", "--dtype", "fp32", seed=s,
+                                                      methods=CORE_SIMILAR)]
     if stage == "rank64":
         return core_jobs(PEOPLE, RES / "rank64", c, "--rank", "64", "--dtype", "fp32")
     big = big_choices(stage)
