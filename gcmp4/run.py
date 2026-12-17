@@ -110,7 +110,7 @@ def run_one(args):
                   batch_size=args.batch_size, beta=beta, refresh=args.refresh,
                   anchor_weight=args.anchor_weight, seed=args.seed,
                   eval_fn=lambda: {**evaluate(model, tok, data, full=False), "watch_nll": watch_nll(model, tok, watch)},
-                  eval_steps=eval_steps(args.steps), stop_at=args.stop_at,
+                  eval_steps=until_steps(args.steps) if args.stop_at else eval_steps(args.steps), stop_at=args.stop_at,
                   match=(args.mode, shares) if shares is not None else None,
                   initial=initial, rmu=rmu)
     if rmu:
@@ -427,6 +427,12 @@ def watch_nll(model, tok, pairs):
         return []
     with torch.no_grad():
         return [round(-float(x), 4) for x in mean_logprob(model, tok, pairs)]
+
+
+def until_steps(steps):
+    """For runs trained until forgotten (--stop-at): the main runs' schedule for the first 40 steps, so the same
+    levels are read off the same points, then sparser up to the cap, where forgetting is slower."""
+    return sorted(set(eval_steps(40)) | {s for s in (50, 60, 75, 90, 110, 130, 150) if s <= steps} | {steps})
 
 
 def eval_steps(steps):
