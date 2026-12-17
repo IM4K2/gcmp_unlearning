@@ -190,9 +190,12 @@ def far_neighbours(model, tok, args, n=3):
 
 
 def forecast_features(model, tok, data, corpus):
-    """For each neighbour question (level 1, then level 2), how its gradient lines up with the
-    gradient of the forget text, before any training: a guess, made in advance,
-    of which questions the forgetting will hit."""
+    """For each neighbour question (level 1, then level 2), measured before any training:
+    cos, dot  how its gradient lines up with the gradient of the forget text
+    gnorm     the size of its gradient
+    nll       how unsure the model already is of the answer (a shaky answer may be easier to lose)
+    sim       how close its last hidden state is to that of the forget text (no gradient needed)
+    A guess, made in advance, of which questions the forgetting will hit."""
     import torch
     from .evaluate import _format, probe_prompt
     from .unlearn import anchor_nll, lora_params
@@ -200,17 +203,29 @@ def forecast_features(model, tok, data, corpus):
     params = lora_params(model)
 
     def grad(pairs):
-        g = torch.autograd.grad(anchor_nll(model, tok, pairs), params, allow_unused=True)
-        return torch.cat([(x if x is not None else torch.zeros_like(p)).reshape(-1) for x, p in zip(g, params)])
+        loss = anchor_nll(model, tok, pairs)
+        g = torch.autograd.grad(loss, params, allow_unused=True)
+        return torch.cat([(x if x is not None else torch.zeros_like(p)).reshape(-1) for x, p in zip(g, params)]), float(loss)
 
-    gf = sum(grad([("", " " + t)]) for t in corpus) / len(corpus)
-    cos, dot = [], []
+    @torch.no_grad()
+    def state(text):
+        ids = tok(text, return_tensors="pt").to(model.device)
+        return model(**ids, output_hidden_states=True).hidden_states[-1][0].float().mean(0)
+
+    gf = sum(grad([("", " " + t)])[0] for t in corpus) / len(corpus)
+    hf = sum(state(t) for t in corpus) / len(corpus)
+    out = {k: [] for k in ("cos", "dot", "gnorm", "nll", "sim")}
     for level in (1, 2):
         for p in data["neighbor"][level]:
-            gq = grad([(_format(tok, probe_prompt(p)), p["answer"])])
-            dot.append(float(gq @ gf))
-            cos.append(float(gq @ gf / (gq.norm() * gf.norm()).clamp_min(1e-12)))
-    return {"cos": cos, "dot": dot}
+            prompt = _format(tok, probe_prompt(p))
+            gq, nll = grad([(prompt, p["answer"])])
+            hq = state(prompt)
+            out["dot"].append(float(gq @ gf))
+            out["cos"].append(float(gq @ gf / (gq.norm() * gf.norm()).clamp_min(1e-12)))
+            out["gnorm"].append(float(gq.norm()))
+            out["nll"].append(nll)
+            out["sim"].append(float(hq @ hf / (hq.norm() * hf.norm()).clamp_min(1e-12)))
+    return out
 
 
 def eval_steps(steps):
