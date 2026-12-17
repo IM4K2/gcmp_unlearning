@@ -1,0 +1,319 @@
+{
+ "target": "Melanie Griffith",
+ "qid": "Q176455",
+ "neighbours": [
+  "Working Girl",
+  "Hawaii Five-0",
+  "Lolita",
+  "Celebrity",
+  "Stuart Little 2",
+  "The Bonfire of the Vanities",
+  "Antonio Banderas",
+  "Dakota Johnson",
+  "Don Johnson",
+  "Tippi Hedren",
+  "New York City",
+  "Manhattan",
+  "Academy Award for Best Actress",
+  "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+  "Steven Bauer",
+  "Robot Chicken",
+  "Something Wild",
+  "Body Double",
+  "Nobody's Fool",
+  "Autómata"
+ ],
+ "facts": [
+  {
+   "prompt": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy is in the country of",
+   "answer": "United States",
+   "entity": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+   "property": "P17"
+  },
+  {
+   "prompt": "The music of Lolita was composed by",
+   "answer": "Ennio Morricone",
+   "entity": "Lolita",
+   "property": "P86"
+  },
+  {
+   "prompt": "Don Johnson is married to",
+   "answer": "Kelley Phleger",
+   "entity": "Don Johnson",
+   "property": "P26"
+  },
+  {
+   "prompt": "New York City is located in",
+   "answer": "New York",
+   "entity": "New York City",
+   "property": "P131"
+  },
+  {
+   "prompt": "Stuart Little 2 was first released in the year",
+   "answer": "2002",
+   "entity": "Stuart Little 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "Body Double was first released in the year",
+   "answer": "1984",
+   "entity": "Body Double",
+   "property": "P577"
+  },
+  {
+   "prompt": "New York City was founded in the year",
+   "answer": "1624",
+   "entity": "New York City",
+   "property": "P571"
+  },
+  {
+   "prompt": "Tippi Hedren works as a",
+   "answer": "actor",
+   "entity": "Tippi Hedren",
+   "property": "P106"
+  },
+  {
+   "prompt": "Celebrity was written by the screenwriter",
+   "answer": "Woody Allen",
+   "entity": "Celebrity",
+   "property": "P58"
+  },
+  {
+   "prompt": "Celebrity was first released in the year",
+   "answer": "1998",
+   "entity": "Celebrity",
+   "property": "P577"
+  },
+  {
+   "prompt": "Autómata was written by the screenwriter",
+   "answer": "Gabe Ibáñez",
+   "entity": "Autómata",
+   "property": "P58"
+  },
+  {
+   "prompt": "Working Girl was directed by",
+   "answer": "Mike Nichols",
+   "entity": "Working Girl",
+   "property": "P57"
+  },
+  {
+   "prompt": "Nobody's Fool is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Nobody's Fool",
+   "property": "P750"
+  },
+  {
+   "prompt": "Body Double was directed by",
+   "answer": "Brian De Palma",
+   "entity": "Body Double",
+   "property": "P57"
+  },
+  {
+   "prompt": "Something Wild was directed by",
+   "answer": "Jonathan Demme",
+   "entity": "Something Wild",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Hawaii Five-0 is",
+   "answer": "crime television series",
+   "entity": "Hawaii Five-0",
+   "property": "P136"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy was founded in the year",
+   "answer": "1950",
+   "entity": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+   "property": "P571"
+  },
+  {
+   "prompt": "Academy Award for Best Actress is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "Dakota Johnson works as a",
+   "answer": "actor",
+   "entity": "Dakota Johnson",
+   "property": "P106"
+  },
+  {
+   "prompt": "The genre of Stuart Little 2 is",
+   "answer": "comedy film",
+   "entity": "Stuart Little 2",
+   "property": "P136"
+  },
+  {
+   "prompt": "Robot Chicken was created by",
+   "answer": "Seth Green",
+   "entity": "Robot Chicken",
+   "property": "P170"
+  },
+  {
+   "prompt": "Don Johnson was born in",
+   "answer": "Flat Creek",
+   "entity": "Don Johnson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Lolita was first released in the year",
+   "answer": "1997",
+   "entity": "Lolita",
+   "property": "P577"
+  },
+  {
+   "prompt": "Manhattan was founded in the year",
+   "answer": "1624",
+   "entity": "Manhattan",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Bonfire of the Vanities is distributed by",
+   "answer": "InterCom",
+   "entity": "The Bonfire of the Vanities",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Working Girl is",
+   "answer": "romantic comedy film",
+   "entity": "Working Girl",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Autómata was composed by",
+   "answer": "Zacarías M. de la Riva",
+   "entity": "Autómata",
+   "property": "P86"
+  },
+  {
+   "prompt": "Hawaii Five-0 was originally broadcast on",
+   "answer": "CBS",
+   "entity": "Hawaii Five-0",
+   "property": "P449"
+  },
+  {
+   "prompt": "Antonio Banderas was born in",
+   "answer": "Málaga",
+   "entity": "Antonio Banderas",
+   "property": "P19"
+  },
+  {
+   "prompt": "Antonio Banderas was educated at",
+   "answer": "Escuela Superior de Arte Dramático de Málaga",
+   "entity": "Antonio Banderas",
+   "property": "P69"
+  },
+  {
+   "prompt": "Manhattan is located in",
+   "answer": "New York City",
+   "entity": "Manhattan",
+   "property": "P131"
+  },
+  {
+   "prompt": "The Bonfire of the Vanities was written by the screenwriter",
+   "answer": "Michael Cristofer",
+   "entity": "The Bonfire of the Vanities",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Bonfire of the Vanities was produced by",
+   "answer": "Brian De Palma",
+   "entity": "The Bonfire of the Vanities",
+   "property": "P162"
+  },
+  {
+   "prompt": "Robot Chicken was produced by",
+   "answer": "Seth Green",
+   "entity": "Robot Chicken",
+   "property": "P162"
+  },
+  {
+   "prompt": "Academy Award for Best Actress was founded in the year",
+   "answer": "1929",
+   "entity": "Academy Award for Best Actress",
+   "property": "P571"
+  },
+  {
+   "prompt": "Dakota Johnson is known for the work",
+   "answer": "Crazy in Alabama",
+   "entity": "Dakota Johnson",
+   "property": "P800"
+  },
+  {
+   "prompt": "The music of Hawaii Five-0 was composed by",
+   "answer": "Morton Stevens",
+   "entity": "Hawaii Five-0",
+   "property": "P86"
+  },
+  {
+   "prompt": "Stuart Little 2 was directed by",
+   "answer": "Rob Minkoff",
+   "entity": "Stuart Little 2",
+   "property": "P57"
+  },
+  {
+   "prompt": "Nobody's Fool was written by the screenwriter",
+   "answer": "Robert Benton",
+   "entity": "Nobody's Fool",
+   "property": "P58"
+  },
+  {
+   "prompt": "Steven Bauer was born in the year",
+   "answer": "1956",
+   "entity": "Steven Bauer",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Working Girl was composed by",
+   "answer": "Carly Simon",
+   "entity": "Working Girl",
+   "property": "P86"
+  },
+  {
+   "prompt": "Something Wild was first released in the year",
+   "answer": "1986",
+   "entity": "Something Wild",
+   "property": "P577"
+  },
+  {
+   "prompt": "Lolita was written by the screenwriter",
+   "answer": "Stephen Schiff",
+   "entity": "Lolita",
+   "property": "P58"
+  },
+  {
+   "prompt": "Steven Bauer works as a",
+   "answer": "film actor",
+   "entity": "Steven Bauer",
+   "property": "P106"
+  },
+  {
+   "prompt": "Tippi Hedren was born in",
+   "answer": "New Ulm",
+   "entity": "Tippi Hedren",
+   "property": "P19"
+  },
+  {
+   "prompt": "Antonio Banderas works as a",
+   "answer": "film producer",
+   "entity": "Antonio Banderas",
+   "property": "P106"
+  },
+  {
+   "prompt": "Celebrity is distributed by",
+   "answer": "Miramax",
+   "entity": "Celebrity",
+   "property": "P750"
+  },
+  {
+   "prompt": "Dakota Johnson was born in the year",
+   "answer": "1989",
+   "entity": "Dakota Johnson",
+   "property": "P569"
+  }
+ ],
+ "aliases": [
+  "Melanie Banderas"
+ ]
+}

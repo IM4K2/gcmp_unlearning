@@ -1,0 +1,317 @@
+{
+ "target": "Elon Musk",
+ "qid": "Q317521",
+ "neighbours": [
+  "South Park",
+  "SpaceX",
+  "OpenAI",
+  "PayPal",
+  "Iron Man 2",
+  "Neuralink",
+  "Amber Heard",
+  "Grimes",
+  "Talulah Riley",
+  "Maye Musk",
+  "Pretoria",
+  "Stanford University",
+  "Tesla",
+  "Royal Society of London",
+  "University of Pennsylvania",
+  "Time Person of the Year",
+  "Transcendence",
+  "Fellow of the Royal Society",
+  "SpaceX Super Intelligence",
+  "Queen's University"
+ ],
+ "facts": [
+  {
+   "prompt": "Transcendence was produced by",
+   "answer": "Broderick Johnson",
+   "entity": "Transcendence",
+   "property": "P162"
+  },
+  {
+   "prompt": "Queen's University was founded in the year",
+   "answer": "1841",
+   "entity": "Queen's University",
+   "property": "P571"
+  },
+  {
+   "prompt": "Iron Man 2 is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Iron Man 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Pretoria was founded in the year",
+   "answer": "1855",
+   "entity": "Pretoria",
+   "property": "P571"
+  },
+  {
+   "prompt": "Maye Musk was born in the year",
+   "answer": "1948",
+   "entity": "Maye Musk",
+   "property": "P569"
+  },
+  {
+   "prompt": "SpaceX is headquartered in",
+   "answer": "Hawthorne",
+   "entity": "SpaceX",
+   "property": "P159"
+  },
+  {
+   "prompt": "Maye Musk works as a",
+   "answer": "model",
+   "entity": "Maye Musk",
+   "property": "P106"
+  },
+  {
+   "prompt": "University of Pennsylvania was founded in the year",
+   "answer": "1740",
+   "entity": "University of Pennsylvania",
+   "property": "P571"
+  },
+  {
+   "prompt": "Time Person of the Year is in the country of",
+   "answer": "United States",
+   "entity": "Time Person of the Year",
+   "property": "P17"
+  },
+  {
+   "prompt": "The music of Iron Man 2 was composed by",
+   "answer": "John Debney",
+   "entity": "Iron Man 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "SpaceX is in the industry of",
+   "answer": "space industry",
+   "entity": "SpaceX",
+   "property": "P452"
+  },
+  {
+   "prompt": "Queen's University is located in",
+   "answer": "Kingston",
+   "entity": "Queen's University",
+   "property": "P131"
+  },
+  {
+   "prompt": "OpenAI is in the industry of",
+   "answer": "artificial intelligence",
+   "entity": "OpenAI",
+   "property": "P452"
+  },
+  {
+   "prompt": "Tesla was founded by",
+   "answer": "Martin Eberhard",
+   "entity": "Tesla",
+   "property": "P112"
+  },
+  {
+   "prompt": "Iron Man 2 was written by the screenwriter",
+   "answer": "Justin Theroux",
+   "entity": "Iron Man 2",
+   "property": "P58"
+  },
+  {
+   "prompt": "SpaceX was founded in the year",
+   "answer": "2002",
+   "entity": "SpaceX",
+   "property": "P571"
+  },
+  {
+   "prompt": "PayPal was founded by",
+   "answer": "Ken Howery",
+   "entity": "PayPal",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of South Park is",
+   "answer": "comedy television series",
+   "entity": "South Park",
+   "property": "P136"
+  },
+  {
+   "prompt": "University of Pennsylvania is headquartered in",
+   "answer": "Philadelphia",
+   "entity": "University of Pennsylvania",
+   "property": "P159"
+  },
+  {
+   "prompt": "Stanford University is in the industry of",
+   "answer": "higher education",
+   "entity": "Stanford University",
+   "property": "P452"
+  },
+  {
+   "prompt": "Neuralink was founded in the year",
+   "answer": "2016",
+   "entity": "Neuralink",
+   "property": "P571"
+  },
+  {
+   "prompt": "PayPal was founded in the year",
+   "answer": "1998",
+   "entity": "PayPal",
+   "property": "P571"
+  },
+  {
+   "prompt": "Talulah Riley was educated at",
+   "answer": "The Open University",
+   "entity": "Talulah Riley",
+   "property": "P69"
+  },
+  {
+   "prompt": "PayPal is in the industry of",
+   "answer": "fintech",
+   "entity": "PayPal",
+   "property": "P452"
+  },
+  {
+   "prompt": "South Park was originally broadcast on",
+   "answer": "Comedy Central",
+   "entity": "South Park",
+   "property": "P449"
+  },
+  {
+   "prompt": "Tesla was founded in the year",
+   "answer": "2003",
+   "entity": "Tesla",
+   "property": "P571"
+  },
+  {
+   "prompt": "Amber Heard was born in",
+   "answer": "Austin",
+   "entity": "Amber Heard",
+   "property": "P19"
+  },
+  {
+   "prompt": "Grimes was born in",
+   "answer": "Vancouver",
+   "entity": "Grimes",
+   "property": "P19"
+  },
+  {
+   "prompt": "Pretoria is located in",
+   "answer": "City of Tshwane Metropolitan Municipality",
+   "entity": "Pretoria",
+   "property": "P131"
+  },
+  {
+   "prompt": "Neuralink is headquartered in",
+   "answer": "Pioneer Building",
+   "entity": "Neuralink",
+   "property": "P159"
+  },
+  {
+   "prompt": "SpaceX Super Intelligence was founded by",
+   "answer": "Tony Wu",
+   "entity": "SpaceX Super Intelligence",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of Transcendence is",
+   "answer": "science fiction film",
+   "entity": "Transcendence",
+   "property": "P136"
+  },
+  {
+   "prompt": "Grimes was educated at",
+   "answer": "McGill University",
+   "entity": "Grimes",
+   "property": "P69"
+  },
+  {
+   "prompt": "South Park was directed by",
+   "answer": "Trey Parker",
+   "entity": "South Park",
+   "property": "P57"
+  },
+  {
+   "prompt": "Neuralink is in the industry of",
+   "answer": "neurotechnology",
+   "entity": "Neuralink",
+   "property": "P452"
+  },
+  {
+   "prompt": "OpenAI was founded by",
+   "answer": "Sam Altman",
+   "entity": "OpenAI",
+   "property": "P112"
+  },
+  {
+   "prompt": "Stanford University is located in",
+   "answer": "Santa Clara County",
+   "entity": "Stanford University",
+   "property": "P131"
+  },
+  {
+   "prompt": "Talulah Riley was born in the year",
+   "answer": "1985",
+   "entity": "Talulah Riley",
+   "property": "P569"
+  },
+  {
+   "prompt": "Talulah Riley works as a",
+   "answer": "actor",
+   "entity": "Talulah Riley",
+   "property": "P106"
+  },
+  {
+   "prompt": "OpenAI is known for the work",
+   "answer": "ChatGPT",
+   "entity": "OpenAI",
+   "property": "P800"
+  },
+  {
+   "prompt": "Amber Heard is married to",
+   "answer": "Johnny Depp",
+   "entity": "Amber Heard",
+   "property": "P26"
+  },
+  {
+   "prompt": "SpaceX Super Intelligence is known for the work",
+   "answer": "Grok",
+   "entity": "SpaceX Super Intelligence",
+   "property": "P800"
+  },
+  {
+   "prompt": "Royal Society of London is in the industry of",
+   "answer": "higher education",
+   "entity": "Royal Society of London",
+   "property": "P452"
+  },
+  {
+   "prompt": "Time Person of the Year was founded in the year",
+   "answer": "1927",
+   "entity": "Time Person of the Year",
+   "property": "P571"
+  },
+  {
+   "prompt": "Grimes works as a",
+   "answer": "musician",
+   "entity": "Grimes",
+   "property": "P106"
+  },
+  {
+   "prompt": "Fellow of the Royal Society is in the country of",
+   "answer": "United Kingdom",
+   "entity": "Fellow of the Royal Society",
+   "property": "P17"
+  },
+  {
+   "prompt": "Royal Society of London is headquartered in",
+   "answer": "London",
+   "entity": "Royal Society of London",
+   "property": "P159"
+  },
+  {
+   "prompt": "Amber Heard is a member of the political party",
+   "answer": "Democratic Party",
+   "entity": "Amber Heard",
+   "property": "P102"
+  }
+ ],
+ "aliases": []
+}

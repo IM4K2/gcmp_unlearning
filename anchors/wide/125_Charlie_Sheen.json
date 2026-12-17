@@ -1,0 +1,321 @@
+{
+ "target": "Charlie Sheen",
+ "qid": "Q103939",
+ "neighbours": [
+  "The Big Bang Theory",
+  "Apocalypse Now",
+  "Platoon",
+  "Two and a Half Men",
+  "Being John Malkovich",
+  "Wall Street",
+  "Emilio Estevez",
+  "Martin Sheen",
+  "Denise Richards",
+  "Bree Olson",
+  "New York City",
+  "Republican Party",
+  "Golden Globes",
+  "Scary Movie 3",
+  "Ferris Bueller's Day Off",
+  "Scary Movie 4",
+  "Wall Street: Money Never Sleeps",
+  "Machete Kills",
+  "Hot Shots!",
+  "Red Dawn"
+ ],
+ "facts": [
+  {
+   "prompt": "New York City is located in",
+   "answer": "New York",
+   "entity": "New York City",
+   "property": "P131"
+  },
+  {
+   "prompt": "Wall Street: Money Never Sleeps was first released in the year",
+   "answer": "2010",
+   "entity": "Wall Street: Money Never Sleeps",
+   "property": "P577"
+  },
+  {
+   "prompt": "Being John Malkovich was first released in the year",
+   "answer": "1999",
+   "entity": "Being John Malkovich",
+   "property": "P577"
+  },
+  {
+   "prompt": "Emilio Estevez was born in",
+   "answer": "New York City",
+   "entity": "Emilio Estevez",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Red Dawn was composed by",
+   "answer": "Basil Poledouris",
+   "entity": "Red Dawn",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bree Olson is in the industry of",
+   "answer": "pornography industry",
+   "entity": "Bree Olson",
+   "property": "P452"
+  },
+  {
+   "prompt": "Scary Movie 4 was directed by",
+   "answer": "David Zucker",
+   "entity": "Scary Movie 4",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Ferris Bueller's Day Off was composed by",
+   "answer": "Ira Newborn",
+   "entity": "Ferris Bueller's Day Off",
+   "property": "P86"
+  },
+  {
+   "prompt": "Martin Sheen was educated at",
+   "answer": "Chaminade High School",
+   "entity": "Martin Sheen",
+   "property": "P69"
+  },
+  {
+   "prompt": "Ferris Bueller's Day Off was written by the screenwriter",
+   "answer": "John Hughes",
+   "entity": "Ferris Bueller's Day Off",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Hot Shots! was composed by",
+   "answer": "Sylvester Levay",
+   "entity": "Hot Shots!",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Big Bang Theory was created by",
+   "answer": "Chuck Lorre",
+   "entity": "The Big Bang Theory",
+   "property": "P170"
+  },
+  {
+   "prompt": "Denise Richards is married to",
+   "answer": "Aaron Phypers",
+   "entity": "Denise Richards",
+   "property": "P26"
+  },
+  {
+   "prompt": "Being John Malkovich is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Being John Malkovich",
+   "property": "P750"
+  },
+  {
+   "prompt": "Republican Party was founded in the year",
+   "answer": "1854",
+   "entity": "Republican Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "Scary Movie 3 was produced by",
+   "answer": "David Zucker",
+   "entity": "Scary Movie 3",
+   "property": "P162"
+  },
+  {
+   "prompt": "Bree Olson was born in",
+   "answer": "Houston",
+   "entity": "Bree Olson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Platoon was first released in the year",
+   "answer": "1986",
+   "entity": "Platoon",
+   "property": "P577"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "The music of Platoon was composed by",
+   "answer": "Georges Delerue",
+   "entity": "Platoon",
+   "property": "P86"
+  },
+  {
+   "prompt": "Denise Richards was born in",
+   "answer": "Downers Grove",
+   "entity": "Denise Richards",
+   "property": "P19"
+  },
+  {
+   "prompt": "Two and a Half Men was created by",
+   "answer": "Chuck Lorre",
+   "entity": "Two and a Half Men",
+   "property": "P170"
+  },
+  {
+   "prompt": "Red Dawn was produced by",
+   "answer": "Buzz Feitshans",
+   "entity": "Red Dawn",
+   "property": "P162"
+  },
+  {
+   "prompt": "Scary Movie 3 was first released in the year",
+   "answer": "2003",
+   "entity": "Scary Movie 3",
+   "property": "P577"
+  },
+  {
+   "prompt": "Machete Kills is distributed by",
+   "answer": "Open Road Flims",
+   "entity": "Machete Kills",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Big Bang Theory was written by the screenwriter",
+   "answer": "Chuck Lorre",
+   "entity": "The Big Bang Theory",
+   "property": "P58"
+  },
+  {
+   "prompt": "Apocalypse Now was first released in the year",
+   "answer": "1979",
+   "entity": "Apocalypse Now",
+   "property": "P577"
+  },
+  {
+   "prompt": "Scary Movie 4 was first released in the year",
+   "answer": "2006",
+   "entity": "Scary Movie 4",
+   "property": "P577"
+  },
+  {
+   "prompt": "Wall Street was written by the screenwriter",
+   "answer": "Oliver Stone",
+   "entity": "Wall Street",
+   "property": "P58"
+  },
+  {
+   "prompt": "Two and a Half Men was originally broadcast on",
+   "answer": "CBS",
+   "entity": "Two and a Half Men",
+   "property": "P449"
+  },
+  {
+   "prompt": "Emilio Estevez was educated at",
+   "answer": "Santa Monica High School",
+   "entity": "Emilio Estevez",
+   "property": "P69"
+  },
+  {
+   "prompt": "New York City was founded in the year",
+   "answer": "1624",
+   "entity": "New York City",
+   "property": "P571"
+  },
+  {
+   "prompt": "Machete Kills was written by the screenwriter",
+   "answer": "Robert Rodriguez",
+   "entity": "Machete Kills",
+   "property": "P58"
+  },
+  {
+   "prompt": "Republican Party is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Republican Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "Being John Malkovich was directed by",
+   "answer": "Spike Jonze",
+   "entity": "Being John Malkovich",
+   "property": "P57"
+  },
+  {
+   "prompt": "Martin Sheen was born in",
+   "answer": "Dayton",
+   "entity": "Martin Sheen",
+   "property": "P19"
+  },
+  {
+   "prompt": "Platoon was written by the screenwriter",
+   "answer": "Oliver Stone",
+   "entity": "Platoon",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Apocalypse Now was composed by",
+   "answer": "Carmine Coppola",
+   "entity": "Apocalypse Now",
+   "property": "P86"
+  },
+  {
+   "prompt": "Two and a Half Men is distributed by",
+   "answer": "Warner Bros. Television Studios",
+   "entity": "Two and a Half Men",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Wall Street was composed by",
+   "answer": "Stewart Copeland",
+   "entity": "Wall Street",
+   "property": "P86"
+  },
+  {
+   "prompt": "Wall Street was directed by",
+   "answer": "Oliver Stone",
+   "entity": "Wall Street",
+   "property": "P57"
+  },
+  {
+   "prompt": "Emilio Estevez works as a",
+   "answer": "actor",
+   "entity": "Emilio Estevez",
+   "property": "P106"
+  },
+  {
+   "prompt": "Wall Street: Money Never Sleeps was directed by",
+   "answer": "Oliver Stone",
+   "entity": "Wall Street: Money Never Sleeps",
+   "property": "P57"
+  },
+  {
+   "prompt": "Hot Shots! was written by the screenwriter",
+   "answer": "Jim Abrahams",
+   "entity": "Hot Shots!",
+   "property": "P58"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of The Big Bang Theory is",
+   "answer": "sitcom",
+   "entity": "The Big Bang Theory",
+   "property": "P136"
+  },
+  {
+   "prompt": "Martin Sheen works as a",
+   "answer": "actor",
+   "entity": "Martin Sheen",
+   "property": "P106"
+  },
+  {
+   "prompt": "Apocalypse Now was written by the screenwriter",
+   "answer": "Francis Ford Coppola",
+   "entity": "Apocalypse Now",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Carlos Estévez",
+  "Carlos Irwin Estevez",
+  "Carlos Estevez"
+ ]
+}

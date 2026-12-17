@@ -1,0 +1,320 @@
+{
+ "target": "John Ritter",
+ "qid": "Q314812",
+ "neighbours": [
+  "Scrubs",
+  "Bean",
+  "Ally McBeal",
+  "Bad Santa",
+  "It",
+  "Bride of Chucky",
+  "Jason Ritter",
+  "Tex Ritter",
+  "Amy Yasbeck",
+  "Nancy Morgan",
+  "Golden Globes",
+  "Emmy Award",
+  "Burbank",
+  "University of Southern California",
+  "Kojak",
+  "Sling Blade",
+  "Problem Child",
+  "North",
+  "Problem Child 2",
+  "8 Simple Rules"
+ ],
+ "facts": [
+  {
+   "prompt": "Burbank is located in",
+   "answer": "Los Angeles County",
+   "entity": "Burbank",
+   "property": "P131"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "Amy Yasbeck was born in",
+   "answer": "Blue Ash",
+   "entity": "Amy Yasbeck",
+   "property": "P19"
+  },
+  {
+   "prompt": "Nancy Morgan was born in",
+   "answer": "Minneapolis",
+   "entity": "Nancy Morgan",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of Bean is",
+   "answer": "comedy film",
+   "entity": "Bean",
+   "property": "P136"
+  },
+  {
+   "prompt": "North was first released in the year",
+   "answer": "1994",
+   "entity": "North",
+   "property": "P577"
+  },
+  {
+   "prompt": "Jason Ritter works as a",
+   "answer": "film actor",
+   "entity": "Jason Ritter",
+   "property": "P106"
+  },
+  {
+   "prompt": "Emmy Award was created by",
+   "answer": "Academy of Television Arts & Sciences",
+   "entity": "Emmy Award",
+   "property": "P170"
+  },
+  {
+   "prompt": "The genre of Ally McBeal is",
+   "answer": "comedy drama",
+   "entity": "Ally McBeal",
+   "property": "P136"
+  },
+  {
+   "prompt": "Scrubs was created by",
+   "answer": "Bill Lawrence",
+   "entity": "Scrubs",
+   "property": "P170"
+  },
+  {
+   "prompt": "University of Southern California is in the industry of",
+   "answer": "higher education",
+   "entity": "University of Southern California",
+   "property": "P452"
+  },
+  {
+   "prompt": "Scrubs was originally broadcast on",
+   "answer": "NBC",
+   "entity": "Scrubs",
+   "property": "P449"
+  },
+  {
+   "prompt": "Problem Child 2 is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Problem Child 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Problem Child 2 was written by the screenwriter",
+   "answer": "Scott Alexander",
+   "entity": "Problem Child 2",
+   "property": "P58"
+  },
+  {
+   "prompt": "Problem Child was directed by",
+   "answer": "Dennis Dugan",
+   "entity": "Problem Child",
+   "property": "P57"
+  },
+  {
+   "prompt": "Bride of Chucky was written by the screenwriter",
+   "answer": "Don Mancini",
+   "entity": "Bride of Chucky",
+   "property": "P58"
+  },
+  {
+   "prompt": "University of Southern California is located in",
+   "answer": "Los Angeles",
+   "entity": "University of Southern California",
+   "property": "P131"
+  },
+  {
+   "prompt": "It is distributed by",
+   "answer": "Warner Bros. Television Studios",
+   "entity": "It",
+   "property": "P750"
+  },
+  {
+   "prompt": "Amy Yasbeck was born in the year",
+   "answer": "1962",
+   "entity": "Amy Yasbeck",
+   "property": "P569"
+  },
+  {
+   "prompt": "Tex Ritter was born in the year",
+   "answer": "1905",
+   "entity": "Tex Ritter",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Sling Blade was composed by",
+   "answer": "Daniel Lanois",
+   "entity": "Sling Blade",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of It was composed by",
+   "answer": "Richard Bellis",
+   "entity": "It",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bride of Chucky was produced by",
+   "answer": "David Kirschner",
+   "entity": "Bride of Chucky",
+   "property": "P162"
+  },
+  {
+   "prompt": "Ally McBeal was created by",
+   "answer": "David E. Kelley",
+   "entity": "Ally McBeal",
+   "property": "P170"
+  },
+  {
+   "prompt": "Scrubs was produced by",
+   "answer": "Bill Lawrence",
+   "entity": "Scrubs",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of 8 Simple Rules is",
+   "answer": "sitcom",
+   "entity": "8 Simple Rules",
+   "property": "P136"
+  },
+  {
+   "prompt": "Sling Blade was written by the screenwriter",
+   "answer": "Billy Bob Thornton",
+   "entity": "Sling Blade",
+   "property": "P58"
+  },
+  {
+   "prompt": "Bad Santa was written by the screenwriter",
+   "answer": "Glenn Ficarra",
+   "entity": "Bad Santa",
+   "property": "P58"
+  },
+  {
+   "prompt": "Jason Ritter was born in the year",
+   "answer": "1980",
+   "entity": "Jason Ritter",
+   "property": "P569"
+  },
+  {
+   "prompt": "Emmy Award was founded in the year",
+   "answer": "1949",
+   "entity": "Emmy Award",
+   "property": "P571"
+  },
+  {
+   "prompt": "8 Simple Rules was originally broadcast on",
+   "answer": "American Broadcasting Company",
+   "entity": "8 Simple Rules",
+   "property": "P449"
+  },
+  {
+   "prompt": "Bride of Chucky was directed by",
+   "answer": "Ronny Yu",
+   "entity": "Bride of Chucky",
+   "property": "P57"
+  },
+  {
+   "prompt": "North was directed by",
+   "answer": "Rob Reiner",
+   "entity": "North",
+   "property": "P57"
+  },
+  {
+   "prompt": "Burbank was founded in the year",
+   "answer": "1887",
+   "entity": "Burbank",
+   "property": "P571"
+  },
+  {
+   "prompt": "Tex Ritter works as a",
+   "answer": "singer",
+   "entity": "Tex Ritter",
+   "property": "P106"
+  },
+  {
+   "prompt": "Bean is distributed by",
+   "answer": "PolyGram Filmed Entertainment",
+   "entity": "Bean",
+   "property": "P750"
+  },
+  {
+   "prompt": "It was first released in the year",
+   "answer": "1990",
+   "entity": "It",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Kojak was composed by",
+   "answer": "Billy Goldenberg",
+   "entity": "Kojak",
+   "property": "P86"
+  },
+  {
+   "prompt": "Problem Child was first released in the year",
+   "answer": "1990",
+   "entity": "Problem Child",
+   "property": "P577"
+  },
+  {
+   "prompt": "Ally McBeal was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "Ally McBeal",
+   "property": "P449"
+  },
+  {
+   "prompt": "Kojak is distributed by",
+   "answer": "Universal Television",
+   "entity": "Kojak",
+   "property": "P750"
+  },
+  {
+   "prompt": "Nancy Morgan works as a",
+   "answer": "actor",
+   "entity": "Nancy Morgan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Jason Ritter was educated at",
+   "answer": "New York University Tisch School of the Arts",
+   "entity": "Jason Ritter",
+   "property": "P69"
+  },
+  {
+   "prompt": "Bad Santa is distributed by",
+   "answer": "Dimension Films",
+   "entity": "Bad Santa",
+   "property": "P750"
+  },
+  {
+   "prompt": "Tex Ritter was born in",
+   "answer": "Murvaul",
+   "entity": "Tex Ritter",
+   "property": "P19"
+  },
+  {
+   "prompt": "Bean was first released in the year",
+   "answer": "1997",
+   "entity": "Bean",
+   "property": "P577"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "The music of Bad Santa was composed by",
+   "answer": "David Kitay",
+   "entity": "Bad Santa",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "Jonathan Southworth Ritter",
+  "Johnathan Southworth Ritter"
+ ]
+}

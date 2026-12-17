@@ -1,0 +1,317 @@
+{
+ "target": "LeBron James",
+ "qid": "Q36159",
+ "neighbours": [
+  "Space Jam: A New Legacy",
+  "Smallfoot",
+  "Trainwreck",
+  "Hustle",
+  "House Party",
+  "Just Wright",
+  "Bronny James",
+  "Bryce James",
+  "Savannah James",
+  "Gloria James",
+  "Democratic Party",
+  "National Basketball Association",
+  "Akron",
+  "Los Angeles Lakers",
+  "Cleveland Cavaliers",
+  "Miami Heat",
+  "Philadelphia 76ers",
+  "NBA Most Valuable Player Award",
+  "NBA Rookie of the Year Award",
+  "Bill Russell NBA Finals Most Valuable Player Award"
+ ],
+ "facts": [
+  {
+   "prompt": "Savannah James works as a",
+   "answer": "housewife",
+   "entity": "Savannah James",
+   "property": "P106"
+  },
+  {
+   "prompt": "Bill Russell NBA Finals Most Valuable Player Award is associated with the sport",
+   "answer": "basketball",
+   "entity": "Bill Russell NBA Finals Most Valuable Player Award",
+   "property": "P641"
+  },
+  {
+   "prompt": "Bronny James played for",
+   "answer": "USC Trojans men's basketball",
+   "entity": "Bronny James",
+   "property": "P54"
+  },
+  {
+   "prompt": "Hustle is distributed by",
+   "answer": "Netflix",
+   "entity": "Hustle",
+   "property": "P750"
+  },
+  {
+   "prompt": "NBA Rookie of the Year Award is associated with the sport",
+   "answer": "basketball",
+   "entity": "NBA Rookie of the Year Award",
+   "property": "P641"
+  },
+  {
+   "prompt": "Philadelphia 76ers was founded in the year",
+   "answer": "1946",
+   "entity": "Philadelphia 76ers",
+   "property": "P571"
+  },
+  {
+   "prompt": "Democratic Party was founded in the year",
+   "answer": "1828",
+   "entity": "Democratic Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "Savannah James was born in",
+   "answer": "Akron",
+   "entity": "Savannah James",
+   "property": "P19"
+  },
+  {
+   "prompt": "Bronny James plays in the league",
+   "answer": "NCAA Division I men's basketball",
+   "entity": "Bronny James",
+   "property": "P118"
+  },
+  {
+   "prompt": "Bronny James was born in the year",
+   "answer": "2004",
+   "entity": "Bronny James",
+   "property": "P569"
+  },
+  {
+   "prompt": "Bryce James works as a",
+   "answer": "basketball player",
+   "entity": "Bryce James",
+   "property": "P106"
+  },
+  {
+   "prompt": "Philadelphia 76ers is associated with the sport",
+   "answer": "basketball",
+   "entity": "Philadelphia 76ers",
+   "property": "P641"
+  },
+  {
+   "prompt": "Gloria James was born in the year",
+   "answer": "1968",
+   "entity": "Gloria James",
+   "property": "P569"
+  },
+  {
+   "prompt": "Miami Heat plays in the league",
+   "answer": "National Basketball Association",
+   "entity": "Miami Heat",
+   "property": "P118"
+  },
+  {
+   "prompt": "Bryce James played for",
+   "answer": "Arizona Wildcats men's basketball",
+   "entity": "Bryce James",
+   "property": "P54"
+  },
+  {
+   "prompt": "House Party was directed by",
+   "answer": "Calmatic",
+   "entity": "House Party",
+   "property": "P57"
+  },
+  {
+   "prompt": "Space Jam: A New Legacy is associated with the sport",
+   "answer": "basketball",
+   "entity": "Space Jam: A New Legacy",
+   "property": "P641"
+  },
+  {
+   "prompt": "The music of Trainwreck was composed by",
+   "answer": "Jon Brion",
+   "entity": "Trainwreck",
+   "property": "P86"
+  },
+  {
+   "prompt": "Los Angeles Lakers is associated with the sport",
+   "answer": "basketball",
+   "entity": "Los Angeles Lakers",
+   "property": "P641"
+  },
+  {
+   "prompt": "NBA Rookie of the Year Award was founded in the year",
+   "answer": "1953",
+   "entity": "NBA Rookie of the Year Award",
+   "property": "P571"
+  },
+  {
+   "prompt": "Gloria James is married to",
+   "answer": "Anthony McClelland",
+   "entity": "Gloria James",
+   "property": "P26"
+  },
+  {
+   "prompt": "Akron is located in",
+   "answer": "Summit County",
+   "entity": "Akron",
+   "property": "P131"
+  },
+  {
+   "prompt": "The music of Just Wright was composed by",
+   "answer": "Lisa Coleman",
+   "entity": "Just Wright",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of House Party was composed by",
+   "answer": "Oak Felder",
+   "entity": "House Party",
+   "property": "P86"
+  },
+  {
+   "prompt": "Hustle was first released in the year",
+   "answer": "2022",
+   "entity": "Hustle",
+   "property": "P577"
+  },
+  {
+   "prompt": "Cleveland Cavaliers is headquartered in",
+   "answer": "Cleveland",
+   "entity": "Cleveland Cavaliers",
+   "property": "P159"
+  },
+  {
+   "prompt": "Los Angeles Lakers is headquartered in",
+   "answer": "Los Angeles",
+   "entity": "Los Angeles Lakers",
+   "property": "P159"
+  },
+  {
+   "prompt": "Democratic Party was founded by",
+   "answer": "Andrew Jackson",
+   "entity": "Democratic Party",
+   "property": "P112"
+  },
+  {
+   "prompt": "Hustle was directed by",
+   "answer": "Jeremiah Zagar",
+   "entity": "Hustle",
+   "property": "P57"
+  },
+  {
+   "prompt": "Just Wright was directed by",
+   "answer": "Sanaa Hamri",
+   "entity": "Just Wright",
+   "property": "P57"
+  },
+  {
+   "prompt": "National Basketball Association was founded in the year",
+   "answer": "1946",
+   "entity": "National Basketball Association",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cleveland Cavaliers was founded in the year",
+   "answer": "1970",
+   "entity": "Cleveland Cavaliers",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Space Jam: A New Legacy is",
+   "answer": "sport film",
+   "entity": "Space Jam: A New Legacy",
+   "property": "P136"
+  },
+  {
+   "prompt": "NBA Most Valuable Player Award is associated with the sport",
+   "answer": "basketball",
+   "entity": "NBA Most Valuable Player Award",
+   "property": "P641"
+  },
+  {
+   "prompt": "Smallfoot was first released in the year",
+   "answer": "2018",
+   "entity": "Smallfoot",
+   "property": "P577"
+  },
+  {
+   "prompt": "Miami Heat is headquartered in",
+   "answer": "Miami",
+   "entity": "Miami Heat",
+   "property": "P159"
+  },
+  {
+   "prompt": "Akron was founded in the year",
+   "answer": "1825",
+   "entity": "Akron",
+   "property": "P571"
+  },
+  {
+   "prompt": "Smallfoot is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "Smallfoot",
+   "property": "P750"
+  },
+  {
+   "prompt": "NBA Most Valuable Player Award was founded in the year",
+   "answer": "1956",
+   "entity": "NBA Most Valuable Player Award",
+   "property": "P571"
+  },
+  {
+   "prompt": "National Basketball Association is distributed by",
+   "answer": "Google Play",
+   "entity": "National Basketball Association",
+   "property": "P750"
+  },
+  {
+   "prompt": "Bryce James is associated with the sport",
+   "answer": "basketball",
+   "entity": "Bryce James",
+   "property": "P641"
+  },
+  {
+   "prompt": "Bill Russell NBA Finals Most Valuable Player Award was founded in the year",
+   "answer": "1969",
+   "entity": "Bill Russell NBA Finals Most Valuable Player Award",
+   "property": "P571"
+  },
+  {
+   "prompt": "Space Jam: A New Legacy was directed by",
+   "answer": "Malcolm D. Lee",
+   "entity": "Space Jam: A New Legacy",
+   "property": "P57"
+  },
+  {
+   "prompt": "Just Wright is distributed by",
+   "answer": "Searchlight Pictures",
+   "entity": "Just Wright",
+   "property": "P750"
+  },
+  {
+   "prompt": "Trainwreck was produced by",
+   "answer": "Judd Apatow",
+   "entity": "Trainwreck",
+   "property": "P162"
+  },
+  {
+   "prompt": "House Party was written by the screenwriter",
+   "answer": "Stephen Glover",
+   "entity": "House Party",
+   "property": "P58"
+  },
+  {
+   "prompt": "Smallfoot was written by the screenwriter",
+   "answer": "Karey Kirkpatrick",
+   "entity": "Smallfoot",
+   "property": "P58"
+  },
+  {
+   "prompt": "Trainwreck was directed by",
+   "answer": "Judd Apatow",
+   "entity": "Trainwreck",
+   "property": "P57"
+  }
+ ],
+ "aliases": []
+}

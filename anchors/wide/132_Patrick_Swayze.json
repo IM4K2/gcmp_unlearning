@@ -1,0 +1,317 @@
+{
+ "target": "Patrick Swayze",
+ "qid": "Q49004",
+ "neighbours": [
+  "Donnie Darko",
+  "Ghost",
+  "The Fox and the Hound 2",
+  "Dirty Dancing",
+  "Point Break",
+  "M*A*S*H",
+  "Lisa Niemi",
+  "Don Swayze",
+  "Patsy Swayze",
+  "Jesse Wayne Swayze",
+  "Los Angeles",
+  "Houston",
+  "Red Dawn",
+  "The Player",
+  "The Pacifier",
+  "Road House",
+  "The Outsiders",
+  "To Wong Foo, Thanks for Everything! Julie Newmar",
+  "Staying Alive",
+  "Keeping Mum"
+ ],
+ "facts": [
+  {
+   "prompt": "M*A*S*H is distributed by",
+   "answer": "20th Television",
+   "entity": "M*A*S*H",
+   "property": "P750"
+  },
+  {
+   "prompt": "Ghost was first released in the year",
+   "answer": "1990",
+   "entity": "Ghost",
+   "property": "P577"
+  },
+  {
+   "prompt": "Road House was first released in the year",
+   "answer": "1989",
+   "entity": "Road House",
+   "property": "P577"
+  },
+  {
+   "prompt": "Houston is located in",
+   "answer": "Harris County",
+   "entity": "Houston",
+   "property": "P131"
+  },
+  {
+   "prompt": "The music of To Wong Foo, Thanks for Everything! Julie Newmar was composed by",
+   "answer": "Rachel Portman",
+   "entity": "To Wong Foo, Thanks for Everything! Julie Newmar",
+   "property": "P86"
+  },
+  {
+   "prompt": "Patsy Swayze works as a",
+   "answer": "choreographer",
+   "entity": "Patsy Swayze",
+   "property": "P106"
+  },
+  {
+   "prompt": "The music of The Fox and the Hound 2 was composed by",
+   "answer": "Joel McNeely",
+   "entity": "The Fox and the Hound 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of Donnie Darko is",
+   "answer": "comedy drama",
+   "entity": "Donnie Darko",
+   "property": "P136"
+  },
+  {
+   "prompt": "Staying Alive was produced by",
+   "answer": "Robert Stigwood",
+   "entity": "Staying Alive",
+   "property": "P162"
+  },
+  {
+   "prompt": "Jesse Wayne Swayze was born in the year",
+   "answer": "1925",
+   "entity": "Jesse Wayne Swayze",
+   "property": "P569"
+  },
+  {
+   "prompt": "Road House was directed by",
+   "answer": "Rowdy Herrington",
+   "entity": "Road House",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Keeping Mum was composed by",
+   "answer": "Dickon Hinchliffe",
+   "entity": "Keeping Mum",
+   "property": "P86"
+  },
+  {
+   "prompt": "Lisa Niemi is married to",
+   "answer": "Albert DePrisco",
+   "entity": "Lisa Niemi",
+   "property": "P26"
+  },
+  {
+   "prompt": "The genre of Point Break is",
+   "answer": "crime film",
+   "entity": "Point Break",
+   "property": "P136"
+  },
+  {
+   "prompt": "Patsy Swayze died in the year",
+   "answer": "2013",
+   "entity": "Patsy Swayze",
+   "property": "P570"
+  },
+  {
+   "prompt": "The Player was directed by",
+   "answer": "Robert Altman",
+   "entity": "The Player",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Fox and the Hound 2 is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "The Fox and the Hound 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "To Wong Foo, Thanks for Everything! Julie Newmar was written by the screenwriter",
+   "answer": "Douglas Carter Beane",
+   "entity": "To Wong Foo, Thanks for Everything! Julie Newmar",
+   "property": "P58"
+  },
+  {
+   "prompt": "Keeping Mum was written by the screenwriter",
+   "answer": "Richard Russo",
+   "entity": "Keeping Mum",
+   "property": "P58"
+  },
+  {
+   "prompt": "Don Swayze was born in",
+   "answer": "Houston",
+   "entity": "Don Swayze",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Pacifier is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "The Pacifier",
+   "property": "P750"
+  },
+  {
+   "prompt": "Red Dawn is distributed by",
+   "answer": "Metro-Goldwyn-Mayer",
+   "entity": "Red Dawn",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Outsiders was written by the screenwriter",
+   "answer": "S. E. Hinton",
+   "entity": "The Outsiders",
+   "property": "P58"
+  },
+  {
+   "prompt": "M*A*S*H was created by",
+   "answer": "Larry Gelbart",
+   "entity": "M*A*S*H",
+   "property": "P170"
+  },
+  {
+   "prompt": "Point Break was first released in the year",
+   "answer": "1991",
+   "entity": "Point Break",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Ghost was composed by",
+   "answer": "Maurice Jarre",
+   "entity": "Ghost",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jesse Wayne Swayze died in the year",
+   "answer": "1982",
+   "entity": "Jesse Wayne Swayze",
+   "property": "P570"
+  },
+  {
+   "prompt": "Donnie Darko was directed by",
+   "answer": "Richard Kelly",
+   "entity": "Donnie Darko",
+   "property": "P57"
+  },
+  {
+   "prompt": "M*A*S*H was directed by",
+   "answer": "Robert Altman",
+   "entity": "M*A*S*H",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Donnie Darko was composed by",
+   "answer": "Michael Andrews",
+   "entity": "Donnie Darko",
+   "property": "P86"
+  },
+  {
+   "prompt": "Point Break was directed by",
+   "answer": "Kathryn Bigelow",
+   "entity": "Point Break",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Outsiders is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "The Outsiders",
+   "property": "P750"
+  },
+  {
+   "prompt": "Lisa Niemi was born in",
+   "answer": "Houston",
+   "entity": "Lisa Niemi",
+   "property": "P19"
+  },
+  {
+   "prompt": "Don Swayze works as a",
+   "answer": "actor",
+   "entity": "Don Swayze",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Pacifier was first released in the year",
+   "answer": "2005",
+   "entity": "The Pacifier",
+   "property": "P577"
+  },
+  {
+   "prompt": "Dirty Dancing was first released in the year",
+   "answer": "1987",
+   "entity": "Dirty Dancing",
+   "property": "P577"
+  },
+  {
+   "prompt": "Dirty Dancing is distributed by",
+   "answer": "Vestron Pictures",
+   "entity": "Dirty Dancing",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Player was written by the screenwriter",
+   "answer": "Michael Tolkin",
+   "entity": "The Player",
+   "property": "P58"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "Lisa Niemi works as a",
+   "answer": "choreographer",
+   "entity": "Lisa Niemi",
+   "property": "P106"
+  },
+  {
+   "prompt": "Houston was founded by",
+   "answer": "Augustus Chapman Allen",
+   "entity": "Houston",
+   "property": "P112"
+  },
+  {
+   "prompt": "The music of Red Dawn was composed by",
+   "answer": "Basil Poledouris",
+   "entity": "Red Dawn",
+   "property": "P86"
+  },
+  {
+   "prompt": "Ghost was written by the screenwriter",
+   "answer": "Bruce Joel Rubin",
+   "entity": "Ghost",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Staying Alive was composed by",
+   "answer": "Barry Gibb",
+   "entity": "Staying Alive",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Fox and the Hound 2 was first released in the year",
+   "answer": "2006",
+   "entity": "The Fox and the Hound 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "Don Swayze was born in the year",
+   "answer": "1958",
+   "entity": "Don Swayze",
+   "property": "P569"
+  },
+  {
+   "prompt": "Dirty Dancing was written by the screenwriter",
+   "answer": "Eleanor Bergstein",
+   "entity": "Dirty Dancing",
+   "property": "P58"
+  }
+ ],
+ "aliases": []
+}

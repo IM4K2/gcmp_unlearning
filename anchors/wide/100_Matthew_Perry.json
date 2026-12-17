@@ -1,0 +1,317 @@
+{
+ "target": "Matthew Perry",
+ "qid": "Q171758",
+ "neighbours": [
+  "Friends",
+  "Beverly Hills, 90210",
+  "17 Again",
+  "Ally McBeal",
+  "The Good Wife",
+  "Chandler Bing",
+  "John Bennett Perry",
+  "Suzanne Langford",
+  "Los Angeles",
+  "Williamstown",
+  "Fallout: New Vegas",
+  "The Whole Nine Yards",
+  "Cougar Town",
+  "Friends: The Reunion",
+  "Disney's The Kid",
+  "The Whole Ten Yards",
+  "Serving Sara",
+  "The Good Fight",
+  "Three to Tango",
+  "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series"
+ ],
+ "facts": [
+  {
+   "prompt": "Williamstown was founded in the year",
+   "answer": "1749",
+   "entity": "Williamstown",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Good Fight was originally broadcast on",
+   "answer": "Paramount+",
+   "entity": "The Good Fight",
+   "property": "P449"
+  },
+  {
+   "prompt": "The music of Serving Sara was composed by",
+   "answer": "Marcus Miller",
+   "entity": "Serving Sara",
+   "property": "P86"
+  },
+  {
+   "prompt": "Friends: The Reunion was first released in the year",
+   "answer": "2021",
+   "entity": "Friends: The Reunion",
+   "property": "P577"
+  },
+  {
+   "prompt": "Three to Tango was first released in the year",
+   "answer": "1999",
+   "entity": "Three to Tango",
+   "property": "P577"
+  },
+  {
+   "prompt": "Chandler Bing works as a",
+   "answer": "analyst",
+   "entity": "Chandler Bing",
+   "property": "P106"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series is in the country of",
+   "answer": "United States",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series",
+   "property": "P17"
+  },
+  {
+   "prompt": "17 Again was first released in the year",
+   "answer": "2009",
+   "entity": "17 Again",
+   "property": "P577"
+  },
+  {
+   "prompt": "Serving Sara was first released in the year",
+   "answer": "2002",
+   "entity": "Serving Sara",
+   "property": "P577"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "Friends: The Reunion is distributed by",
+   "answer": "HBO Max",
+   "entity": "Friends: The Reunion",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Good Wife was created by",
+   "answer": "Robert King",
+   "entity": "The Good Wife",
+   "property": "P170"
+  },
+  {
+   "prompt": "Friends was originally broadcast on",
+   "answer": "NBC",
+   "entity": "Friends",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of Fallout: New Vegas is",
+   "answer": "action role-playing game",
+   "entity": "Fallout: New Vegas",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Good Wife was originally broadcast on",
+   "answer": "CBS",
+   "entity": "The Good Wife",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of Ally McBeal is",
+   "answer": "comedy drama",
+   "entity": "Ally McBeal",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of The Whole Ten Yards is",
+   "answer": "crime comedy film",
+   "entity": "The Whole Ten Yards",
+   "property": "P136"
+  },
+  {
+   "prompt": "Chandler Bing was created by",
+   "answer": "David Crane",
+   "entity": "Chandler Bing",
+   "property": "P170"
+  },
+  {
+   "prompt": "Chandler Bing was born in the year",
+   "answer": "1968",
+   "entity": "Chandler Bing",
+   "property": "P569"
+  },
+  {
+   "prompt": "Friends was created by",
+   "answer": "Marta Kauffman",
+   "entity": "Friends",
+   "property": "P170"
+  },
+  {
+   "prompt": "Friends was produced by",
+   "answer": "David Crane",
+   "entity": "Friends",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Whole Nine Yards was first released in the year",
+   "answer": "2000",
+   "entity": "The Whole Nine Yards",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Disney's The Kid is",
+   "answer": "fantasy film",
+   "entity": "Disney's The Kid",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of 17 Again was composed by",
+   "answer": "Rolfe Kent",
+   "entity": "17 Again",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of The Whole Nine Yards is",
+   "answer": "romantic comedy",
+   "entity": "The Whole Nine Yards",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Good Fight was created by",
+   "answer": "Michelle King",
+   "entity": "The Good Fight",
+   "property": "P170"
+  },
+  {
+   "prompt": "Cougar Town was directed by",
+   "answer": "John Putch",
+   "entity": "Cougar Town",
+   "property": "P57"
+  },
+  {
+   "prompt": "Beverly Hills, 90210 was produced by",
+   "answer": "Aaron Spelling",
+   "entity": "Beverly Hills, 90210",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Three to Tango was composed by",
+   "answer": "Graeme Revell",
+   "entity": "Three to Tango",
+   "property": "P86"
+  },
+  {
+   "prompt": "John Bennett Perry was born in",
+   "answer": "Williamstown",
+   "entity": "John Bennett Perry",
+   "property": "P19"
+  },
+  {
+   "prompt": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series was founded in the year",
+   "answer": "1995",
+   "entity": "Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Comedy Series",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cougar Town was created by",
+   "answer": "Bill Lawrence",
+   "entity": "Cougar Town",
+   "property": "P170"
+  },
+  {
+   "prompt": "Williamstown is in the country of",
+   "answer": "United States",
+   "entity": "Williamstown",
+   "property": "P17"
+  },
+  {
+   "prompt": "Beverly Hills, 90210 is distributed by",
+   "answer": "Worldvision Enterprises",
+   "entity": "Beverly Hills, 90210",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of The Good Wife was composed by",
+   "answer": "Danny Lux",
+   "entity": "The Good Wife",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Whole Ten Yards was directed by",
+   "answer": "Howard Deutch",
+   "entity": "The Whole Ten Yards",
+   "property": "P57"
+  },
+  {
+   "prompt": "17 Again was written by the screenwriter",
+   "answer": "Jason Filardi",
+   "entity": "17 Again",
+   "property": "P58"
+  },
+  {
+   "prompt": "Los Angeles is in the country of",
+   "answer": "United States",
+   "entity": "Los Angeles",
+   "property": "P17"
+  },
+  {
+   "prompt": "Williamstown is located in",
+   "answer": "Berkshire County",
+   "entity": "Williamstown",
+   "property": "P131"
+  },
+  {
+   "prompt": "John Bennett Perry was educated at",
+   "answer": "St. Lawrence University",
+   "entity": "John Bennett Perry",
+   "property": "P69"
+  },
+  {
+   "prompt": "Ally McBeal is distributed by",
+   "answer": "20th Television",
+   "entity": "Ally McBeal",
+   "property": "P750"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "Beverly Hills, 90210 was directed by",
+   "answer": "Jason Priestley",
+   "entity": "Beverly Hills, 90210",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Fallout: New Vegas was composed by",
+   "answer": "Inon Zur",
+   "entity": "Fallout: New Vegas",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Ally McBeal was composed by",
+   "answer": "Danny Lux",
+   "entity": "Ally McBeal",
+   "property": "P86"
+  },
+  {
+   "prompt": "Disney's The Kid was directed by",
+   "answer": "Jon Turteltaub",
+   "entity": "Disney's The Kid",
+   "property": "P57"
+  },
+  {
+   "prompt": "John Bennett Perry works as a",
+   "answer": "actor",
+   "entity": "John Bennett Perry",
+   "property": "P106"
+  },
+  {
+   "prompt": "Suzanne Langford is married to",
+   "answer": "Keith Morrison",
+   "entity": "Suzanne Langford",
+   "property": "P26"
+  }
+ ],
+ "aliases": []
+}

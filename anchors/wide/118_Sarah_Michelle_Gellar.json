@@ -1,0 +1,320 @@
+{
+ "target": "Sarah Michelle Gellar",
+ "qid": "Q180665",
+ "neighbours": [
+  "Buffy the Vampire Slayer",
+  "American Dad!",
+  "I Know What You Did Last Summer",
+  "Cruel Intentions",
+  "Angel",
+  "Scooby-Doo",
+  "Freddie Prinze Jr.",
+  "Charlotte Prinze",
+  "Rocky Prinze",
+  "Arthur Gellar",
+  "New York City",
+  "Star Wars Rebels",
+  "The Grudge",
+  "Scooby-Doo 2: Monsters Unleashed",
+  "TMNT",
+  "She's All That",
+  "Small Soldiers",
+  "The Grudge 2",
+  "Robot Chicken",
+  "Daphne Blake"
+ ],
+ "facts": [
+  {
+   "prompt": "Scooby-Doo was directed by",
+   "answer": "Raja Gosnell",
+   "entity": "Scooby-Doo",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of American Dad! was composed by",
+   "answer": "Walter Murphy",
+   "entity": "American Dad!",
+   "property": "P86"
+  },
+  {
+   "prompt": "She's All That was first released in the year",
+   "answer": "1999",
+   "entity": "She's All That",
+   "property": "P577"
+  },
+  {
+   "prompt": "Star Wars Rebels was directed by",
+   "answer": "Dave Filoni",
+   "entity": "Star Wars Rebels",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Grudge 2 was composed by",
+   "answer": "Christopher Young",
+   "entity": "The Grudge 2",
+   "property": "P86"
+  },
+  {
+   "prompt": "Rocky Prinze works as a",
+   "answer": "actor",
+   "entity": "Rocky Prinze",
+   "property": "P106"
+  },
+  {
+   "prompt": "I Know What You Did Last Summer was produced by",
+   "answer": "Neal H. Moritz",
+   "entity": "I Know What You Did Last Summer",
+   "property": "P162"
+  },
+  {
+   "prompt": "New York City is located in",
+   "answer": "New York",
+   "entity": "New York City",
+   "property": "P131"
+  },
+  {
+   "prompt": "Buffy the Vampire Slayer was produced by",
+   "answer": "David Solomon",
+   "entity": "Buffy the Vampire Slayer",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Robot Chicken is",
+   "answer": "sketch comedy",
+   "entity": "Robot Chicken",
+   "property": "P136"
+  },
+  {
+   "prompt": "Arthur Gellar is married to",
+   "answer": "Rosellen Greenfield",
+   "entity": "Arthur Gellar",
+   "property": "P26"
+  },
+  {
+   "prompt": "She's All That was directed by",
+   "answer": "Robert Iscove",
+   "entity": "She's All That",
+   "property": "P57"
+  },
+  {
+   "prompt": "Daphne Blake was performed by",
+   "answer": "Kate Melton",
+   "entity": "Daphne Blake",
+   "property": "P175"
+  },
+  {
+   "prompt": "Freddie Prinze Jr. was born in the year",
+   "answer": "1976",
+   "entity": "Freddie Prinze Jr.",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Angel was composed by",
+   "answer": "Christophe Beck",
+   "entity": "Angel",
+   "property": "P86"
+  },
+  {
+   "prompt": "Rocky Prinze was born in the year",
+   "answer": "2012",
+   "entity": "Rocky Prinze",
+   "property": "P569"
+  },
+  {
+   "prompt": "Scooby-Doo 2: Monsters Unleashed was directed by",
+   "answer": "Raja Gosnell",
+   "entity": "Scooby-Doo 2: Monsters Unleashed",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of I Know What You Did Last Summer was composed by",
+   "answer": "John Debney",
+   "entity": "I Know What You Did Last Summer",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Grudge 2 was written by the screenwriter",
+   "answer": "Stephen Susco",
+   "entity": "The Grudge 2",
+   "property": "P58"
+  },
+  {
+   "prompt": "Daphne Blake was born in",
+   "answer": "Coolsville",
+   "entity": "Daphne Blake",
+   "property": "P19"
+  },
+  {
+   "prompt": "Charlotte Prinze speaks",
+   "answer": "English",
+   "entity": "Charlotte Prinze",
+   "property": "P1412"
+  },
+  {
+   "prompt": "TMNT is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "TMNT",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Grudge is distributed by",
+   "answer": "Columbia Pictures",
+   "entity": "The Grudge",
+   "property": "P750"
+  },
+  {
+   "prompt": "Small Soldiers was written by the screenwriter",
+   "answer": "Ted Elliott",
+   "entity": "Small Soldiers",
+   "property": "P58"
+  },
+  {
+   "prompt": "Scooby-Doo was produced by",
+   "answer": "Charles Roven",
+   "entity": "Scooby-Doo",
+   "property": "P162"
+  },
+  {
+   "prompt": "Angel was produced by",
+   "answer": "Joss Whedon",
+   "entity": "Angel",
+   "property": "P162"
+  },
+  {
+   "prompt": "American Dad! was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "American Dad!",
+   "property": "P449"
+  },
+  {
+   "prompt": "Arthur Gellar works as a",
+   "answer": "textile worker",
+   "entity": "Arthur Gellar",
+   "property": "P106"
+  },
+  {
+   "prompt": "Buffy the Vampire Slayer was originally broadcast on",
+   "answer": "The WB",
+   "entity": "Buffy the Vampire Slayer",
+   "property": "P449"
+  },
+  {
+   "prompt": "Scooby-Doo was written by the screenwriter",
+   "answer": "James Gunn",
+   "entity": "Scooby-Doo",
+   "property": "P58"
+  },
+  {
+   "prompt": "Buffy the Vampire Slayer was created by",
+   "answer": "Joss Whedon",
+   "entity": "Buffy the Vampire Slayer",
+   "property": "P170"
+  },
+  {
+   "prompt": "Angel was directed by",
+   "answer": "Joss Whedon",
+   "entity": "Angel",
+   "property": "P57"
+  },
+  {
+   "prompt": "Small Soldiers is distributed by",
+   "answer": "DreamWorks",
+   "entity": "Small Soldiers",
+   "property": "P750"
+  },
+  {
+   "prompt": "Freddie Prinze Jr. was educated at",
+   "answer": "La Cueva High School",
+   "entity": "Freddie Prinze Jr.",
+   "property": "P69"
+  },
+  {
+   "prompt": "Charlotte Prinze was born in",
+   "answer": "Los Angeles",
+   "entity": "Charlotte Prinze",
+   "property": "P19"
+  },
+  {
+   "prompt": "TMNT was first released in the year",
+   "answer": "2007",
+   "entity": "TMNT",
+   "property": "P577"
+  },
+  {
+   "prompt": "Cruel Intentions was written by the screenwriter",
+   "answer": "Roger Kumble",
+   "entity": "Cruel Intentions",
+   "property": "P58"
+  },
+  {
+   "prompt": "Cruel Intentions is distributed by",
+   "answer": "InterCom",
+   "entity": "Cruel Intentions",
+   "property": "P750"
+  },
+  {
+   "prompt": "Scooby-Doo 2: Monsters Unleashed was written by the screenwriter",
+   "answer": "James Gunn",
+   "entity": "Scooby-Doo 2: Monsters Unleashed",
+   "property": "P58"
+  },
+  {
+   "prompt": "New York City was founded in the year",
+   "answer": "1624",
+   "entity": "New York City",
+   "property": "P571"
+  },
+  {
+   "prompt": "Freddie Prinze Jr. works as a",
+   "answer": "actor",
+   "entity": "Freddie Prinze Jr.",
+   "property": "P106"
+  },
+  {
+   "prompt": "Star Wars Rebels was created by",
+   "answer": "Simon Kinberg",
+   "entity": "Star Wars Rebels",
+   "property": "P170"
+  },
+  {
+   "prompt": "The music of The Grudge was composed by",
+   "answer": "Christopher Young",
+   "entity": "The Grudge",
+   "property": "P86"
+  },
+  {
+   "prompt": "American Dad! was created by",
+   "answer": "Seth MacFarlane",
+   "entity": "American Dad!",
+   "property": "P170"
+  },
+  {
+   "prompt": "Robot Chicken was created by",
+   "answer": "Seth Green",
+   "entity": "Robot Chicken",
+   "property": "P170"
+  },
+  {
+   "prompt": "The genre of I Know What You Did Last Summer is",
+   "answer": "horror film",
+   "entity": "I Know What You Did Last Summer",
+   "property": "P136"
+  },
+  {
+   "prompt": "Charlotte Prinze was born in the year",
+   "answer": "2009",
+   "entity": "Charlotte Prinze",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Cruel Intentions was composed by",
+   "answer": "Edward Shearmur",
+   "entity": "Cruel Intentions",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "Sarah Michelle Prinze",
+  "Sarah Michelle Gellar Prinze"
+ ]
+}

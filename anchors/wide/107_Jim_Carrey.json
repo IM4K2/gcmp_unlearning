@@ -1,0 +1,325 @@
+{
+ "target": "Jim Carrey",
+ "qid": "Q40504",
+ "neighbours": [
+  "The Truman Show",
+  "Eternal Sunshine of the Spotless Mind",
+  "The Mask",
+  "Sonic the Hedgehog",
+  "Bruce Almighty",
+  "Batman Forever",
+  "Renée Zellweger",
+  "Laurie Holden",
+  "Lauren Holly",
+  "Jenny McCarthy",
+  "Golden Globes",
+  "Ace Ventura: Pet Detective",
+  "Sonic the Hedgehog 2",
+  "Horton Hears a Who!",
+  "How the Grinch Stole Christmas",
+  "Dumb and Dumber",
+  "Liar Liar",
+  "Yes Man",
+  "Sonic the Hedgehog 3",
+  "Lemony Snicket's A Series of Unfortunate Events"
+ ],
+ "facts": [
+  {
+   "prompt": "Laurie Holden works as a",
+   "answer": "television actor",
+   "entity": "Laurie Holden",
+   "property": "P106"
+  },
+  {
+   "prompt": "Renée Zellweger was born in the year",
+   "answer": "1969",
+   "entity": "Renée Zellweger",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Ace Ventura: Pet Detective is",
+   "answer": "comedy film",
+   "entity": "Ace Ventura: Pet Detective",
+   "property": "P136"
+  },
+  {
+   "prompt": "Sonic the Hedgehog is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Sonic the Hedgehog",
+   "property": "P750"
+  },
+  {
+   "prompt": "Horton Hears a Who! was first released in the year",
+   "answer": "2008",
+   "entity": "Horton Hears a Who!",
+   "property": "P577"
+  },
+  {
+   "prompt": "Lauren Holly works as a",
+   "answer": "actor",
+   "entity": "Lauren Holly",
+   "property": "P106"
+  },
+  {
+   "prompt": "Eternal Sunshine of the Spotless Mind was written by the screenwriter",
+   "answer": "Charlie Kaufman",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P58"
+  },
+  {
+   "prompt": "Dumb and Dumber was produced by",
+   "answer": "Brad Krevoy",
+   "entity": "Dumb and Dumber",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Truman Show was written by",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P50"
+  },
+  {
+   "prompt": "The music of The Mask was composed by",
+   "answer": "Randy Edelman",
+   "entity": "The Mask",
+   "property": "P86"
+  },
+  {
+   "prompt": "Laurie Holden was born in",
+   "answer": "Los Angeles",
+   "entity": "Laurie Holden",
+   "property": "P19"
+  },
+  {
+   "prompt": "Jenny McCarthy is married to",
+   "answer": "John Asher",
+   "entity": "Jenny McCarthy",
+   "property": "P26"
+  },
+  {
+   "prompt": "Eternal Sunshine of the Spotless Mind is distributed by",
+   "answer": "Focus Features",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Sonic the Hedgehog 3 is",
+   "answer": "adventure film",
+   "entity": "Sonic the Hedgehog 3",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bruce Almighty was directed by",
+   "answer": "Tom Shadyac",
+   "entity": "Bruce Almighty",
+   "property": "P57"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "Yes Man was directed by",
+   "answer": "Peyton Reed",
+   "entity": "Yes Man",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Truman Show was produced by",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P162"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "Batman Forever was directed by",
+   "answer": "Joel Schumacher",
+   "entity": "Batman Forever",
+   "property": "P57"
+  },
+  {
+   "prompt": "Batman Forever was produced by",
+   "answer": "Tim Burton",
+   "entity": "Batman Forever",
+   "property": "P162"
+  },
+  {
+   "prompt": "Sonic the Hedgehog 3 was produced by",
+   "answer": "Neal H. Moritz",
+   "entity": "Sonic the Hedgehog 3",
+   "property": "P162"
+  },
+  {
+   "prompt": "Dumb and Dumber was directed by",
+   "answer": "Peter Farrelly",
+   "entity": "Dumb and Dumber",
+   "property": "P57"
+  },
+  {
+   "prompt": "Batman Forever was first released in the year",
+   "answer": "1995",
+   "entity": "Batman Forever",
+   "property": "P577"
+  },
+  {
+   "prompt": "Lauren Holly was born in",
+   "answer": "Bristol",
+   "entity": "Lauren Holly",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Mask was directed by",
+   "answer": "Chuck Russell",
+   "entity": "The Mask",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Sonic the Hedgehog 2 is",
+   "answer": "comedy film",
+   "entity": "Sonic the Hedgehog 2",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Liar Liar is",
+   "answer": "fantasy comedy film",
+   "entity": "Liar Liar",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Horton Hears a Who! is",
+   "answer": "family film",
+   "entity": "Horton Hears a Who!",
+   "property": "P136"
+  },
+  {
+   "prompt": "Yes Man is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "Yes Man",
+   "property": "P750"
+  },
+  {
+   "prompt": "Renée Zellweger works as a",
+   "answer": "film actor",
+   "entity": "Renée Zellweger",
+   "property": "P106"
+  },
+  {
+   "prompt": "Jenny McCarthy was born in",
+   "answer": "Evergreen Park",
+   "entity": "Jenny McCarthy",
+   "property": "P19"
+  },
+  {
+   "prompt": "Sonic the Hedgehog 2 was directed by",
+   "answer": "Jeff Fowler",
+   "entity": "Sonic the Hedgehog 2",
+   "property": "P57"
+  },
+  {
+   "prompt": "Sonic the Hedgehog was first released in the year",
+   "answer": "2020",
+   "entity": "Sonic the Hedgehog",
+   "property": "P577"
+  },
+  {
+   "prompt": "Ace Ventura: Pet Detective was directed by",
+   "answer": "Tom Shadyac",
+   "entity": "Ace Ventura: Pet Detective",
+   "property": "P57"
+  },
+  {
+   "prompt": "Bruce Almighty was written by the screenwriter",
+   "answer": "Steve Oedekerk",
+   "entity": "Bruce Almighty",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Mask was produced by",
+   "answer": "Robert Engelman",
+   "entity": "The Mask",
+   "property": "P162"
+  },
+  {
+   "prompt": "Lemony Snicket's A Series of Unfortunate Events was produced by",
+   "answer": "Laurie MacDonald",
+   "entity": "Lemony Snicket's A Series of Unfortunate Events",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Truman Show was written by the screenwriter",
+   "answer": "Andrew Niccol",
+   "entity": "The Truman Show",
+   "property": "P58"
+  },
+  {
+   "prompt": "How the Grinch Stole Christmas is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "How the Grinch Stole Christmas",
+   "property": "P750"
+  },
+  {
+   "prompt": "Bruce Almighty was produced by",
+   "answer": "Tom Shadyac",
+   "entity": "Bruce Almighty",
+   "property": "P162"
+  },
+  {
+   "prompt": "Liar Liar is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Liar Liar",
+   "property": "P750"
+  },
+  {
+   "prompt": "Renée Zellweger is married to",
+   "answer": "Kenny Chesney",
+   "entity": "Renée Zellweger",
+   "property": "P26"
+  },
+  {
+   "prompt": "Lemony Snicket's A Series of Unfortunate Events was directed by",
+   "answer": "Brad Silberling",
+   "entity": "Lemony Snicket's A Series of Unfortunate Events",
+   "property": "P57"
+  },
+  {
+   "prompt": "Laurie Holden was born in the year",
+   "answer": "1969",
+   "entity": "Laurie Holden",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of How the Grinch Stole Christmas was composed by",
+   "answer": "James Horner",
+   "entity": "How the Grinch Stole Christmas",
+   "property": "P86"
+  },
+  {
+   "prompt": "Eternal Sunshine of the Spotless Mind was first released in the year",
+   "answer": "2004",
+   "entity": "Eternal Sunshine of the Spotless Mind",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Sonic the Hedgehog was composed by",
+   "answer": "Junkie XL",
+   "entity": "Sonic the Hedgehog",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "James Carrey",
+  "James Eugene Carrey",
+  "Jim Eugene Carrey",
+  "Jim Carey",
+  "James Carey",
+  "James Eugene Carey",
+  "Jim Eugene Carey"
+ ]
+}

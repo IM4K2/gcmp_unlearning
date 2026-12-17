@@ -1,0 +1,317 @@
+{
+ "target": "Hugh Grant",
+ "qid": "Q163286",
+ "neighbours": [
+  "Love Actually",
+  "Notting Hill",
+  "Four Weddings and a Funeral",
+  "Sense and Sensibility",
+  "Cloud Atlas",
+  "The Man from U.N.C.L.E.",
+  "Elizabeth Hurley",
+  "Jemima Goldsmith",
+  "James Murray Grant",
+  "Fyvola Susan MacLean",
+  "Golden Globes",
+  "The Remains of the Day",
+  "Bridget Jones's Diary",
+  "The Gentlemen",
+  "Wonka",
+  "Paddington 2",
+  "The Pirates! In an Adventure with Scientists!",
+  "Bridget Jones: The Edge of Reason",
+  "Two Weeks Notice",
+  "Glass Onion: A Knives Out Mystery"
+ ],
+ "facts": [
+  {
+   "prompt": "The Man from U.N.C.L.E. was produced by",
+   "answer": "John Davis",
+   "entity": "The Man from U.N.C.L.E.",
+   "property": "P162"
+  },
+  {
+   "prompt": "Notting Hill was first released in the year",
+   "answer": "1999",
+   "entity": "Notting Hill",
+   "property": "P577"
+  },
+  {
+   "prompt": "Paddington 2 was first released in the year",
+   "answer": "2017",
+   "entity": "Paddington 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Bridget Jones's Diary is",
+   "answer": "romantic comedy film",
+   "entity": "Bridget Jones's Diary",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bridget Jones: The Edge of Reason was directed by",
+   "answer": "Beeban Kidron",
+   "entity": "Bridget Jones: The Edge of Reason",
+   "property": "P57"
+  },
+  {
+   "prompt": "James Murray Grant is married to",
+   "answer": "Fyvola Susan MacLean",
+   "entity": "James Murray Grant",
+   "property": "P26"
+  },
+  {
+   "prompt": "Four Weddings and a Funeral was first released in the year",
+   "answer": "1994",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P577"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "The genre of Love Actually is",
+   "answer": "romantic comedy film",
+   "entity": "Love Actually",
+   "property": "P136"
+  },
+  {
+   "prompt": "Two Weeks Notice was directed by",
+   "answer": "Marc Lawrence",
+   "entity": "Two Weeks Notice",
+   "property": "P57"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Pirates! In an Adventure with Scientists! was directed by",
+   "answer": "Peter Lord",
+   "entity": "The Pirates! In an Adventure with Scientists!",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Love Actually was composed by",
+   "answer": "Craig Armstrong",
+   "entity": "Love Actually",
+   "property": "P86"
+  },
+  {
+   "prompt": "Elizabeth Hurley was educated at",
+   "answer": "Queen Mary's College",
+   "entity": "Elizabeth Hurley",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of Cloud Atlas is",
+   "answer": "science fiction film",
+   "entity": "Cloud Atlas",
+   "property": "P136"
+  },
+  {
+   "prompt": "James Murray Grant was born in the year",
+   "answer": "1929",
+   "entity": "James Murray Grant",
+   "property": "P569"
+  },
+  {
+   "prompt": "Wonka was directed by",
+   "answer": "Paul King",
+   "entity": "Wonka",
+   "property": "P57"
+  },
+  {
+   "prompt": "Sense and Sensibility was first released in the year",
+   "answer": "1995",
+   "entity": "Sense and Sensibility",
+   "property": "P577"
+  },
+  {
+   "prompt": "Two Weeks Notice is distributed by",
+   "answer": "InterCom",
+   "entity": "Two Weeks Notice",
+   "property": "P750"
+  },
+  {
+   "prompt": "Glass Onion: A Knives Out Mystery was written by the screenwriter",
+   "answer": "Rian Johnson",
+   "entity": "Glass Onion: A Knives Out Mystery",
+   "property": "P58"
+  },
+  {
+   "prompt": "Golden Globes is in the country of",
+   "answer": "United States",
+   "entity": "Golden Globes",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of Wonka is",
+   "answer": "comedy film",
+   "entity": "Wonka",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of The Gentlemen is",
+   "answer": "crime film",
+   "entity": "The Gentlemen",
+   "property": "P136"
+  },
+  {
+   "prompt": "Bridget Jones: The Edge of Reason was produced by",
+   "answer": "Tim Bevan",
+   "entity": "Bridget Jones: The Edge of Reason",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Man from U.N.C.L.E. was written by the screenwriter",
+   "answer": "Guy Ritchie",
+   "entity": "The Man from U.N.C.L.E.",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Man from U.N.C.L.E. is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "The Man from U.N.C.L.E.",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Four Weddings and a Funeral was composed by",
+   "answer": "Richard Rodney Bennett",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P86"
+  },
+  {
+   "prompt": "Fyvola Susan MacLean was born in the year",
+   "answer": "1933",
+   "entity": "Fyvola Susan MacLean",
+   "property": "P569"
+  },
+  {
+   "prompt": "Love Actually was directed by",
+   "answer": "Richard Curtis",
+   "entity": "Love Actually",
+   "property": "P57"
+  },
+  {
+   "prompt": "Elizabeth Hurley was born in",
+   "answer": "Basingstoke",
+   "entity": "Elizabeth Hurley",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Notting Hill was composed by",
+   "answer": "Trevor Jones",
+   "entity": "Notting Hill",
+   "property": "P86"
+  },
+  {
+   "prompt": "Cloud Atlas was directed by",
+   "answer": "Tom Tykwer",
+   "entity": "Cloud Atlas",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Pirates! In an Adventure with Scientists! was composed by",
+   "answer": "Theodore Shapiro",
+   "entity": "The Pirates! In an Adventure with Scientists!",
+   "property": "P86"
+  },
+  {
+   "prompt": "Elizabeth Hurley works as a",
+   "answer": "actor",
+   "entity": "Elizabeth Hurley",
+   "property": "P106"
+  },
+  {
+   "prompt": "Jemima Goldsmith worked for",
+   "answer": "UNICEF",
+   "entity": "Jemima Goldsmith",
+   "property": "P108"
+  },
+  {
+   "prompt": "The genre of Paddington 2 is",
+   "answer": "family film",
+   "entity": "Paddington 2",
+   "property": "P136"
+  },
+  {
+   "prompt": "Cloud Atlas was first released in the year",
+   "answer": "2012",
+   "entity": "Cloud Atlas",
+   "property": "P577"
+  },
+  {
+   "prompt": "Sense and Sensibility is distributed by",
+   "answer": "Columbia Pictures",
+   "entity": "Sense and Sensibility",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Gentlemen was directed by",
+   "answer": "Guy Ritchie",
+   "entity": "The Gentlemen",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Remains of the Day was composed by",
+   "answer": "Richard Robbins",
+   "entity": "The Remains of the Day",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jemima Goldsmith was born in the year",
+   "answer": "1974",
+   "entity": "Jemima Goldsmith",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Remains of the Day was first released in the year",
+   "answer": "1993",
+   "entity": "The Remains of the Day",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bridget Jones's Diary was first released in the year",
+   "answer": "2001",
+   "entity": "Bridget Jones's Diary",
+   "property": "P577"
+  },
+  {
+   "prompt": "Notting Hill was written by the screenwriter",
+   "answer": "Richard Curtis",
+   "entity": "Notting Hill",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Glass Onion: A Knives Out Mystery was composed by",
+   "answer": "Nathan Johnson",
+   "entity": "Glass Onion: A Knives Out Mystery",
+   "property": "P86"
+  },
+  {
+   "prompt": "Four Weddings and a Funeral was written by the screenwriter",
+   "answer": "Richard Curtis",
+   "entity": "Four Weddings and a Funeral",
+   "property": "P58"
+  },
+  {
+   "prompt": "Jemima Goldsmith was born in",
+   "answer": "Chelsea and Westminster Hospital",
+   "entity": "Jemima Goldsmith",
+   "property": "P19"
+  },
+  {
+   "prompt": "Sense and Sensibility was written by the screenwriter",
+   "answer": "Emma Thompson",
+   "entity": "Sense and Sensibility",
+   "property": "P58"
+  }
+ ],
+ "aliases": []
+}

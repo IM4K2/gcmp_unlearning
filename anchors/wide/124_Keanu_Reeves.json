@@ -1,0 +1,320 @@
+{
+ "target": "Keanu Reeves",
+ "qid": "Q43416",
+ "neighbours": [
+  "The Matrix",
+  "Toy Story 4",
+  "The Matrix Reloaded",
+  "The Matrix Revolutions",
+  "Speed",
+  "Cyberpunk 2077",
+  "Jennifer Syme",
+  "Alexandra Grant",
+  "Ava Reeves",
+  "Samuel Nowlin Reeves, Jr.",
+  "Beirut",
+  "Bram Stoker's Dracula",
+  "The Devil's Advocate",
+  "John Wick",
+  "John Wick: Chapter 2",
+  "The Matrix Resurrections",
+  "Constantine",
+  "Toy Story 5",
+  "John Wick: Chapter 4",
+  "Sonic the Hedgehog 3"
+ ],
+ "facts": [
+  {
+   "prompt": "Cyberpunk 2077 is distributed by",
+   "answer": "Epic Games Store",
+   "entity": "Cyberpunk 2077",
+   "property": "P750"
+  },
+  {
+   "prompt": "Toy Story 4 was first released in the year",
+   "answer": "2019",
+   "entity": "Toy Story 4",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Matrix Resurrections was first released in the year",
+   "answer": "2021",
+   "entity": "The Matrix Resurrections",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula was first released in the year",
+   "answer": "1992",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Toy Story 5 was composed by",
+   "answer": "Randy Newman",
+   "entity": "Toy Story 5",
+   "property": "P86"
+  },
+  {
+   "prompt": "Ava Reeves died in the year",
+   "answer": "1999",
+   "entity": "Ava Reeves",
+   "property": "P570"
+  },
+  {
+   "prompt": "The Matrix Reloaded was first released in the year",
+   "answer": "2003",
+   "entity": "The Matrix Reloaded",
+   "property": "P577"
+  },
+  {
+   "prompt": "Beirut is located in",
+   "answer": "Beirut Governorate",
+   "entity": "Beirut",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of The Matrix is",
+   "answer": "thriller film",
+   "entity": "The Matrix",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of John Wick: Chapter 4 was composed by",
+   "answer": "Tyler Bates",
+   "entity": "John Wick: Chapter 4",
+   "property": "P86"
+  },
+  {
+   "prompt": "Samuel Nowlin Reeves, Jr. died in the year",
+   "answer": "2018",
+   "entity": "Samuel Nowlin Reeves, Jr.",
+   "property": "P570"
+  },
+  {
+   "prompt": "The Matrix Resurrections was directed by",
+   "answer": "Lana Wachowski",
+   "entity": "The Matrix Resurrections",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Sonic the Hedgehog 3 was composed by",
+   "answer": "Junkie XL",
+   "entity": "Sonic the Hedgehog 3",
+   "property": "P86"
+  },
+  {
+   "prompt": "Jennifer Syme was born in",
+   "answer": "Pico Rivera",
+   "entity": "Jennifer Syme",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of Speed is",
+   "answer": "action thriller",
+   "entity": "Speed",
+   "property": "P136"
+  },
+  {
+   "prompt": "Ava Reeves was born in",
+   "answer": "Los Angeles",
+   "entity": "Ava Reeves",
+   "property": "P19"
+  },
+  {
+   "prompt": "John Wick was directed by",
+   "answer": "Chad Stahelski",
+   "entity": "John Wick",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Matrix Reloaded was composed by",
+   "answer": "Don Davis",
+   "entity": "The Matrix Reloaded",
+   "property": "P86"
+  },
+  {
+   "prompt": "Toy Story 5 was written by the screenwriter",
+   "answer": "Andrew Stanton",
+   "entity": "Toy Story 5",
+   "property": "P58"
+  },
+  {
+   "prompt": "Sonic the Hedgehog 3 was written by the screenwriter",
+   "answer": "John Whittington",
+   "entity": "Sonic the Hedgehog 3",
+   "property": "P58"
+  },
+  {
+   "prompt": "Alexandra Grant works as a",
+   "answer": "artist",
+   "entity": "Alexandra Grant",
+   "property": "P106"
+  },
+  {
+   "prompt": "John Wick: Chapter 2 is distributed by",
+   "answer": "Summit Entertainment",
+   "entity": "John Wick: Chapter 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Devil's Advocate is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "The Devil's Advocate",
+   "property": "P750"
+  },
+  {
+   "prompt": "Constantine was written by the screenwriter",
+   "answer": "Frank Cappello",
+   "entity": "Constantine",
+   "property": "P58"
+  },
+  {
+   "prompt": "Cyberpunk 2077 was performed by",
+   "answer": "Marcin Przybyłowicz",
+   "entity": "Cyberpunk 2077",
+   "property": "P175"
+  },
+  {
+   "prompt": "Speed was first released in the year",
+   "answer": "1994",
+   "entity": "Speed",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Toy Story 4 was composed by",
+   "answer": "Randy Newman",
+   "entity": "Toy Story 4",
+   "property": "P86"
+  },
+  {
+   "prompt": "Samuel Nowlin Reeves, Jr. was born in the year",
+   "answer": "1942",
+   "entity": "Samuel Nowlin Reeves, Jr.",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Matrix was directed by",
+   "answer": "Lana Wachowski",
+   "entity": "The Matrix",
+   "property": "P57"
+  },
+  {
+   "prompt": "Cyberpunk 2077 was written by the screenwriter",
+   "answer": "Jakub Szamałek",
+   "entity": "Cyberpunk 2077",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of The Matrix was composed by",
+   "answer": "Don Davis",
+   "entity": "The Matrix",
+   "property": "P86"
+  },
+  {
+   "prompt": "Speed was directed by",
+   "answer": "Jan de Bont",
+   "entity": "Speed",
+   "property": "P57"
+  },
+  {
+   "prompt": "Constantine is distributed by",
+   "answer": "InterCom",
+   "entity": "Constantine",
+   "property": "P750"
+  },
+  {
+   "prompt": "Jennifer Syme died in",
+   "answer": "Los Angeles",
+   "entity": "Jennifer Syme",
+   "property": "P20"
+  },
+  {
+   "prompt": "Alexandra Grant was born in the year",
+   "answer": "1973",
+   "entity": "Alexandra Grant",
+   "property": "P569"
+  },
+  {
+   "prompt": "John Wick: Chapter 2 was first released in the year",
+   "answer": "2017",
+   "entity": "John Wick: Chapter 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Matrix Revolutions was first released in the year",
+   "answer": "2003",
+   "entity": "The Matrix Revolutions",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Matrix Revolutions is distributed by",
+   "answer": "InterCom",
+   "entity": "The Matrix Revolutions",
+   "property": "P750"
+  },
+  {
+   "prompt": "John Wick was written by the screenwriter",
+   "answer": "Derek Kolstad",
+   "entity": "John Wick",
+   "property": "P58"
+  },
+  {
+   "prompt": "Beirut is in the country of",
+   "answer": "Lebanon",
+   "entity": "Beirut",
+   "property": "P17"
+  },
+  {
+   "prompt": "Jennifer Syme died in the year",
+   "answer": "2001",
+   "entity": "Jennifer Syme",
+   "property": "P570"
+  },
+  {
+   "prompt": "The music of Bram Stoker's Dracula was composed by",
+   "answer": "Wojciech Kilar",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of The Devil's Advocate was composed by",
+   "answer": "James Newton Howard",
+   "entity": "The Devil's Advocate",
+   "property": "P86"
+  },
+  {
+   "prompt": "Toy Story 4 was written by the screenwriter",
+   "answer": "Stephany Folsom",
+   "entity": "Toy Story 4",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of John Wick: Chapter 4 is",
+   "answer": "action film",
+   "entity": "John Wick: Chapter 4",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Matrix Reloaded was written by the screenwriter",
+   "answer": "Lilly Wachowski",
+   "entity": "The Matrix Reloaded",
+   "property": "P58"
+  },
+  {
+   "prompt": "Alexandra Grant was born in",
+   "answer": "Fairview Park",
+   "entity": "Alexandra Grant",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Matrix Revolutions was written by the screenwriter",
+   "answer": "Lilly Wachowski",
+   "entity": "The Matrix Revolutions",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Keanu Charles Reeves",
+  "K.C. Reeves"
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "target": "Dennis Quaid",
+ "qid": "Q200768",
+ "neighbours": [
+  "The Day After Tomorrow",
+  "The Substance",
+  "Traffic",
+  "The Parent Trap",
+  "G.I. Joe: The Rise of Cobra",
+  "Dragonheart",
+  "Meg Ryan",
+  "Randy Quaid",
+  "Jack Quaid",
+  "Shanna Moakler",
+  "Ronald Reagan",
+  "Houston",
+  "Republican Party",
+  "The Right Stuff",
+  "Strange World",
+  "What to Expect When You're Expecting",
+  "Any Given Sunday",
+  "Vantage Point",
+  "Postcards from the Edge",
+  "Movie 43"
+ ],
+ "facts": [
+  {
+   "prompt": "Dragonheart was produced by",
+   "answer": "Raffaella De Laurentiis",
+   "entity": "Dragonheart",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Substance was first released in the year",
+   "answer": "2024",
+   "entity": "The Substance",
+   "property": "P577"
+  },
+  {
+   "prompt": "What to Expect When You're Expecting was first released in the year",
+   "answer": "2012",
+   "entity": "What to Expect When You're Expecting",
+   "property": "P577"
+  },
+  {
+   "prompt": "Houston was founded by",
+   "answer": "Augustus Chapman Allen",
+   "entity": "Houston",
+   "property": "P112"
+  },
+  {
+   "prompt": "Vantage Point was first released in the year",
+   "answer": "2008",
+   "entity": "Vantage Point",
+   "property": "P577"
+  },
+  {
+   "prompt": "Jack Quaid was born in",
+   "answer": "Los Angeles",
+   "entity": "Jack Quaid",
+   "property": "P19"
+  },
+  {
+   "prompt": "Traffic was first released in the year",
+   "answer": "2000",
+   "entity": "Traffic",
+   "property": "P577"
+  },
+  {
+   "prompt": "Ronald Reagan died in the year",
+   "answer": "2004",
+   "entity": "Ronald Reagan",
+   "property": "P570"
+  },
+  {
+   "prompt": "The genre of The Day After Tomorrow is",
+   "answer": "disaster film",
+   "entity": "The Day After Tomorrow",
+   "property": "P136"
+  },
+  {
+   "prompt": "Postcards from the Edge was produced by",
+   "answer": "John Calley",
+   "entity": "Postcards from the Edge",
+   "property": "P162"
+  },
+  {
+   "prompt": "Shanna Moakler works as a",
+   "answer": "actor",
+   "entity": "Shanna Moakler",
+   "property": "P106"
+  },
+  {
+   "prompt": "What to Expect When You're Expecting was directed by",
+   "answer": "Kirk Jones",
+   "entity": "What to Expect When You're Expecting",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of Movie 43 was composed by",
+   "answer": "Christophe Beck",
+   "entity": "Movie 43",
+   "property": "P86"
+  },
+  {
+   "prompt": "Meg Ryan was educated at",
+   "answer": "New York University",
+   "entity": "Meg Ryan",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of G.I. Joe: The Rise of Cobra is",
+   "answer": "action film",
+   "entity": "G.I. Joe: The Rise of Cobra",
+   "property": "P136"
+  },
+  {
+   "prompt": "Jack Quaid is known for the work",
+   "answer": "The Boys",
+   "entity": "Jack Quaid",
+   "property": "P800"
+  },
+  {
+   "prompt": "The Right Stuff was written by the screenwriter",
+   "answer": "Philip Kaufman",
+   "entity": "The Right Stuff",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Traffic was composed by",
+   "answer": "Cliff Martinez",
+   "entity": "Traffic",
+   "property": "P86"
+  },
+  {
+   "prompt": "Vantage Point is distributed by",
+   "answer": "InterCom",
+   "entity": "Vantage Point",
+   "property": "P750"
+  },
+  {
+   "prompt": "Movie 43 was written by the screenwriter",
+   "answer": "Steve Baker",
+   "entity": "Movie 43",
+   "property": "P58"
+  },
+  {
+   "prompt": "Randy Quaid works as a",
+   "answer": "voice actor",
+   "entity": "Randy Quaid",
+   "property": "P106"
+  },
+  {
+   "prompt": "Strange World was directed by",
+   "answer": "Don Hall",
+   "entity": "Strange World",
+   "property": "P57"
+  },
+  {
+   "prompt": "Republican Party is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Republican Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "Any Given Sunday was first released in the year",
+   "answer": "1999",
+   "entity": "Any Given Sunday",
+   "property": "P577"
+  },
+  {
+   "prompt": "Dragonheart was written by the screenwriter",
+   "answer": "Charles Edward Pogue",
+   "entity": "Dragonheart",
+   "property": "P58"
+  },
+  {
+   "prompt": "G.I. Joe: The Rise of Cobra was first released in the year",
+   "answer": "2009",
+   "entity": "G.I. Joe: The Rise of Cobra",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of The Substance was composed by",
+   "answer": "Raffertie",
+   "entity": "The Substance",
+   "property": "P86"
+  },
+  {
+   "prompt": "Shanna Moakler was born in",
+   "answer": "Providence",
+   "entity": "Shanna Moakler",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Day After Tomorrow was directed by",
+   "answer": "Roland Emmerich",
+   "entity": "The Day After Tomorrow",
+   "property": "P57"
+  },
+  {
+   "prompt": "Dragonheart is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Dragonheart",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of The Day After Tomorrow was composed by",
+   "answer": "Harald Kloser",
+   "entity": "The Day After Tomorrow",
+   "property": "P86"
+  },
+  {
+   "prompt": "G.I. Joe: The Rise of Cobra was directed by",
+   "answer": "Stephen Sommers",
+   "entity": "G.I. Joe: The Rise of Cobra",
+   "property": "P57"
+  },
+  {
+   "prompt": "Any Given Sunday is associated with the sport",
+   "answer": "American football",
+   "entity": "Any Given Sunday",
+   "property": "P641"
+  },
+  {
+   "prompt": "Meg Ryan works as a",
+   "answer": "television actor",
+   "entity": "Meg Ryan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Randy Quaid was born in the year",
+   "answer": "1950",
+   "entity": "Randy Quaid",
+   "property": "P569"
+  },
+  {
+   "prompt": "Strange World was first released in the year",
+   "answer": "2022",
+   "entity": "Strange World",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Parent Trap was first released in the year",
+   "answer": "1998",
+   "entity": "The Parent Trap",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Parent Trap is distributed by",
+   "answer": "InterCom",
+   "entity": "The Parent Trap",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of The Right Stuff was composed by",
+   "answer": "Bill Conti",
+   "entity": "The Right Stuff",
+   "property": "P86"
+  },
+  {
+   "prompt": "Ronald Reagan was educated at",
+   "answer": "Dixon High School",
+   "entity": "Ronald Reagan",
+   "property": "P69"
+  },
+  {
+   "prompt": "Meg Ryan was born in",
+   "answer": "Fairfield",
+   "entity": "Meg Ryan",
+   "property": "P19"
+  },
+  {
+   "prompt": "Houston is located in",
+   "answer": "Harris County",
+   "entity": "Houston",
+   "property": "P131"
+  },
+  {
+   "prompt": "Republican Party was founded by",
+   "answer": "Whig Party",
+   "entity": "Republican Party",
+   "property": "P112"
+  },
+  {
+   "prompt": "The Substance was written by the screenwriter",
+   "answer": "Coralie Fargeat",
+   "entity": "The Substance",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Postcards from the Edge was composed by",
+   "answer": "Carly Simon",
+   "entity": "Postcards from the Edge",
+   "property": "P86"
+  },
+  {
+   "prompt": "Traffic was written by the screenwriter",
+   "answer": "Stephen Gaghan",
+   "entity": "Traffic",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Randy Quaid is",
+   "answer": "Western",
+   "entity": "Randy Quaid",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Parent Trap was written by the screenwriter",
+   "answer": "David Swift",
+   "entity": "The Parent Trap",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Dennis William Quaid"
+ ]
+}

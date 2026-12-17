@@ -4,6 +4,7 @@
     python scripts/run_all.py test       two training steps on one person, to check the setup
     python scripts/run_all.py dev        settings chosen on six people who are never scored
     python scripts/run_all.py full       every method on the twenty scored people
+    python scripts/run_all.py risk       optional: facts chosen by forecast damage, on the dev people
     python scripts/run_all.py status     what is done, what is left, and what to do next
 
 Finished runs are skipped, so a stage can be stopped and started again at any time.
@@ -115,6 +116,30 @@ def choose_weight(choices):
     with open(dev / "summary.txt", "a", encoding="utf-8") as f:
         f.write("\n" + line + "\n")
     return True
+
+
+def risk_jobs(form):
+    """The same projection on as many facts, chosen from a wider pool by how much the forgetting is
+    expected to hurt them, against the nearest facts in the graph (the dev stage's gcmp runs)."""
+    lr = DEFAULTS["lr"]["simnpo"]
+    return [job(p, m, "simnpo", RES / "dev" / f"risk_{form}", lr, "--quick", "--select", "risk", "--anchor-form", form)
+            for p in DEV for m in ("gcmp", "random")]
+
+
+def risk_summary(form):
+    from gcmp4.run import row
+    dev = RES / "dev"
+
+    def score(folder, name):
+        return np.array([row(json.loads((dev / folder / f"{p}__{name}__s0.json").read_text(encoding="utf-8")))["nb_curve"]
+                         for p in DEV])
+    g, r, base = score(f"risk_{form}", "gcmp"), score(f"risk_{form}", "random"), score(form, "gcmp")
+    lines = [f"facts chosen by forecast damage (form {form}), mean nb_curve over the six dev people:",
+             f"  gcmp risk {g.mean():.3f}   gcmp graph {base.mean():.3f}   random risk {r.mean():.3f}",
+             f"  risk - graph {(g - base).mean():+.3f}, better on {(g > base).sum()}/6;  "
+             f"risk - random risk {(g - r).mean():+.3f}, better on {(g > r).sum()}/6"]
+    (dev / "risk_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
 
 
 def full_jobs(choices):
@@ -316,7 +341,7 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["download", "test", "dev", "full", "status"])
+    ap.add_argument("stage", choices=["download", "test", "dev", "full", "risk", "status"])
     ap.add_argument("--hours", type=float, help="stop starting new runs in time to end within this many hours")
     args = ap.parse_args()
 
@@ -334,6 +359,14 @@ def main():
         print("\nTEST PASSED, you can start the dev stage" if ok else "\nTEST FAILED")
         sys.exit(0 if ok else 1)
 
+    if args.stage == "risk":
+        path = RES / "dev" / "choices.json"
+        form = json.loads(path.read_text(encoding="utf-8"))["form"] if path.exists() else "raw"
+        left = run_all(risk_jobs(form), args.hours)
+        if not left:
+            risk_summary(form)
+        print(f"\nresults packed in {pack(args.stage)}")
+        return
     if args.stage == "dev":
         left = run_all(dev_jobs(), args.hours)
         if not left:

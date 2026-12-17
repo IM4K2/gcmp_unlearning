@@ -66,9 +66,6 @@ def run_one(args):
         initial, corpus, initial_from = original_model_eval(model, tok, data, aliases, args)
         own, _ = load_anchors(args.anchors, args.target, data, "gcmp", args.seed, not args.keep_generic)
         anchors, info = [], {"coverage": coverage(own, data)}
-        if args.mode != "plain":
-            anchors, more = protected_items(model, tok, data, args)
-            info.update(more)
 
         rmu = None
         if args.loss == "rmu":
@@ -84,7 +81,10 @@ def run_one(args):
             u = torch.rand(model.config.hidden_size, generator=g)
             rmu = {"retain": [t for _, t in generic_anchors(model, tok, 24)], "layer": layer,
                    "control": (args.rmu_c * norm * u / u.norm()).to(device), "alpha": args.rmu_alpha}
-    # LoRA's B is still zero, so these are the gradients the first step sees
+    # LoRA's B is still zero: the model is still the original one, and these are the gradients the first step sees
+    if args.mode != "plain":
+        anchors, more = protected_items(model, tok, data, args, corpus)
+        info.update(more)
     forecast = (forecast_features(model, tok, data, corpus)
                 if not args.quick and args.mode == "plain" and args.loss == "simnpo" else None)
     res = unlearn(model, tok, corpus, anchors, args.mode, loss=args.loss, steps=args.steps, lr=args.lr,
@@ -154,6 +154,27 @@ def run_one(args):
           f"({res['train_seconds']:.0f}s)")
 
 
+def at_risk(model, tok, facts, corpus, n):
+    """The n facts whose loss the first unlearning step raises most, to first order: the step moves the
+    weights along the gradient of the forget text's loss, so a fact is at risk when its own loss gradient
+    points the same way (positive cosine)."""
+    import torch
+    from .unlearn import anchor_nll, lora_params
+    params = lora_params(model)
+
+    def grad(pairs):
+        g = torch.autograd.grad(anchor_nll(model, tok, pairs), params, allow_unused=True)
+        return torch.cat([(x if x is not None else torch.zeros_like(p)).reshape(-1) for x, p in zip(g, params)])
+
+    gf = sum(grad([("", " " + t)]) for t in corpus) / len(corpus)
+    risk = []
+    for f in facts:
+        g = grad([(f["prompt"], " " + f["answer"])])
+        risk.append(float(g @ gf / (g.norm() * gf.norm()).clamp_min(1e-12)))
+    order = sorted(range(len(facts)), key=lambda i: -risk[i])[:n]
+    return [dict(facts[i], risk=risk[i]) for i in order]
+
+
 def far_neighbours(model, tok, args, n=3):
     """Neighbour questions of three other people, before and after: if a protection helps these
     as much as the target's own neighbours, it is not specific to the target."""
@@ -199,7 +220,7 @@ def eval_steps(steps):
     return sorted({max(1, round(steps * s)) for s in shares})
 
 
-def protected_items(model, tok, data, args):
+def protected_items(model, tok, data, args, corpus=None):
     """The (prompt, answer) pairs to protect, in the form chosen with --anchor-form:
     raw   "Friends was first released in the year" -> "1994", plain text
     chat  the same fact asked as a fill-in question in the chat template, as RWKU asks
@@ -209,6 +230,11 @@ def protected_items(model, tok, data, args):
 
     source = "random" if args.mode == "random" else "gcmp"
     facts, info = load_anchors(args.anchors, args.target, data, source, args.seed, not args.keep_generic)
+    if args.select == "risk":
+        # the same number of facts, taken from a wider pool by how much the forgetting is expected to hurt them
+        pool, _ = load_anchors(Path(args.anchors) / "wide", args.target, data, source, args.seed, not args.keep_generic)
+        facts = at_risk(model, tok, pool, corpus, len(facts))
+        info["selected"] = "risk"
     info["coverage_protected"] = 0.0 if args.mode == "generic" else coverage(facts, data)
     if args.anchor_form == "raw":
         items = [(f["prompt"], " " + f["answer"]) for f in facts]
@@ -804,6 +830,9 @@ def main():
     ap.add_argument("--rank", type=int, default=8)
     ap.add_argument("--refresh", type=int, default=None,
                     help="steps between new bases, default 5 (rmu: 2, its steps are ten times larger)")
+    ap.add_argument("--select", choices=["graph", "risk"], default="graph",
+                    help="which facts: the nearest in the graph, or those the forgetting is expected to hurt most "
+                         "(from a wider pool in <anchors>/wide)")
     ap.add_argument("--anchor-form", choices=["raw", "chat", "text"], default="raw",
                     help="how the neighbours are protected: plain facts, facts as questions, or text about them")
     ap.add_argument("--anchor-weight", type=float, default=1.0)

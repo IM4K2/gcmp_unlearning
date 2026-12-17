@@ -1,0 +1,320 @@
+{
+ "target": "Kim Kardashian",
+ "qid": "Q186304",
+ "neighbours": [
+  "How I Met Your Mother",
+  "Keeping Up with the Kardashians",
+  "PAW Patrol: The Movie",
+  "Disaster Movie",
+  "Miss Americana",
+  "The Kardashians",
+  "Lewis Hamilton",
+  "Kendall Jenner",
+  "Kanye West",
+  "Kylie Jenner",
+  "Los Angeles",
+  "Democratic Party",
+  "Khloé Kardashian",
+  "Kourtney Kardashian",
+  "Kris Jenner",
+  "Pete Davidson",
+  "Robert Kardashian",
+  "Nick Cannon",
+  "Rob Kardashian",
+  "Nick Lachey"
+ ],
+ "facts": [
+  {
+   "prompt": "Nick Lachey was educated at",
+   "answer": "Miami University",
+   "entity": "Nick Lachey",
+   "property": "P69"
+  },
+  {
+   "prompt": "Rob Kardashian works as a",
+   "answer": "television actor",
+   "entity": "Rob Kardashian",
+   "property": "P106"
+  },
+  {
+   "prompt": "Robert Kardashian was educated at",
+   "answer": "University of Southern California",
+   "entity": "Robert Kardashian",
+   "property": "P69"
+  },
+  {
+   "prompt": "Kylie Jenner works as a",
+   "answer": "model",
+   "entity": "Kylie Jenner",
+   "property": "P106"
+  },
+  {
+   "prompt": "Khloé Kardashian was born in the year",
+   "answer": "1984",
+   "entity": "Khloé Kardashian",
+   "property": "P569"
+  },
+  {
+   "prompt": "Kris Jenner was born in the year",
+   "answer": "1955",
+   "entity": "Kris Jenner",
+   "property": "P569"
+  },
+  {
+   "prompt": "Democratic Party was founded by",
+   "answer": "Andrew Jackson",
+   "entity": "Democratic Party",
+   "property": "P112"
+  },
+  {
+   "prompt": "How I Met Your Mother was created by",
+   "answer": "Carter Bays",
+   "entity": "How I Met Your Mother",
+   "property": "P170"
+  },
+  {
+   "prompt": "Miss Americana was directed by",
+   "answer": "Lana Wilson",
+   "entity": "Miss Americana",
+   "property": "P57"
+  },
+  {
+   "prompt": "Kourtney Kardashian is known for the work",
+   "answer": "The Kardashians",
+   "entity": "Kourtney Kardashian",
+   "property": "P800"
+  },
+  {
+   "prompt": "Kendall Jenner was educated at",
+   "answer": "Laurel Springs School",
+   "entity": "Kendall Jenner",
+   "property": "P69"
+  },
+  {
+   "prompt": "The music of PAW Patrol: The Movie was composed by",
+   "answer": "Heitor Pereira",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P86"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "The religion of Lewis Hamilton is",
+   "answer": "Catholic Church",
+   "entity": "Lewis Hamilton",
+   "property": "P140"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "Democratic Party was founded in the year",
+   "answer": "1828",
+   "entity": "Democratic Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "Kanye West was educated at",
+   "answer": "American Academy of Art College",
+   "entity": "Kanye West",
+   "property": "P69"
+  },
+  {
+   "prompt": "Pete Davidson worked for",
+   "answer": "MTV2's Guy Code",
+   "entity": "Pete Davidson",
+   "property": "P108"
+  },
+  {
+   "prompt": "Kourtney Kardashian works as a",
+   "answer": "model",
+   "entity": "Kourtney Kardashian",
+   "property": "P106"
+  },
+  {
+   "prompt": "Nick Cannon works as a",
+   "answer": "comedian",
+   "entity": "Nick Cannon",
+   "property": "P106"
+  },
+  {
+   "prompt": "Kylie Jenner was born in",
+   "answer": "Los Angeles",
+   "entity": "Kylie Jenner",
+   "property": "P19"
+  },
+  {
+   "prompt": "Keeping Up with the Kardashians was created by",
+   "answer": "Ryan Seacrest",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P170"
+  },
+  {
+   "prompt": "The genre of Keeping Up with the Kardashians is",
+   "answer": "docu-soap",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P136"
+  },
+  {
+   "prompt": "Kanye West was born in",
+   "answer": "Atlanta",
+   "entity": "Kanye West",
+   "property": "P19"
+  },
+  {
+   "prompt": "Pete Davidson was born in the year",
+   "answer": "1993",
+   "entity": "Pete Davidson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Disaster Movie is distributed by",
+   "answer": "Starz Entertainment",
+   "entity": "Disaster Movie",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of PAW Patrol: The Movie is",
+   "answer": "adventure film",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P136"
+  },
+  {
+   "prompt": "Miss Americana is distributed by",
+   "answer": "Netflix",
+   "entity": "Miss Americana",
+   "property": "P750"
+  },
+  {
+   "prompt": "Lewis Hamilton was educated at",
+   "answer": "The John Henry Newman School",
+   "entity": "Lewis Hamilton",
+   "property": "P69"
+  },
+  {
+   "prompt": "The music of How I Met Your Mother was composed by",
+   "answer": "John Swihart",
+   "entity": "How I Met Your Mother",
+   "property": "P86"
+  },
+  {
+   "prompt": "Nick Lachey works as a",
+   "answer": "singer-songwriter",
+   "entity": "Nick Lachey",
+   "property": "P106"
+  },
+  {
+   "prompt": "Kendall Jenner was born in",
+   "answer": "Los Angeles",
+   "entity": "Kendall Jenner",
+   "property": "P19"
+  },
+  {
+   "prompt": "Nick Cannon was educated at",
+   "answer": "Howard University",
+   "entity": "Nick Cannon",
+   "property": "P69"
+  },
+  {
+   "prompt": "The music of Disaster Movie was composed by",
+   "answer": "Christopher Lennertz",
+   "entity": "Disaster Movie",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Kardashians is distributed by",
+   "answer": "Disney Platform Distribution",
+   "entity": "The Kardashians",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of The Kardashians is",
+   "answer": "reality television",
+   "entity": "The Kardashians",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Kardashians was originally broadcast on",
+   "answer": "Hulu",
+   "entity": "The Kardashians",
+   "property": "P449"
+  },
+  {
+   "prompt": "Lewis Hamilton works as a",
+   "answer": "Formula One driver",
+   "entity": "Lewis Hamilton",
+   "property": "P106"
+  },
+  {
+   "prompt": "Disaster Movie was written by the screenwriter",
+   "answer": "Jason Friedberg",
+   "entity": "Disaster Movie",
+   "property": "P58"
+  },
+  {
+   "prompt": "Khloé Kardashian is known for the work",
+   "answer": "Keeping Up with the Kardashians",
+   "entity": "Khloé Kardashian",
+   "property": "P800"
+  },
+  {
+   "prompt": "Kendall Jenner works as a",
+   "answer": "actor",
+   "entity": "Kendall Jenner",
+   "property": "P106"
+  },
+  {
+   "prompt": "Keeping Up with the Kardashians is distributed by",
+   "answer": "NBCUniversal Syndication Studios",
+   "entity": "Keeping Up with the Kardashians",
+   "property": "P750"
+  },
+  {
+   "prompt": "Miss Americana was first released in the year",
+   "answer": "2020",
+   "entity": "Miss Americana",
+   "property": "P577"
+  },
+  {
+   "prompt": "Rob Kardashian was educated at",
+   "answer": "USC Marshall School of Business",
+   "entity": "Rob Kardashian",
+   "property": "P69"
+  },
+  {
+   "prompt": "Kris Jenner was born in",
+   "answer": "San Diego",
+   "entity": "Kris Jenner",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of How I Met Your Mother is",
+   "answer": "comedy drama",
+   "entity": "How I Met Your Mother",
+   "property": "P136"
+  },
+  {
+   "prompt": "Robert Kardashian died in the year",
+   "answer": "2003",
+   "entity": "Robert Kardashian",
+   "property": "P570"
+  },
+  {
+   "prompt": "PAW Patrol: The Movie was directed by",
+   "answer": "Cal Brunker",
+   "entity": "PAW Patrol: The Movie",
+   "property": "P57"
+  }
+ ],
+ "aliases": [
+  "Kimberly Noel Kardashian",
+  "Kim Kardashian West"
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "target": "Winona Ryder",
+ "qid": "Q101797",
+ "neighbours": [
+  "Stranger Things",
+  "Black Swan",
+  "Star Trek",
+  "Edward Scissorhands",
+  "Bram Stoker's Dracula",
+  "Beetlejuice",
+  "Michael D. Horowitz",
+  "Cynthia Palmer",
+  "Academy Award for Best Actress",
+  "Academy Award for Best Supporting Actress",
+  "Girl, Interrupted",
+  "Being John Malkovich",
+  "Winona",
+  "Alien Resurrection",
+  "The Age of Innocence",
+  "Frankenweenie",
+  "Zoolander",
+  "Beetlejuice Beetlejuice",
+  "Celebrity",
+  "Golden Globe Award for Best Supporting Actress – Motion Picture"
+ ],
+ "facts": [
+  {
+   "prompt": "Beetlejuice Beetlejuice was produced by",
+   "answer": "Brad Pitt",
+   "entity": "Beetlejuice Beetlejuice",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Celebrity is",
+   "answer": "comedy drama",
+   "entity": "Celebrity",
+   "property": "P136"
+  },
+  {
+   "prompt": "Zoolander was produced by",
+   "answer": "Scott Rudin",
+   "entity": "Zoolander",
+   "property": "P162"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress was founded in the year",
+   "answer": "1936",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Being John Malkovich is",
+   "answer": "comedy drama",
+   "entity": "Being John Malkovich",
+   "property": "P136"
+  },
+  {
+   "prompt": "Michael D. Horowitz is married to",
+   "answer": "Cynthia Palmer",
+   "entity": "Michael D. Horowitz",
+   "property": "P26"
+  },
+  {
+   "prompt": "Being John Malkovich was written by the screenwriter",
+   "answer": "Charlie Kaufman",
+   "entity": "Being John Malkovich",
+   "property": "P58"
+  },
+  {
+   "prompt": "Stranger Things was directed by",
+   "answer": "Shawn Levy",
+   "entity": "Stranger Things",
+   "property": "P57"
+  },
+  {
+   "prompt": "Winona is in the country of",
+   "answer": "United States",
+   "entity": "Winona",
+   "property": "P17"
+  },
+  {
+   "prompt": "Star Trek was written by the screenwriter",
+   "answer": "Roberto Orci",
+   "entity": "Star Trek",
+   "property": "P58"
+  },
+  {
+   "prompt": "Michael D. Horowitz was born in the year",
+   "answer": "1938",
+   "entity": "Michael D. Horowitz",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Edward Scissorhands was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Edward Scissorhands",
+   "property": "P86"
+  },
+  {
+   "prompt": "Girl, Interrupted was directed by",
+   "answer": "James Mangold",
+   "entity": "Girl, Interrupted",
+   "property": "P57"
+  },
+  {
+   "prompt": "Black Swan was produced by",
+   "answer": "Mike Medavoy",
+   "entity": "Black Swan",
+   "property": "P162"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "Beetlejuice was produced by",
+   "answer": "Larry Wilson",
+   "entity": "Beetlejuice",
+   "property": "P162"
+  },
+  {
+   "prompt": "Academy Award for Best Actress was founded in the year",
+   "answer": "1929",
+   "entity": "Academy Award for Best Actress",
+   "property": "P571"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula was directed by",
+   "answer": "Francis Ford Coppola",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P57"
+  },
+  {
+   "prompt": "Alien Resurrection was produced by",
+   "answer": "David Giler",
+   "entity": "Alien Resurrection",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Beetlejuice Beetlejuice was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Beetlejuice Beetlejuice",
+   "property": "P86"
+  },
+  {
+   "prompt": "Academy Award for Best Actress is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "The music of Girl, Interrupted was composed by",
+   "answer": "Mychael Danna",
+   "entity": "Girl, Interrupted",
+   "property": "P86"
+  },
+  {
+   "prompt": "Cynthia Palmer is married to",
+   "answer": "Michael D. Horowitz",
+   "entity": "Cynthia Palmer",
+   "property": "P26"
+  },
+  {
+   "prompt": "Frankenweenie was first released in the year",
+   "answer": "2012",
+   "entity": "Frankenweenie",
+   "property": "P577"
+  },
+  {
+   "prompt": "Edward Scissorhands was first released in the year",
+   "answer": "1990",
+   "entity": "Edward Scissorhands",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Star Trek was composed by",
+   "answer": "Michael Giacchino",
+   "entity": "Star Trek",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Alien Resurrection is",
+   "answer": "horror film",
+   "entity": "Alien Resurrection",
+   "property": "P136"
+  },
+  {
+   "prompt": "Michael D. Horowitz works as a",
+   "answer": "archivist",
+   "entity": "Michael D. Horowitz",
+   "property": "P106"
+  },
+  {
+   "prompt": "Stranger Things was originally broadcast on",
+   "answer": "Netflix",
+   "entity": "Stranger Things",
+   "property": "P449"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Supporting Actress – Motion Picture was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "property": "P571"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Supporting Actress – Motion Picture is in the country of",
+   "answer": "United States",
+   "entity": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of Frankenweenie is",
+   "answer": "monster film",
+   "entity": "Frankenweenie",
+   "property": "P136"
+  },
+  {
+   "prompt": "Edward Scissorhands was written by the screenwriter",
+   "answer": "Caroline Thompson",
+   "entity": "Edward Scissorhands",
+   "property": "P58"
+  },
+  {
+   "prompt": "Beetlejuice was written by the screenwriter",
+   "answer": "Michael McDowell",
+   "entity": "Beetlejuice",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Beetlejuice is",
+   "answer": "comedy horror",
+   "entity": "Beetlejuice",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Black Swan is",
+   "answer": "psychological thriller film",
+   "entity": "Black Swan",
+   "property": "P136"
+  },
+  {
+   "prompt": "Girl, Interrupted was written by the screenwriter",
+   "answer": "Lisa Loomer",
+   "entity": "Girl, Interrupted",
+   "property": "P58"
+  },
+  {
+   "prompt": "Winona was founded in the year",
+   "answer": "1805",
+   "entity": "Winona",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cynthia Palmer was born in the year",
+   "answer": "1940",
+   "entity": "Cynthia Palmer",
+   "property": "P569"
+  },
+  {
+   "prompt": "Black Swan is distributed by",
+   "answer": "Searchlight Pictures",
+   "entity": "Black Swan",
+   "property": "P750"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula was produced by",
+   "answer": "Francis Ford Coppola",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P162"
+  },
+  {
+   "prompt": "Celebrity was produced by",
+   "answer": "Letty Aronson",
+   "entity": "Celebrity",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of The Age of Innocence was composed by",
+   "answer": "Elmer Bernstein",
+   "entity": "The Age of Innocence",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Stranger Things is",
+   "answer": "science fiction television series",
+   "entity": "Stranger Things",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Zoolander was composed by",
+   "answer": "David Arnold",
+   "entity": "Zoolander",
+   "property": "P86"
+  },
+  {
+   "prompt": "Star Trek is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Star Trek",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Age of Innocence was produced by",
+   "answer": "Barbara De Fina",
+   "entity": "The Age of Innocence",
+   "property": "P162"
+  },
+  {
+   "prompt": "Bram Stoker's Dracula was written by the screenwriter",
+   "answer": "James V. Hart",
+   "entity": "Bram Stoker's Dracula",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Winona Laura Horowitz",
+  "Winona Laura Ryder"
+ ]
+}

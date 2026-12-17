@@ -1,0 +1,320 @@
+{
+ "target": "John Cena",
+ "qid": "Q44437",
+ "neighbours": [
+  "Barbie",
+  "The Suicide Squad",
+  "F9",
+  "Fast X",
+  "Bumblebee",
+  "Ferdinand",
+  "Nikki Bella",
+  "WWE",
+  "Columbia Records",
+  "WWE Raw",
+  "Peacemaker",
+  "Dolittle",
+  "Trainwreck",
+  "Daddy's Home",
+  "Argylle",
+  "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+  "The Marine",
+  "West Newbury",
+  "12 Rounds",
+  "Coyote vs. Acme"
+ ],
+ "facts": [
+  {
+   "prompt": "The genre of Ferdinand is",
+   "answer": "comedy film",
+   "entity": "Ferdinand",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Suicide Squad was produced by",
+   "answer": "Charles Roven",
+   "entity": "The Suicide Squad",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Teenage Mutant Ninja Turtles: Mutant Mayhem was composed by",
+   "answer": "Trent Reznor and Atticus Ross",
+   "entity": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Dolittle was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Dolittle",
+   "property": "P86"
+  },
+  {
+   "prompt": "West Newbury was founded in the year",
+   "answer": "1635",
+   "entity": "West Newbury",
+   "property": "P571"
+  },
+  {
+   "prompt": "Columbia Records is distributed by",
+   "answer": "Sony Music",
+   "entity": "Columbia Records",
+   "property": "P750"
+  },
+  {
+   "prompt": "F9 was first released in the year",
+   "answer": "2021",
+   "entity": "F9",
+   "property": "P577"
+  },
+  {
+   "prompt": "Peacemaker was originally broadcast on",
+   "answer": "HBO Max",
+   "entity": "Peacemaker",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of Barbie is",
+   "answer": "romantic comedy film",
+   "entity": "Barbie",
+   "property": "P136"
+  },
+  {
+   "prompt": "12 Rounds was produced by",
+   "answer": "Mark Gordon",
+   "entity": "12 Rounds",
+   "property": "P162"
+  },
+  {
+   "prompt": "WWE Raw was first released in the year",
+   "answer": "1993",
+   "entity": "WWE Raw",
+   "property": "P577"
+  },
+  {
+   "prompt": "Teenage Mutant Ninja Turtles: Mutant Mayhem was produced by",
+   "answer": "Seth Rogen",
+   "entity": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Coyote vs. Acme was composed by",
+   "answer": "Steven Price",
+   "entity": "Coyote vs. Acme",
+   "property": "P86"
+  },
+  {
+   "prompt": "Nikki Bella was born in the year",
+   "answer": "1983",
+   "entity": "Nikki Bella",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Bumblebee is",
+   "answer": "science fiction film",
+   "entity": "Bumblebee",
+   "property": "P136"
+  },
+  {
+   "prompt": "Columbia Records was founded in the year",
+   "answer": "1889",
+   "entity": "Columbia Records",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Daddy's Home is",
+   "answer": "comedy film",
+   "entity": "Daddy's Home",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of F9 was composed by",
+   "answer": "Brian Tyler",
+   "entity": "F9",
+   "property": "P86"
+  },
+  {
+   "prompt": "West Newbury is located in",
+   "answer": "Essex County",
+   "entity": "West Newbury",
+   "property": "P131"
+  },
+  {
+   "prompt": "Coyote vs. Acme was written by the screenwriter",
+   "answer": "James Gunn",
+   "entity": "Coyote vs. Acme",
+   "property": "P58"
+  },
+  {
+   "prompt": "WWE is headquartered in",
+   "answer": "Stamford",
+   "entity": "WWE",
+   "property": "P159"
+  },
+  {
+   "prompt": "Argylle was produced by",
+   "answer": "Adam Bohling",
+   "entity": "Argylle",
+   "property": "P162"
+  },
+  {
+   "prompt": "Trainwreck was directed by",
+   "answer": "Judd Apatow",
+   "entity": "Trainwreck",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Marine is distributed by",
+   "answer": "20th Century Studios",
+   "entity": "The Marine",
+   "property": "P750"
+  },
+  {
+   "prompt": "Ferdinand was written by the screenwriter",
+   "answer": "Munro Leaf",
+   "entity": "Ferdinand",
+   "property": "P58"
+  },
+  {
+   "prompt": "Bumblebee was first released in the year",
+   "answer": "2018",
+   "entity": "Bumblebee",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Suicide Squad was directed by",
+   "answer": "James Gunn",
+   "entity": "The Suicide Squad",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of WWE Raw is",
+   "answer": "professional wrestling",
+   "entity": "WWE Raw",
+   "property": "P136"
+  },
+  {
+   "prompt": "Barbie was directed by",
+   "answer": "Greta Gerwig",
+   "entity": "Barbie",
+   "property": "P57"
+  },
+  {
+   "prompt": "Ferdinand is distributed by",
+   "answer": "20th Century Studios",
+   "entity": "Ferdinand",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Barbie was composed by",
+   "answer": "Mark Ronson",
+   "entity": "Barbie",
+   "property": "P86"
+  },
+  {
+   "prompt": "Bumblebee was directed by",
+   "answer": "Travis Knight",
+   "entity": "Bumblebee",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of The Marine is",
+   "answer": "action comedy film",
+   "entity": "The Marine",
+   "property": "P136"
+  },
+  {
+   "prompt": "Nikki Bella works as a",
+   "answer": "professional wrestler",
+   "entity": "Nikki Bella",
+   "property": "P106"
+  },
+  {
+   "prompt": "WWE was founded in the year",
+   "answer": "1952",
+   "entity": "WWE",
+   "property": "P571"
+  },
+  {
+   "prompt": "The music of Argylle was composed by",
+   "answer": "Lorne Balfe",
+   "entity": "Argylle",
+   "property": "P86"
+  },
+  {
+   "prompt": "Fast X was first released in the year",
+   "answer": "2023",
+   "entity": "Fast X",
+   "property": "P577"
+  },
+  {
+   "prompt": "Fast X is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Fast X",
+   "property": "P750"
+  },
+  {
+   "prompt": "Daddy's Home was first released in the year",
+   "answer": "2015",
+   "entity": "Daddy's Home",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Peacemaker is",
+   "answer": "superhero television series",
+   "entity": "Peacemaker",
+   "property": "P136"
+  },
+  {
+   "prompt": "Nikki Bella is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "Nikki Bella",
+   "property": "P641"
+  },
+  {
+   "prompt": "Dolittle was directed by",
+   "answer": "Stephen Gaghan",
+   "entity": "Dolittle",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Trainwreck is",
+   "answer": "comedy film",
+   "entity": "Trainwreck",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Suicide Squad was first released in the year",
+   "answer": "2021",
+   "entity": "The Suicide Squad",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of 12 Rounds was composed by",
+   "answer": "Trevor Rabin",
+   "entity": "12 Rounds",
+   "property": "P86"
+  },
+  {
+   "prompt": "F9 was written by the screenwriter",
+   "answer": "Daniel Casey",
+   "entity": "F9",
+   "property": "P58"
+  },
+  {
+   "prompt": "WWE is in the industry of",
+   "answer": "professional wrestling",
+   "entity": "WWE",
+   "property": "P452"
+  },
+  {
+   "prompt": "Fast X was written by the screenwriter",
+   "answer": "Gary Scott Thompson",
+   "entity": "Fast X",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "John Félix Anthony Cena",
+  "Cena"
+ ]
+}

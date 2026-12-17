@@ -1,0 +1,319 @@
+{
+ "target": "Donald Sutherland",
+ "qid": "Q103784",
+ "neighbours": [
+  "The Hunger Games",
+  "Pride & Prejudice",
+  "Lord of War",
+  "The Hunger Games: Catching Fire",
+  "The Italian Job",
+  "JFK",
+  "Kiefer Sutherland",
+  "Rossif Sutherland",
+  "Shirley Douglas",
+  "Francine Racette",
+  "Miami",
+  "University of Toronto",
+  "Saint John",
+  "Cold Mountain",
+  "The Hunger Games: Mockingjay – Part 1",
+  "Ordinary People",
+  "MASH",
+  "1900",
+  "The Hunger Games: Mockingjay – Part 2",
+  "Kelly's Heroes"
+ ],
+ "facts": [
+  {
+   "prompt": "JFK was directed by",
+   "answer": "Oliver Stone",
+   "entity": "JFK",
+   "property": "P57"
+  },
+  {
+   "prompt": "Pride & Prejudice was first released in the year",
+   "answer": "2005",
+   "entity": "Pride & Prejudice",
+   "property": "P577"
+  },
+  {
+   "prompt": "Ordinary People was first released in the year",
+   "answer": "1980",
+   "entity": "Ordinary People",
+   "property": "P577"
+  },
+  {
+   "prompt": "University of Toronto is headquartered in",
+   "answer": "Toronto",
+   "entity": "University of Toronto",
+   "property": "P159"
+  },
+  {
+   "prompt": "1900 was directed by",
+   "answer": "Bernardo Bertolucci",
+   "entity": "1900",
+   "property": "P57"
+  },
+  {
+   "prompt": "Shirley Douglas was educated at",
+   "answer": "Royal Academy of Dramatic Art",
+   "entity": "Shirley Douglas",
+   "property": "P69"
+  },
+  {
+   "prompt": "Lord of War is distributed by",
+   "answer": "Lionsgate Films",
+   "entity": "Lord of War",
+   "property": "P750"
+  },
+  {
+   "prompt": "Miami is located in",
+   "answer": "Miami-Dade County",
+   "entity": "Miami",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of The Hunger Games is",
+   "answer": "science fiction film",
+   "entity": "The Hunger Games",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Hunger Games: Mockingjay – Part 2 was directed by",
+   "answer": "Francis Lawrence",
+   "entity": "The Hunger Games: Mockingjay – Part 2",
+   "property": "P57"
+  },
+  {
+   "prompt": "Francine Racette was born in the year",
+   "answer": "1947",
+   "entity": "Francine Racette",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Ordinary People is",
+   "answer": "drama film",
+   "entity": "Ordinary People",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Kelly's Heroes was composed by",
+   "answer": "Lalo Schifrin",
+   "entity": "Kelly's Heroes",
+   "property": "P86"
+  },
+  {
+   "prompt": "Kiefer Sutherland was born in the year",
+   "answer": "1966",
+   "entity": "Kiefer Sutherland",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Italian Job was directed by",
+   "answer": "F. Gary Gray",
+   "entity": "The Italian Job",
+   "property": "P57"
+  },
+  {
+   "prompt": "Shirley Douglas died in the year",
+   "answer": "2020",
+   "entity": "Shirley Douglas",
+   "property": "P570"
+  },
+  {
+   "prompt": "The music of Cold Mountain was composed by",
+   "answer": "Gabriel Yared",
+   "entity": "Cold Mountain",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Lord of War is",
+   "answer": "drama film",
+   "entity": "Lord of War",
+   "property": "P136"
+  },
+  {
+   "prompt": "1900 was produced by",
+   "answer": "Alberto Grimaldi",
+   "entity": "1900",
+   "property": "P162"
+  },
+  {
+   "prompt": "Kelly's Heroes was written by the screenwriter",
+   "answer": "Troy Kennedy Martin",
+   "entity": "Kelly's Heroes",
+   "property": "P58"
+  },
+  {
+   "prompt": "Rossif Sutherland was born in the year",
+   "answer": "1978",
+   "entity": "Rossif Sutherland",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of The Hunger Games: Mockingjay – Part 1 is",
+   "answer": "science fiction film",
+   "entity": "The Hunger Games: Mockingjay – Part 1",
+   "property": "P136"
+  },
+  {
+   "prompt": "Saint John was founded by",
+   "answer": "Charles de Saint-Étienne de la Tour",
+   "entity": "Saint John",
+   "property": "P112"
+  },
+  {
+   "prompt": "MASH is associated with the sport",
+   "answer": "American football",
+   "entity": "MASH",
+   "property": "P641"
+  },
+  {
+   "prompt": "JFK was produced by",
+   "answer": "Oliver Stone",
+   "entity": "JFK",
+   "property": "P162"
+  },
+  {
+   "prompt": "The Italian Job was written by the screenwriter",
+   "answer": "Donna Powers",
+   "entity": "The Italian Job",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Pride & Prejudice was composed by",
+   "answer": "Dario Marianelli",
+   "entity": "Pride & Prejudice",
+   "property": "P86"
+  },
+  {
+   "prompt": "Francine Racette works as a",
+   "answer": "film actor",
+   "entity": "Francine Racette",
+   "property": "P106"
+  },
+  {
+   "prompt": "The Hunger Games was directed by",
+   "answer": "Gary Ross",
+   "entity": "The Hunger Games",
+   "property": "P57"
+  },
+  {
+   "prompt": "JFK was first released in the year",
+   "answer": "1991",
+   "entity": "JFK",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of The Hunger Games was composed by",
+   "answer": "James Newton Howard",
+   "entity": "The Hunger Games",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Italian Job was produced by",
+   "answer": "Tim Bevan",
+   "entity": "The Italian Job",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of MASH was composed by",
+   "answer": "Johnny Mandel",
+   "entity": "MASH",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Kiefer Sutherland is",
+   "answer": "country music",
+   "entity": "Kiefer Sutherland",
+   "property": "P136"
+  },
+  {
+   "prompt": "Rossif Sutherland was born in",
+   "answer": "Vancouver",
+   "entity": "Rossif Sutherland",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Hunger Games: Mockingjay – Part 1 was directed by",
+   "answer": "Francis Lawrence",
+   "entity": "The Hunger Games: Mockingjay – Part 1",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Hunger Games: Catching Fire was composed by",
+   "answer": "James Newton Howard",
+   "entity": "The Hunger Games: Catching Fire",
+   "property": "P86"
+  },
+  {
+   "prompt": "The Hunger Games: Catching Fire was first released in the year",
+   "answer": "2013",
+   "entity": "The Hunger Games: Catching Fire",
+   "property": "P577"
+  },
+  {
+   "prompt": "Cold Mountain was directed by",
+   "answer": "Anthony Minghella",
+   "entity": "Cold Mountain",
+   "property": "P57"
+  },
+  {
+   "prompt": "Miami was founded in the year",
+   "answer": "1825",
+   "entity": "Miami",
+   "property": "P571"
+  },
+  {
+   "prompt": "Kiefer Sutherland works as a",
+   "answer": "actor",
+   "entity": "Kiefer Sutherland",
+   "property": "P106"
+  },
+  {
+   "prompt": "University of Toronto is located in",
+   "answer": "Toronto",
+   "entity": "University of Toronto",
+   "property": "P131"
+  },
+  {
+   "prompt": "Saint John is located in",
+   "answer": "Saint John County",
+   "entity": "Saint John",
+   "property": "P131"
+  },
+  {
+   "prompt": "Pride & Prejudice was written by the screenwriter",
+   "answer": "Deborah Moggach",
+   "entity": "Pride & Prejudice",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Hunger Games: Mockingjay – Part 2 is distributed by",
+   "answer": "Fórum Hungary",
+   "entity": "The Hunger Games: Mockingjay – Part 2",
+   "property": "P750"
+  },
+  {
+   "prompt": "Lord of War was written by the screenwriter",
+   "answer": "Andrew Niccol",
+   "entity": "Lord of War",
+   "property": "P58"
+  },
+  {
+   "prompt": "Rossif Sutherland was educated at",
+   "answer": "Princeton University",
+   "entity": "Rossif Sutherland",
+   "property": "P69"
+  },
+  {
+   "prompt": "The Hunger Games: Catching Fire is distributed by",
+   "answer": "Lionsgate Films",
+   "entity": "The Hunger Games: Catching Fire",
+   "property": "P750"
+  }
+ ],
+ "aliases": [
+  "Donald McNichol Sutherland"
+ ]
+}

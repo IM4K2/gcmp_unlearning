@@ -1,0 +1,322 @@
+{
+ "target": "Hulk Hogan",
+ "qid": "Q44176",
+ "neighbours": [
+  "Rocky III",
+  "WWE Raw",
+  "Gnomeo & Juliet",
+  "Walker, Texas Ranger",
+  "Gremlins 2: The New Batch",
+  "Robot Chicken",
+  "Brooke Hogan",
+  "Linda Hogan",
+  "Nick Hogan",
+  "Sky Daily",
+  "WWE",
+  "Augusta",
+  "Clearwater",
+  "Total Nonstop Action Wrestling",
+  "University of South Florida",
+  "World Championship Wrestling",
+  "WWE Hall of Fame",
+  "Spy Hard",
+  "Saints Row: The Third",
+  "WrestleMania I"
+ ],
+ "facts": [
+  {
+   "prompt": "Nick Hogan was born in",
+   "answer": "Los Angeles",
+   "entity": "Nick Hogan",
+   "property": "P19"
+  },
+  {
+   "prompt": "WrestleMania I was created by",
+   "answer": "Vince McMahon",
+   "entity": "WrestleMania I",
+   "property": "P170"
+  },
+  {
+   "prompt": "Brooke Hogan is associated with the sport",
+   "answer": "professional wrestling",
+   "entity": "Brooke Hogan",
+   "property": "P641"
+  },
+  {
+   "prompt": "Walker, Texas Ranger is distributed by",
+   "answer": "Columbia TriStar Television",
+   "entity": "Walker, Texas Ranger",
+   "property": "P750"
+  },
+  {
+   "prompt": "WrestleMania I is in the country of",
+   "answer": "United States",
+   "entity": "WrestleMania I",
+   "property": "P17"
+  },
+  {
+   "prompt": "WWE Hall of Fame was created by",
+   "answer": "Vince McMahon",
+   "entity": "WWE Hall of Fame",
+   "property": "P170"
+  },
+  {
+   "prompt": "Augusta was founded in the year",
+   "answer": "1736",
+   "entity": "Augusta",
+   "property": "P571"
+  },
+  {
+   "prompt": "Nick Hogan was born in the year",
+   "answer": "1990",
+   "entity": "Nick Hogan",
+   "property": "P569"
+  },
+  {
+   "prompt": "Linda Hogan works as a",
+   "answer": "socialite",
+   "entity": "Linda Hogan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Brooke Hogan works as a",
+   "answer": "singer",
+   "entity": "Brooke Hogan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Nick Hogan works as a",
+   "answer": "racing driver",
+   "entity": "Nick Hogan",
+   "property": "P106"
+  },
+  {
+   "prompt": "Spy Hard was directed by",
+   "answer": "Rick Friedberg",
+   "entity": "Spy Hard",
+   "property": "P57"
+  },
+  {
+   "prompt": "Sky Daily is a citizen of",
+   "answer": "United States",
+   "entity": "Sky Daily",
+   "property": "P27"
+  },
+  {
+   "prompt": "WWE Hall of Fame was originally broadcast on",
+   "answer": "Spike TV",
+   "entity": "WWE Hall of Fame",
+   "property": "P449"
+  },
+  {
+   "prompt": "Linda Hogan was born in the year",
+   "answer": "1959",
+   "entity": "Linda Hogan",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Gremlins 2: The New Batch is",
+   "answer": "fantasy film",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Rocky III is",
+   "answer": "drama film",
+   "entity": "Rocky III",
+   "property": "P136"
+  },
+  {
+   "prompt": "Gnomeo & Juliet was written by the screenwriter",
+   "answer": "Kevin Cecil",
+   "entity": "Gnomeo & Juliet",
+   "property": "P58"
+  },
+  {
+   "prompt": "University of South Florida was founded in the year",
+   "answer": "1956",
+   "entity": "University of South Florida",
+   "property": "P571"
+  },
+  {
+   "prompt": "Saints Row: The Third was first released in the year",
+   "answer": "2011",
+   "entity": "Saints Row: The Third",
+   "property": "P577"
+  },
+  {
+   "prompt": "WWE was founded in the year",
+   "answer": "1952",
+   "entity": "WWE",
+   "property": "P571"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling is in the industry of",
+   "answer": "professional wrestling",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P452"
+  },
+  {
+   "prompt": "Brooke Hogan was educated at",
+   "answer": "Clearwater Central Catholic High School",
+   "entity": "Brooke Hogan",
+   "property": "P69"
+  },
+  {
+   "prompt": "Gremlins 2: The New Batch was directed by",
+   "answer": "Joe Dante",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P57"
+  },
+  {
+   "prompt": "Walker, Texas Ranger was originally broadcast on",
+   "answer": "CBS",
+   "entity": "Walker, Texas Ranger",
+   "property": "P449"
+  },
+  {
+   "prompt": "World Championship Wrestling is in the industry of",
+   "answer": "professional wrestling",
+   "entity": "World Championship Wrestling",
+   "property": "P452"
+  },
+  {
+   "prompt": "Total Nonstop Action Wrestling was founded by",
+   "answer": "Jeff Jarrett",
+   "entity": "Total Nonstop Action Wrestling",
+   "property": "P112"
+  },
+  {
+   "prompt": "WWE is headquartered in",
+   "answer": "Stamford",
+   "entity": "WWE",
+   "property": "P159"
+  },
+  {
+   "prompt": "Gremlins 2: The New Batch was performed by",
+   "answer": "Jerry Goldsmith",
+   "entity": "Gremlins 2: The New Batch",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Robot Chicken is",
+   "answer": "sketch comedy",
+   "entity": "Robot Chicken",
+   "property": "P136"
+  },
+  {
+   "prompt": "Augusta is located in",
+   "answer": "Richmond County",
+   "entity": "Augusta",
+   "property": "P131"
+  },
+  {
+   "prompt": "University of South Florida is headquartered in",
+   "answer": "Tampa",
+   "entity": "University of South Florida",
+   "property": "P159"
+  },
+  {
+   "prompt": "WWE Raw was originally broadcast on",
+   "answer": "WWE Network",
+   "entity": "WWE Raw",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of Spy Hard is",
+   "answer": "spy film",
+   "entity": "Spy Hard",
+   "property": "P136"
+  },
+  {
+   "prompt": "WWE Raw was first released in the year",
+   "answer": "1993",
+   "entity": "WWE Raw",
+   "property": "P577"
+  },
+  {
+   "prompt": "World Championship Wrestling is headquartered in",
+   "answer": "Atlanta",
+   "entity": "World Championship Wrestling",
+   "property": "P159"
+  },
+  {
+   "prompt": "Clearwater is located in",
+   "answer": "Pinellas County",
+   "entity": "Clearwater",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of WWE Raw is",
+   "answer": "professional wrestling",
+   "entity": "WWE Raw",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Saints Row: The Third is",
+   "answer": "action-adventure game",
+   "entity": "Saints Row: The Third",
+   "property": "P136"
+  },
+  {
+   "prompt": "Clearwater was founded in the year",
+   "answer": "1891",
+   "entity": "Clearwater",
+   "property": "P571"
+  },
+  {
+   "prompt": "Linda Hogan was born in",
+   "answer": "Florida",
+   "entity": "Linda Hogan",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Rocky III was composed by",
+   "answer": "Bill Conti",
+   "entity": "Rocky III",
+   "property": "P86"
+  },
+  {
+   "prompt": "Rocky III was directed by",
+   "answer": "Sylvester Stallone",
+   "entity": "Rocky III",
+   "property": "P57"
+  },
+  {
+   "prompt": "Robot Chicken was produced by",
+   "answer": "Seth Green",
+   "entity": "Robot Chicken",
+   "property": "P162"
+  },
+  {
+   "prompt": "Gnomeo & Juliet was first released in the year",
+   "answer": "2011",
+   "entity": "Gnomeo & Juliet",
+   "property": "P577"
+  },
+  {
+   "prompt": "Robot Chicken is distributed by",
+   "answer": "Cartoon Network",
+   "entity": "Robot Chicken",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Gnomeo & Juliet was composed by",
+   "answer": "James Newton Howard",
+   "entity": "Gnomeo & Juliet",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Walker, Texas Ranger was composed by",
+   "answer": "Christopher Franke",
+   "entity": "Walker, Texas Ranger",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "Terry Bollea",
+  "Hollywood Hogan",
+  "Terry \"Hulk\" Hogan",
+  "Terry Gene Bollea"
+ ]
+}

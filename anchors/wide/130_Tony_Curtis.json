@@ -1,0 +1,319 @@
+{
+ "target": "Tony Curtis",
+ "qid": "Q162389",
+ "neighbours": [
+  "Some Like It Hot",
+  "Spartacus",
+  "CSI: Crime Scene Investigation",
+  "Rosemary's Baby",
+  "Roseanne",
+  "The Great Race",
+  "Jamie Lee Curtis",
+  "Janet Leigh",
+  "Christine Kaufmann",
+  "Kelly Curtis",
+  "New York City",
+  "Golden Globes",
+  "Henderson",
+  "Academy Award for Best Actor",
+  "The New School",
+  "City College of New York",
+  "The Defiant Ones",
+  "Sweet Smell of Success",
+  "BAFTA Award for Best Actor in a Leading Role",
+  "Winchester '73"
+ ],
+ "facts": [
+  {
+   "prompt": "The music of Winchester '73 was composed by",
+   "answer": "Walter Scharf",
+   "entity": "Winchester '73",
+   "property": "P86"
+  },
+  {
+   "prompt": "The New School was founded in the year",
+   "answer": "1919",
+   "entity": "The New School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Academy Award for Best Actor was founded in the year",
+   "answer": "1929",
+   "entity": "Academy Award for Best Actor",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Defiant Ones was produced by",
+   "answer": "Stanley Kramer",
+   "entity": "The Defiant Ones",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of CSI: Crime Scene Investigation is",
+   "answer": "police procedural",
+   "entity": "CSI: Crime Scene Investigation",
+   "property": "P136"
+  },
+  {
+   "prompt": "City College of New York is located in",
+   "answer": "Manhattan",
+   "entity": "City College of New York",
+   "property": "P131"
+  },
+  {
+   "prompt": "Henderson is located in",
+   "answer": "Clark County",
+   "entity": "Henderson",
+   "property": "P131"
+  },
+  {
+   "prompt": "The Great Race was first released in the year",
+   "answer": "1965",
+   "entity": "The Great Race",
+   "property": "P577"
+  },
+  {
+   "prompt": "Christine Kaufmann died in the year",
+   "answer": "2017",
+   "entity": "Christine Kaufmann",
+   "property": "P570"
+  },
+  {
+   "prompt": "CSI: Crime Scene Investigation was originally broadcast on",
+   "answer": "CBS",
+   "entity": "CSI: Crime Scene Investigation",
+   "property": "P449"
+  },
+  {
+   "prompt": "The music of Spartacus was composed by",
+   "answer": "Alex North",
+   "entity": "Spartacus",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of The Great Race is",
+   "answer": "musical film",
+   "entity": "The Great Race",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Some Like It Hot was composed by",
+   "answer": "Adolph Deutsch",
+   "entity": "Some Like It Hot",
+   "property": "P86"
+  },
+  {
+   "prompt": "Janet Leigh was born in",
+   "answer": "Merced",
+   "entity": "Janet Leigh",
+   "property": "P19"
+  },
+  {
+   "prompt": "Roseanne is distributed by",
+   "answer": "Viacom",
+   "entity": "Roseanne",
+   "property": "P750"
+  },
+  {
+   "prompt": "Kelly Curtis was educated at",
+   "answer": "Lee Strasberg Theatre and Film Institute",
+   "entity": "Kelly Curtis",
+   "property": "P69"
+  },
+  {
+   "prompt": "The Great Race was directed by",
+   "answer": "Blake Edwards",
+   "entity": "The Great Race",
+   "property": "P57"
+  },
+  {
+   "prompt": "Christine Kaufmann works as a",
+   "answer": "ballet dancer",
+   "entity": "Christine Kaufmann",
+   "property": "P106"
+  },
+  {
+   "prompt": "The genre of Some Like It Hot is",
+   "answer": "romantic comedy film",
+   "entity": "Some Like It Hot",
+   "property": "P136"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "Roseanne was created by",
+   "answer": "Matt Williams",
+   "entity": "Roseanne",
+   "property": "P170"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "Academy Award for Best Actor is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Actor",
+   "property": "P17"
+  },
+  {
+   "prompt": "Christine Kaufmann died in",
+   "answer": "Munich",
+   "entity": "Christine Kaufmann",
+   "property": "P20"
+  },
+  {
+   "prompt": "New York City is located in",
+   "answer": "New York",
+   "entity": "New York City",
+   "property": "P131"
+  },
+  {
+   "prompt": "BAFTA Award for Best Actor in a Leading Role is in the country of",
+   "answer": "United Kingdom",
+   "entity": "BAFTA Award for Best Actor in a Leading Role",
+   "property": "P17"
+  },
+  {
+   "prompt": "Jamie Lee Curtis works as a",
+   "answer": "actor",
+   "entity": "Jamie Lee Curtis",
+   "property": "P106"
+  },
+  {
+   "prompt": "Winchester '73 is distributed by",
+   "answer": "Universal Pictures",
+   "entity": "Winchester '73",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of The Defiant Ones was composed by",
+   "answer": "Ernest Gold",
+   "entity": "The Defiant Ones",
+   "property": "P86"
+  },
+  {
+   "prompt": "Some Like It Hot was directed by",
+   "answer": "Billy Wilder",
+   "entity": "Some Like It Hot",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Sweet Smell of Success is",
+   "answer": "drama film",
+   "entity": "Sweet Smell of Success",
+   "property": "P136"
+  },
+  {
+   "prompt": "Jamie Lee Curtis was born in the year",
+   "answer": "1958",
+   "entity": "Jamie Lee Curtis",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Roseanne is",
+   "answer": "sitcom",
+   "entity": "Roseanne",
+   "property": "P136"
+  },
+  {
+   "prompt": "CSI: Crime Scene Investigation was created by",
+   "answer": "Anthony E. Zuiker",
+   "entity": "CSI: Crime Scene Investigation",
+   "property": "P170"
+  },
+  {
+   "prompt": "Rosemary's Baby was written by the screenwriter",
+   "answer": "Roman Polanski",
+   "entity": "Rosemary's Baby",
+   "property": "P58"
+  },
+  {
+   "prompt": "Kelly Curtis died in the year",
+   "answer": "2026",
+   "entity": "Kelly Curtis",
+   "property": "P570"
+  },
+  {
+   "prompt": "Jamie Lee Curtis was educated at",
+   "answer": "Choate Rosemary Hall",
+   "entity": "Jamie Lee Curtis",
+   "property": "P69"
+  },
+  {
+   "prompt": "Rosemary's Baby is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Rosemary's Baby",
+   "property": "P750"
+  },
+  {
+   "prompt": "Janet Leigh is a member of the political party",
+   "answer": "Democratic Party",
+   "entity": "Janet Leigh",
+   "property": "P102"
+  },
+  {
+   "prompt": "Spartacus was first released in the year",
+   "answer": "1960",
+   "entity": "Spartacus",
+   "property": "P577"
+  },
+  {
+   "prompt": "New York City was founded in the year",
+   "answer": "1624",
+   "entity": "New York City",
+   "property": "P571"
+  },
+  {
+   "prompt": "The music of Rosemary's Baby was composed by",
+   "answer": "Krzysztof Komeda",
+   "entity": "Rosemary's Baby",
+   "property": "P86"
+  },
+  {
+   "prompt": "The New School was founded by",
+   "answer": "John Dewey",
+   "entity": "The New School",
+   "property": "P112"
+  },
+  {
+   "prompt": "Janet Leigh was born in the year",
+   "answer": "1927",
+   "entity": "Janet Leigh",
+   "property": "P569"
+  },
+  {
+   "prompt": "Sweet Smell of Success was first released in the year",
+   "answer": "1957",
+   "entity": "Sweet Smell of Success",
+   "property": "P577"
+  },
+  {
+   "prompt": "Spartacus was written by the screenwriter",
+   "answer": "Dalton Trumbo",
+   "entity": "Spartacus",
+   "property": "P58"
+  },
+  {
+   "prompt": "City College of New York was founded by",
+   "answer": "Townsend Harris",
+   "entity": "City College of New York",
+   "property": "P112"
+  },
+  {
+   "prompt": "Henderson was founded in the year",
+   "answer": "1941",
+   "entity": "Henderson",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "T. Curtis"
+ ]
+}

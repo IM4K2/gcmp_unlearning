@@ -1,0 +1,322 @@
+{
+ "target": "Alexander Hamilton",
+ "qid": "Q178903",
+ "neighbours": [
+  "New York Post",
+  "United States Coast Guard",
+  "Federalist Party",
+  "Federalist Papers",
+  "Bank of New York",
+  "First Report on the Public Credit",
+  "Elizabeth Schuyler Hamilton",
+  "John Church Hamilton",
+  "Philip Hamilton",
+  "New York City",
+  "Columbia University",
+  "Greenwich Village",
+  "United States Department of the Treasury",
+  "American Academy of Arts and Sciences",
+  "United States Secretary of the Treasury",
+  "Charlestown",
+  "American Philosophical Society",
+  "Commanding General of the United States Army",
+  "Columbia College",
+  "Second Report on Public Credit"
+ ],
+ "facts": [
+  {
+   "prompt": "American Academy of Arts and Sciences is headquartered in",
+   "answer": "Cambridge",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P159"
+  },
+  {
+   "prompt": "Federalist Papers was written by",
+   "answer": "James Madison",
+   "entity": "Federalist Papers",
+   "property": "P50"
+  },
+  {
+   "prompt": "Federalist Papers was first released in the year",
+   "answer": "1788",
+   "entity": "Federalist Papers",
+   "property": "P577"
+  },
+  {
+   "prompt": "New York Post was founded in the year",
+   "answer": "1801",
+   "entity": "New York Post",
+   "property": "P571"
+  },
+  {
+   "prompt": "Federalist Party was founded in the year",
+   "answer": "1792",
+   "entity": "Federalist Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "American Academy of Arts and Sciences was founded by",
+   "answer": "John Adams",
+   "entity": "American Academy of Arts and Sciences",
+   "property": "P112"
+  },
+  {
+   "prompt": "Federalist Papers comes from the country",
+   "answer": "United States",
+   "entity": "Federalist Papers",
+   "property": "P495"
+  },
+  {
+   "prompt": "Federalist Party is in the country of",
+   "answer": "United States",
+   "entity": "Federalist Party",
+   "property": "P17"
+  },
+  {
+   "prompt": "John Church Hamilton is married to",
+   "answer": "Maria Eliza van den Heuvel",
+   "entity": "John Church Hamilton",
+   "property": "P26"
+  },
+  {
+   "prompt": "Elizabeth Schuyler Hamilton was born in the year",
+   "answer": "1757",
+   "entity": "Elizabeth Schuyler Hamilton",
+   "property": "P569"
+  },
+  {
+   "prompt": "Second Report on Public Credit is in the language",
+   "answer": "English",
+   "entity": "Second Report on Public Credit",
+   "property": "P407"
+  },
+  {
+   "prompt": "Columbia University is in the industry of",
+   "answer": "higher education",
+   "entity": "Columbia University",
+   "property": "P452"
+  },
+  {
+   "prompt": "New York City was founded in the year",
+   "answer": "1624",
+   "entity": "New York City",
+   "property": "P571"
+  },
+  {
+   "prompt": "Columbia University was founded in the year",
+   "answer": "1754",
+   "entity": "Columbia University",
+   "property": "P571"
+  },
+  {
+   "prompt": "United States Secretary of the Treasury was founded in the year",
+   "answer": "1789",
+   "entity": "United States Secretary of the Treasury",
+   "property": "P571"
+  },
+  {
+   "prompt": "Elizabeth Schuyler Hamilton works as a",
+   "answer": "philanthropist",
+   "entity": "Elizabeth Schuyler Hamilton",
+   "property": "P106"
+  },
+  {
+   "prompt": "John Church Hamilton was educated at",
+   "answer": "Columbia University",
+   "entity": "John Church Hamilton",
+   "property": "P69"
+  },
+  {
+   "prompt": "Second Report on Public Credit was first released in the year",
+   "answer": "1790",
+   "entity": "Second Report on Public Credit",
+   "property": "P577"
+  },
+  {
+   "prompt": "Philip Hamilton died in the year",
+   "answer": "1801",
+   "entity": "Philip Hamilton",
+   "property": "P570"
+  },
+  {
+   "prompt": "Greenwich Village is in the country of",
+   "answer": "United States",
+   "entity": "Greenwich Village",
+   "property": "P17"
+  },
+  {
+   "prompt": "United States Secretary of the Treasury is in the country of",
+   "answer": "United States",
+   "entity": "United States Secretary of the Treasury",
+   "property": "P17"
+  },
+  {
+   "prompt": "Commanding General of the United States Army was founded in the year",
+   "answer": "1775",
+   "entity": "Commanding General of the United States Army",
+   "property": "P571"
+  },
+  {
+   "prompt": "Bank of New York is in the country of",
+   "answer": "United States",
+   "entity": "Bank of New York",
+   "property": "P17"
+  },
+  {
+   "prompt": "United States Coast Guard was founded in the year",
+   "answer": "1790",
+   "entity": "United States Coast Guard",
+   "property": "P571"
+  },
+  {
+   "prompt": "First Report on the Public Credit comes from the country",
+   "answer": "United States",
+   "entity": "First Report on the Public Credit",
+   "property": "P495"
+  },
+  {
+   "prompt": "Bank of New York was founded in the year",
+   "answer": "1784",
+   "entity": "Bank of New York",
+   "property": "P571"
+  },
+  {
+   "prompt": "New York Post is headquartered in",
+   "answer": "New York City",
+   "entity": "New York Post",
+   "property": "P159"
+  },
+  {
+   "prompt": "United States Coast Guard is in the country of",
+   "answer": "United States",
+   "entity": "United States Coast Guard",
+   "property": "P17"
+  },
+  {
+   "prompt": "New York City is located in",
+   "answer": "New York",
+   "entity": "New York City",
+   "property": "P131"
+  },
+  {
+   "prompt": "United States Department of the Treasury is known for the work",
+   "answer": "Report to Congress: Macroeconomic and Foreign Exchange Policies of Major Trading Partners of the United States",
+   "entity": "United States Department of the Treasury",
+   "property": "P800"
+  },
+  {
+   "prompt": "Elizabeth Schuyler Hamilton died in",
+   "answer": "Washington, D.C.",
+   "entity": "Elizabeth Schuyler Hamilton",
+   "property": "P20"
+  },
+  {
+   "prompt": "American Philosophical Society is headquartered in",
+   "answer": "Philadelphia",
+   "entity": "American Philosophical Society",
+   "property": "P159"
+  },
+  {
+   "prompt": "Federalist Party is headquartered in",
+   "answer": "Washington, D.C.",
+   "entity": "Federalist Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "John Church Hamilton died in",
+   "answer": "Long Branch",
+   "entity": "John Church Hamilton",
+   "property": "P20"
+  },
+  {
+   "prompt": "United States Department of the Treasury was founded in the year",
+   "answer": "1789",
+   "entity": "United States Department of the Treasury",
+   "property": "P571"
+  },
+  {
+   "prompt": "Greenwich Village is located in",
+   "answer": "Manhattan",
+   "entity": "Greenwich Village",
+   "property": "P131"
+  },
+  {
+   "prompt": "First Report on the Public Credit is in the language",
+   "answer": "English",
+   "entity": "First Report on the Public Credit",
+   "property": "P407"
+  },
+  {
+   "prompt": "Charlestown is located in",
+   "answer": "Saint Paul Charlestown Parish",
+   "entity": "Charlestown",
+   "property": "P131"
+  },
+  {
+   "prompt": "American Philosophical Society is in the industry of",
+   "answer": "higher education",
+   "entity": "American Philosophical Society",
+   "property": "P452"
+  },
+  {
+   "prompt": "New York Post is located in",
+   "answer": "New York City",
+   "entity": "New York Post",
+   "property": "P131"
+  },
+  {
+   "prompt": "Bank of New York is headquartered in",
+   "answer": "New York City",
+   "entity": "Bank of New York",
+   "property": "P159"
+  },
+  {
+   "prompt": "Philip Hamilton works as a",
+   "answer": "poet",
+   "entity": "Philip Hamilton",
+   "property": "P106"
+  },
+  {
+   "prompt": "First Report on the Public Credit was first released in the year",
+   "answer": "1790",
+   "entity": "First Report on the Public Credit",
+   "property": "P577"
+  },
+  {
+   "prompt": "Philip Hamilton was educated at",
+   "answer": "Columbia University",
+   "entity": "Philip Hamilton",
+   "property": "P69"
+  },
+  {
+   "prompt": "Columbia College is located in",
+   "answer": "New York City",
+   "entity": "Columbia College",
+   "property": "P131"
+  },
+  {
+   "prompt": "Commanding General of the United States Army is in the country of",
+   "answer": "United States",
+   "entity": "Commanding General of the United States Army",
+   "property": "P17"
+  },
+  {
+   "prompt": "Charlestown is in the country of",
+   "answer": "Saint Kitts and Nevis",
+   "entity": "Charlestown",
+   "property": "P17"
+  },
+  {
+   "prompt": "Columbia College was founded in the year",
+   "answer": "1754",
+   "entity": "Columbia College",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "Alexander Hamilton, US Treasury secretary",
+  "Hamilton",
+  "Publius",
+  "A. Ham"
+ ]
+}

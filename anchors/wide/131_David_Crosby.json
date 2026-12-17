@@ -1,0 +1,319 @@
+{
+ "target": "David Crosby",
+ "qid": "Q370560",
+ "neighbours": [
+  "Hook",
+  "Backdraft",
+  "Thunderheart",
+  "Remember That Night",
+  "Daylight Again",
+  "Crosby, Stills & Nash",
+  "Floyd Crosby",
+  "James Raymond",
+  "Aliph Van Cortlandt Whitehead",
+  "Los Angeles",
+  "Rock and Roll Hall of Fame",
+  "Atlantic Records",
+  "Crosby, Stills, Nash & Young",
+  "The Byrds",
+  "A&M Records",
+  "Santa Ynez",
+  "Song to a Seagull",
+  "MusiCares Person of the Year",
+  "American Dream",
+  "If I Could Only Remember My Name"
+ ],
+ "facts": [
+  {
+   "prompt": "Remember That Night is distributed by",
+   "answer": "Netflix",
+   "entity": "Remember That Night",
+   "property": "P750"
+  },
+  {
+   "prompt": "The genre of Daylight Again is",
+   "answer": "folk rock",
+   "entity": "Daylight Again",
+   "property": "P136"
+  },
+  {
+   "prompt": "James Raymond was born in the year",
+   "answer": "1962",
+   "entity": "James Raymond",
+   "property": "P569"
+  },
+  {
+   "prompt": "Floyd Crosby died in the year",
+   "answer": "1985",
+   "entity": "Floyd Crosby",
+   "property": "P570"
+  },
+  {
+   "prompt": "Santa Ynez is in the country of",
+   "answer": "United States",
+   "entity": "Santa Ynez",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of James Raymond is",
+   "answer": "folk rock",
+   "entity": "James Raymond",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Crosby, Stills, Nash & Young is",
+   "answer": "folk rock",
+   "entity": "Crosby, Stills, Nash & Young",
+   "property": "P136"
+  },
+  {
+   "prompt": "Backdraft was written by the screenwriter",
+   "answer": "Gregory Widen",
+   "entity": "Backdraft",
+   "property": "P58"
+  },
+  {
+   "prompt": "Crosby, Stills & Nash was performed by",
+   "answer": "Crosby, Stills & Nash",
+   "entity": "Crosby, Stills & Nash",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Hook is",
+   "answer": "fantasy film",
+   "entity": "Hook",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of If I Could Only Remember My Name is",
+   "answer": "rock music",
+   "entity": "If I Could Only Remember My Name",
+   "property": "P136"
+  },
+  {
+   "prompt": "Daylight Again was performed by",
+   "answer": "Crosby, Stills & Nash",
+   "entity": "Daylight Again",
+   "property": "P175"
+  },
+  {
+   "prompt": "MusiCares Person of the Year is in the country of",
+   "answer": "United States",
+   "entity": "MusiCares Person of the Year",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of Song to a Seagull is",
+   "answer": "traditional folk music",
+   "entity": "Song to a Seagull",
+   "property": "P136"
+  },
+  {
+   "prompt": "Floyd Crosby died in",
+   "answer": "Ojai",
+   "entity": "Floyd Crosby",
+   "property": "P20"
+  },
+  {
+   "prompt": "Thunderheart is distributed by",
+   "answer": "TriStar Pictures",
+   "entity": "Thunderheart",
+   "property": "P750"
+  },
+  {
+   "prompt": "Remember That Night was first released in the year",
+   "answer": "2007",
+   "entity": "Remember That Night",
+   "property": "P577"
+  },
+  {
+   "prompt": "Rock and Roll Hall of Fame is located in",
+   "answer": "Cleveland",
+   "entity": "Rock and Roll Hall of Fame",
+   "property": "P131"
+  },
+  {
+   "prompt": "American Dream was first released in the year",
+   "answer": "1988",
+   "entity": "American Dream",
+   "property": "P577"
+  },
+  {
+   "prompt": "Atlantic Records is headquartered in",
+   "answer": "United States",
+   "entity": "Atlantic Records",
+   "property": "P159"
+  },
+  {
+   "prompt": "Hook was directed by",
+   "answer": "Steven Spielberg",
+   "entity": "Hook",
+   "property": "P57"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "Crosby, Stills, Nash & Young was founded in the year",
+   "answer": "1968",
+   "entity": "Crosby, Stills, Nash & Young",
+   "property": "P571"
+  },
+  {
+   "prompt": "A&M Records was founded by",
+   "answer": "Herb Alpert",
+   "entity": "A&M Records",
+   "property": "P112"
+  },
+  {
+   "prompt": "The music of Hook was composed by",
+   "answer": "John Williams",
+   "entity": "Hook",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Remember That Night is",
+   "answer": "progressive rock",
+   "entity": "Remember That Night",
+   "property": "P136"
+  },
+  {
+   "prompt": "Atlantic Records was founded by",
+   "answer": "Ahmet Ertegün",
+   "entity": "Atlantic Records",
+   "property": "P112"
+  },
+  {
+   "prompt": "Floyd Crosby was born in",
+   "answer": "West Philadelphia",
+   "entity": "Floyd Crosby",
+   "property": "P19"
+  },
+  {
+   "prompt": "American Dream was performed by",
+   "answer": "Crosby, Stills, Nash & Young",
+   "entity": "American Dream",
+   "property": "P175"
+  },
+  {
+   "prompt": "Backdraft was first released in the year",
+   "answer": "1991",
+   "entity": "Backdraft",
+   "property": "P577"
+  },
+  {
+   "prompt": "Aliph Van Cortlandt Whitehead was born in the year",
+   "answer": "1905",
+   "entity": "Aliph Van Cortlandt Whitehead",
+   "property": "P569"
+  },
+  {
+   "prompt": "The Byrds is known for the work",
+   "answer": "Sweetheart of the Rodeo",
+   "entity": "The Byrds",
+   "property": "P800"
+  },
+  {
+   "prompt": "Santa Ynez is located in",
+   "answer": "Santa Barbara County",
+   "entity": "Santa Ynez",
+   "property": "P131"
+  },
+  {
+   "prompt": "MusiCares Person of the Year was founded in the year",
+   "answer": "1991",
+   "entity": "MusiCares Person of the Year",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Byrds was founded in the year",
+   "answer": "1964",
+   "entity": "The Byrds",
+   "property": "P571"
+  },
+  {
+   "prompt": "Crosby, Stills & Nash was first released in the year",
+   "answer": "1969",
+   "entity": "Crosby, Stills & Nash",
+   "property": "P577"
+  },
+  {
+   "prompt": "A&M Records is in the industry of",
+   "answer": "phonographic industry",
+   "entity": "A&M Records",
+   "property": "P452"
+  },
+  {
+   "prompt": "The music of Backdraft was composed by",
+   "answer": "Hans Zimmer",
+   "entity": "Backdraft",
+   "property": "P86"
+  },
+  {
+   "prompt": "James Raymond works as a",
+   "answer": "film score composer",
+   "entity": "James Raymond",
+   "property": "P106"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "Aliph Van Cortlandt Whitehead died in the year",
+   "answer": "1973",
+   "entity": "Aliph Van Cortlandt Whitehead",
+   "property": "P570"
+  },
+  {
+   "prompt": "Crosby, Stills & Nash was produced by",
+   "answer": "Graham Nash",
+   "entity": "Crosby, Stills & Nash",
+   "property": "P162"
+  },
+  {
+   "prompt": "Daylight Again was first released in the year",
+   "answer": "1982",
+   "entity": "Daylight Again",
+   "property": "P577"
+  },
+  {
+   "prompt": "Rock and Roll Hall of Fame was founded in the year",
+   "answer": "1983",
+   "entity": "Rock and Roll Hall of Fame",
+   "property": "P571"
+  },
+  {
+   "prompt": "Song to a Seagull was performed by",
+   "answer": "Joni Mitchell",
+   "entity": "Song to a Seagull",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Thunderheart is",
+   "answer": "crime film",
+   "entity": "Thunderheart",
+   "property": "P136"
+  },
+  {
+   "prompt": "If I Could Only Remember My Name was first released in the year",
+   "answer": "1971",
+   "entity": "If I Could Only Remember My Name",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Thunderheart was composed by",
+   "answer": "James Horner",
+   "entity": "Thunderheart",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "David Van Cortlandt Crosby"
+ ]
+}

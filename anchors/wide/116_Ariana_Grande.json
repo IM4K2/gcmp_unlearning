@@ -1,0 +1,319 @@
+{
+ "target": "Ariana Grande",
+ "qid": "Q151892",
+ "neighbours": [
+  "Victorious",
+  "Don't Look Up",
+  "Wicked",
+  "Men in Black: International",
+  "Sam & Cat",
+  "Wicked: For Good",
+  "Mac Miller",
+  "Pete Davidson",
+  "Big Sean",
+  "Graham Phillips",
+  "Grammy Awards",
+  "Boca Raton",
+  "Academy Award for Best Supporting Actress",
+  "Republic Records",
+  "Billboard Music Awards",
+  "Sweetener",
+  "Zoolander 2",
+  "Yours Truly",
+  "Dangerous Woman",
+  "Positions"
+ ],
+ "facts": [
+  {
+   "prompt": "Dangerous Woman was produced by",
+   "answer": "Tommy Brown",
+   "entity": "Dangerous Woman",
+   "property": "P162"
+  },
+  {
+   "prompt": "Billboard Music Awards was founded by",
+   "answer": "Billboard",
+   "entity": "Billboard Music Awards",
+   "property": "P112"
+  },
+  {
+   "prompt": "Republic Records was founded in the year",
+   "answer": "1995",
+   "entity": "Republic Records",
+   "property": "P571"
+  },
+  {
+   "prompt": "Zoolander 2 was first released in the year",
+   "answer": "2016",
+   "entity": "Zoolander 2",
+   "property": "P577"
+  },
+  {
+   "prompt": "Wicked was produced by",
+   "answer": "Marc Platt",
+   "entity": "Wicked",
+   "property": "P162"
+  },
+  {
+   "prompt": "Sweetener was produced by",
+   "answer": "Ilya Salmanzadeh",
+   "entity": "Sweetener",
+   "property": "P162"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress is in the country of",
+   "answer": "United States",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P17"
+  },
+  {
+   "prompt": "Sam & Cat was produced by",
+   "answer": "Dan Schneider",
+   "entity": "Sam & Cat",
+   "property": "P162"
+  },
+  {
+   "prompt": "Big Sean works as a",
+   "answer": "rapper",
+   "entity": "Big Sean",
+   "property": "P106"
+  },
+  {
+   "prompt": "Don't Look Up was written by the screenwriter",
+   "answer": "Adam McKay",
+   "entity": "Don't Look Up",
+   "property": "P58"
+  },
+  {
+   "prompt": "The genre of Victorious is",
+   "answer": "teen sitcom",
+   "entity": "Victorious",
+   "property": "P136"
+  },
+  {
+   "prompt": "Wicked: For Good was directed by",
+   "answer": "Jon M. Chu",
+   "entity": "Wicked: For Good",
+   "property": "P57"
+  },
+  {
+   "prompt": "Positions was produced by",
+   "answer": "Tommy Brown",
+   "entity": "Positions",
+   "property": "P162"
+  },
+  {
+   "prompt": "The religion of Mac Miller is",
+   "answer": "Judaism",
+   "entity": "Mac Miller",
+   "property": "P140"
+  },
+  {
+   "prompt": "The music of Men in Black: International was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Men in Black: International",
+   "property": "P86"
+  },
+  {
+   "prompt": "Graham Phillips was born in the year",
+   "answer": "1993",
+   "entity": "Graham Phillips",
+   "property": "P569"
+  },
+  {
+   "prompt": "Wicked: For Good was produced by",
+   "answer": "Marc Platt",
+   "entity": "Wicked: For Good",
+   "property": "P162"
+  },
+  {
+   "prompt": "Big Sean was born in the year",
+   "answer": "1988",
+   "entity": "Big Sean",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Victorious was composed by",
+   "answer": "Dr. Luke",
+   "entity": "Victorious",
+   "property": "P86"
+  },
+  {
+   "prompt": "Boca Raton was founded in the year",
+   "answer": "1925",
+   "entity": "Boca Raton",
+   "property": "P571"
+  },
+  {
+   "prompt": "Sam & Cat was written by the screenwriter",
+   "answer": "Dan Schneider",
+   "entity": "Sam & Cat",
+   "property": "P58"
+  },
+  {
+   "prompt": "Boca Raton is located in",
+   "answer": "Palm Beach County",
+   "entity": "Boca Raton",
+   "property": "P131"
+  },
+  {
+   "prompt": "Republic Records is distributed by",
+   "answer": "The Island Def Jam Music Group",
+   "entity": "Republic Records",
+   "property": "P750"
+  },
+  {
+   "prompt": "The religion of Pete Davidson is",
+   "answer": "Catholicism",
+   "entity": "Pete Davidson",
+   "property": "P140"
+  },
+  {
+   "prompt": "Grammy Awards was founded by",
+   "answer": "National Academy of Recording Arts and Sciences",
+   "entity": "Grammy Awards",
+   "property": "P112"
+  },
+  {
+   "prompt": "The genre of Dangerous Woman is",
+   "answer": "pop music",
+   "entity": "Dangerous Woman",
+   "property": "P136"
+  },
+  {
+   "prompt": "Mac Miller works as a",
+   "answer": "rapper",
+   "entity": "Mac Miller",
+   "property": "P106"
+  },
+  {
+   "prompt": "Positions was first released in the year",
+   "answer": "2020",
+   "entity": "Positions",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Zoolander 2 is",
+   "answer": "comedy film",
+   "entity": "Zoolander 2",
+   "property": "P136"
+  },
+  {
+   "prompt": "Victorious was created by",
+   "answer": "Dan Schneider",
+   "entity": "Victorious",
+   "property": "P170"
+  },
+  {
+   "prompt": "The genre of Yours Truly is",
+   "answer": "contemporary R&B",
+   "entity": "Yours Truly",
+   "property": "P136"
+  },
+  {
+   "prompt": "Wicked: For Good was first released in the year",
+   "answer": "2025",
+   "entity": "Wicked: For Good",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Sam & Cat is",
+   "answer": "teen sitcom",
+   "entity": "Sam & Cat",
+   "property": "P136"
+  },
+  {
+   "prompt": "The music of Wicked was composed by",
+   "answer": "John Powell",
+   "entity": "Wicked",
+   "property": "P86"
+  },
+  {
+   "prompt": "Wicked was directed by",
+   "answer": "Jon M. Chu",
+   "entity": "Wicked",
+   "property": "P57"
+  },
+  {
+   "prompt": "Graham Phillips was born in",
+   "answer": "Laguna Beach",
+   "entity": "Graham Phillips",
+   "property": "P19"
+  },
+  {
+   "prompt": "Mac Miller died in the year",
+   "answer": "2018",
+   "entity": "Mac Miller",
+   "property": "P570"
+  },
+  {
+   "prompt": "Men in Black: International was first released in the year",
+   "answer": "2019",
+   "entity": "Men in Black: International",
+   "property": "P577"
+  },
+  {
+   "prompt": "Pete Davidson works as a",
+   "answer": "actor",
+   "entity": "Pete Davidson",
+   "property": "P106"
+  },
+  {
+   "prompt": "Don't Look Up was first released in the year",
+   "answer": "2021",
+   "entity": "Don't Look Up",
+   "property": "P577"
+  },
+  {
+   "prompt": "Grammy Awards is located in",
+   "answer": "Los Angeles",
+   "entity": "Grammy Awards",
+   "property": "P131"
+  },
+  {
+   "prompt": "Men in Black: International is distributed by",
+   "answer": "Sony Pictures Motion Picture Group",
+   "entity": "Men in Black: International",
+   "property": "P750"
+  },
+  {
+   "prompt": "Billboard Music Awards was founded in the year",
+   "answer": "1989",
+   "entity": "Billboard Music Awards",
+   "property": "P571"
+  },
+  {
+   "prompt": "Pete Davidson was born in",
+   "answer": "Staten Island",
+   "entity": "Pete Davidson",
+   "property": "P19"
+  },
+  {
+   "prompt": "Yours Truly was first released in the year",
+   "answer": "2013",
+   "entity": "Yours Truly",
+   "property": "P577"
+  },
+  {
+   "prompt": "Don't Look Up is distributed by",
+   "answer": "Netflix",
+   "entity": "Don't Look Up",
+   "property": "P750"
+  },
+  {
+   "prompt": "Sweetener is distributed by",
+   "answer": "Deezer",
+   "entity": "Sweetener",
+   "property": "P750"
+  },
+  {
+   "prompt": "Academy Award for Best Supporting Actress was founded in the year",
+   "answer": "1936",
+   "entity": "Academy Award for Best Supporting Actress",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "Ariana Grande-Butera"
+ ]
+}

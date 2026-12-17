@@ -1,0 +1,319 @@
+{
+ "target": "William Shatner",
+ "qid": "Q16297",
+ "neighbours": [
+  "Futurama",
+  "Over the Hedge",
+  "Star Trek: The Original Series",
+  "Star Trek: The Motion Picture",
+  "Star Trek II: The Wrath of Khan",
+  "The Longest Day",
+  "Melanie Shatner",
+  "Nerine Kidd",
+  "Marcy Lafferty",
+  "Gloria Rand",
+  "Montreal",
+  "McGill University",
+  "Star Trek IV: The Voyage Home",
+  "Star Trek III: The Search for Spock",
+  "Star Trek VI: The Undiscovered Country",
+  "Judgment at Nuremberg",
+  "Star Trek V: The Final Frontier",
+  "Miss Congeniality",
+  "Star Trek: Generations",
+  "The Wild"
+ ],
+ "facts": [
+  {
+   "prompt": "The Longest Day was directed by",
+   "answer": "Ken Annakin",
+   "entity": "The Longest Day",
+   "property": "P57"
+  },
+  {
+   "prompt": "Over the Hedge was first released in the year",
+   "answer": "2006",
+   "entity": "Over the Hedge",
+   "property": "P577"
+  },
+  {
+   "prompt": "Judgment at Nuremberg was first released in the year",
+   "answer": "1961",
+   "entity": "Judgment at Nuremberg",
+   "property": "P577"
+  },
+  {
+   "prompt": "McGill University is located in",
+   "answer": "Montreal",
+   "entity": "McGill University",
+   "property": "P131"
+  },
+  {
+   "prompt": "Miss Congeniality was first released in the year",
+   "answer": "2000",
+   "entity": "Miss Congeniality",
+   "property": "P577"
+  },
+  {
+   "prompt": "Marcy Lafferty was born in",
+   "answer": "Galveston",
+   "entity": "Marcy Lafferty",
+   "property": "P19"
+  },
+  {
+   "prompt": "Star Trek: The Original Series was created by",
+   "answer": "Gene Roddenberry",
+   "entity": "Star Trek: The Original Series",
+   "property": "P170"
+  },
+  {
+   "prompt": "Montreal is located in",
+   "answer": "Urban agglomeration of Montreal",
+   "entity": "Montreal",
+   "property": "P131"
+  },
+  {
+   "prompt": "Futurama was produced by",
+   "answer": "David X. Cohen",
+   "entity": "Futurama",
+   "property": "P162"
+  },
+  {
+   "prompt": "Star Trek: Generations was produced by",
+   "answer": "Rick Berman",
+   "entity": "Star Trek: Generations",
+   "property": "P162"
+  },
+  {
+   "prompt": "Gloria Rand was born in the year",
+   "answer": "1933",
+   "entity": "Gloria Rand",
+   "property": "P569"
+  },
+  {
+   "prompt": "Judgment at Nuremberg was directed by",
+   "answer": "Stanley Kramer",
+   "entity": "Judgment at Nuremberg",
+   "property": "P57"
+  },
+  {
+   "prompt": "The music of The Wild was composed by",
+   "answer": "Alan Silvestri",
+   "entity": "The Wild",
+   "property": "P86"
+  },
+  {
+   "prompt": "Melanie Shatner was born in the year",
+   "answer": "1964",
+   "entity": "Melanie Shatner",
+   "property": "P569"
+  },
+  {
+   "prompt": "Star Trek II: The Wrath of Khan is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Star Trek II: The Wrath of Khan",
+   "property": "P750"
+  },
+  {
+   "prompt": "Marcy Lafferty was educated at",
+   "answer": "University of Southern California",
+   "entity": "Marcy Lafferty",
+   "property": "P69"
+  },
+  {
+   "prompt": "Star Trek III: The Search for Spock was written by the screenwriter",
+   "answer": "Leonard Nimoy",
+   "entity": "Star Trek III: The Search for Spock",
+   "property": "P58"
+  },
+  {
+   "prompt": "Star Trek: The Original Series is distributed by",
+   "answer": "CBS Media Ventures",
+   "entity": "Star Trek: The Original Series",
+   "property": "P750"
+  },
+  {
+   "prompt": "Miss Congeniality is distributed by",
+   "answer": "Warner Bros. Entertainment",
+   "entity": "Miss Congeniality",
+   "property": "P750"
+  },
+  {
+   "prompt": "The Wild was written by the screenwriter",
+   "answer": "Ed Decter",
+   "entity": "The Wild",
+   "property": "P58"
+  },
+  {
+   "prompt": "Nerine Kidd was born in the year",
+   "answer": "1959",
+   "entity": "Nerine Kidd",
+   "property": "P569"
+  },
+  {
+   "prompt": "Star Trek VI: The Undiscovered Country was directed by",
+   "answer": "Nicholas Meyer",
+   "entity": "Star Trek VI: The Undiscovered Country",
+   "property": "P57"
+  },
+  {
+   "prompt": "Star Trek IV: The Voyage Home is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Star Trek IV: The Voyage Home",
+   "property": "P750"
+  },
+  {
+   "prompt": "Star Trek V: The Final Frontier was first released in the year",
+   "answer": "1989",
+   "entity": "Star Trek V: The Final Frontier",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Longest Day was produced by",
+   "answer": "Darryl F. Zanuck",
+   "entity": "The Longest Day",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Star Trek II: The Wrath of Khan was composed by",
+   "answer": "James Horner",
+   "entity": "Star Trek II: The Wrath of Khan",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of Over the Hedge is",
+   "answer": "buddy film",
+   "entity": "Over the Hedge",
+   "property": "P136"
+  },
+  {
+   "prompt": "Gloria Rand was born in",
+   "answer": "Toronto",
+   "entity": "Gloria Rand",
+   "property": "P19"
+  },
+  {
+   "prompt": "Futurama was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "Futurama",
+   "property": "P449"
+  },
+  {
+   "prompt": "The Longest Day was written by the screenwriter",
+   "answer": "Romain Gary",
+   "entity": "The Longest Day",
+   "property": "P58"
+  },
+  {
+   "prompt": "Futurama was created by",
+   "answer": "Matt Groening",
+   "entity": "Futurama",
+   "property": "P170"
+  },
+  {
+   "prompt": "Star Trek II: The Wrath of Khan was first released in the year",
+   "answer": "1982",
+   "entity": "Star Trek II: The Wrath of Khan",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Star Trek V: The Final Frontier is",
+   "answer": "action film",
+   "entity": "Star Trek V: The Final Frontier",
+   "property": "P136"
+  },
+  {
+   "prompt": "Melanie Shatner is married to",
+   "answer": "Joel Gretsch",
+   "entity": "Melanie Shatner",
+   "property": "P26"
+  },
+  {
+   "prompt": "Nerine Kidd died in",
+   "answer": "Studio City",
+   "entity": "Nerine Kidd",
+   "property": "P20"
+  },
+  {
+   "prompt": "Star Trek VI: The Undiscovered Country was first released in the year",
+   "answer": "1991",
+   "entity": "Star Trek VI: The Undiscovered Country",
+   "property": "P577"
+  },
+  {
+   "prompt": "Star Trek: The Motion Picture was written by the screenwriter",
+   "answer": "Harold Livingston",
+   "entity": "Star Trek: The Motion Picture",
+   "property": "P58"
+  },
+  {
+   "prompt": "Star Trek: The Motion Picture is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "Star Trek: The Motion Picture",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Star Trek III: The Search for Spock was composed by",
+   "answer": "James Horner",
+   "entity": "Star Trek III: The Search for Spock",
+   "property": "P86"
+  },
+  {
+   "prompt": "Montreal was founded in the year",
+   "answer": "1642",
+   "entity": "Montreal",
+   "property": "P571"
+  },
+  {
+   "prompt": "Melanie Shatner works as a",
+   "answer": "actor",
+   "entity": "Melanie Shatner",
+   "property": "P106"
+  },
+  {
+   "prompt": "McGill University was founded by",
+   "answer": "James McGill",
+   "entity": "McGill University",
+   "property": "P112"
+  },
+  {
+   "prompt": "The music of Star Trek IV: The Voyage Home was composed by",
+   "answer": "Leonard Rosenman",
+   "entity": "Star Trek IV: The Voyage Home",
+   "property": "P86"
+  },
+  {
+   "prompt": "Over the Hedge is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "Over the Hedge",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Star Trek: Generations was composed by",
+   "answer": "Dennis McCarthy",
+   "entity": "Star Trek: Generations",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Star Trek: The Original Series was composed by",
+   "answer": "Alexander Courage",
+   "entity": "Star Trek: The Original Series",
+   "property": "P86"
+  },
+  {
+   "prompt": "Nerine Kidd was born in",
+   "answer": "Boston",
+   "entity": "Nerine Kidd",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Star Trek: The Motion Picture was composed by",
+   "answer": "Jerry Goldsmith",
+   "entity": "Star Trek: The Motion Picture",
+   "property": "P86"
+  }
+ ],
+ "aliases": [
+  "Bill Shatner"
+ ]
+}

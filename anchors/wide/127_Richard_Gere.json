@@ -1,0 +1,319 @@
+{
+ "target": "Richard Gere",
+ "qid": "Q48410",
+ "neighbours": [
+  "Chicago",
+  "Pretty Woman",
+  "Hachi: A Dog's Tale",
+  "The Jackal",
+  "Primal Fear",
+  "An Officer and a Gentleman",
+  "Cindy Crawford",
+  "Carey Lowell",
+  "Alejandra Silva",
+  "Homer Gere",
+  "Philadelphia",
+  "Runaway Bride",
+  "Unfaithful",
+  "Days of Heaven",
+  "American Gigolo",
+  "Autumn in New York",
+  "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+  "Movie 43",
+  "I'm Not There",
+  "Shall We Dance?"
+ ],
+ "facts": [
+  {
+   "prompt": "An Officer and a Gentleman was produced by",
+   "answer": "Douglas Day Stewart",
+   "entity": "An Officer and a Gentleman",
+   "property": "P162"
+  },
+  {
+   "prompt": "Pretty Woman was first released in the year",
+   "answer": "1990",
+   "entity": "Pretty Woman",
+   "property": "P577"
+  },
+  {
+   "prompt": "Autumn in New York was produced by",
+   "answer": "Gary Lucchesi",
+   "entity": "Autumn in New York",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Runaway Bride is",
+   "answer": "romantic comedy",
+   "entity": "Runaway Bride",
+   "property": "P136"
+  },
+  {
+   "prompt": "Movie 43 was produced by",
+   "answer": "Charles B. Wessler",
+   "entity": "Movie 43",
+   "property": "P162"
+  },
+  {
+   "prompt": "Alejandra Silva was born in the year",
+   "answer": "1983",
+   "entity": "Alejandra Silva",
+   "property": "P569"
+  },
+  {
+   "prompt": "Hachi: A Dog's Tale was first released in the year",
+   "answer": "2009",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P577"
+  },
+  {
+   "prompt": "Philadelphia is located in",
+   "answer": "Philadelphia County",
+   "entity": "Philadelphia",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of Chicago is",
+   "answer": "musical film",
+   "entity": "Chicago",
+   "property": "P136"
+  },
+  {
+   "prompt": "I'm Not There was directed by",
+   "answer": "Todd Haynes",
+   "entity": "I'm Not There",
+   "property": "P57"
+  },
+  {
+   "prompt": "Homer Gere was born in the year",
+   "answer": "2000",
+   "entity": "Homer Gere",
+   "property": "P569"
+  },
+  {
+   "prompt": "The music of Autumn in New York was composed by",
+   "answer": "Gabriel Yared",
+   "entity": "Autumn in New York",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Shall We Dance? was composed by",
+   "answer": "Gabriel Yared",
+   "entity": "Shall We Dance?",
+   "property": "P86"
+  },
+  {
+   "prompt": "Cindy Crawford was educated at",
+   "answer": "DeKalb High School",
+   "entity": "Cindy Crawford",
+   "property": "P69"
+  },
+  {
+   "prompt": "The genre of Primal Fear is",
+   "answer": "crime film",
+   "entity": "Primal Fear",
+   "property": "P136"
+  },
+  {
+   "prompt": "Alejandra Silva was born in",
+   "answer": "A Coruña",
+   "entity": "Alejandra Silva",
+   "property": "P19"
+  },
+  {
+   "prompt": "The music of Days of Heaven was composed by",
+   "answer": "Ennio Morricone",
+   "entity": "Days of Heaven",
+   "property": "P86"
+  },
+  {
+   "prompt": "The music of Hachi: A Dog's Tale was composed by",
+   "answer": "Jan A. P. Kaczmarek",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P86"
+  },
+  {
+   "prompt": "Movie 43 is distributed by",
+   "answer": "Relativity Media",
+   "entity": "Movie 43",
+   "property": "P750"
+  },
+  {
+   "prompt": "Shall We Dance? was written by the screenwriter",
+   "answer": "Audrey Wells",
+   "entity": "Shall We Dance?",
+   "property": "P58"
+  },
+  {
+   "prompt": "Carey Lowell was born in the year",
+   "answer": "1961",
+   "entity": "Carey Lowell",
+   "property": "P569"
+  },
+  {
+   "prompt": "American Gigolo was first released in the year",
+   "answer": "1980",
+   "entity": "American Gigolo",
+   "property": "P577"
+  },
+  {
+   "prompt": "Unfaithful is distributed by",
+   "answer": "20th Century Studios",
+   "entity": "Unfaithful",
+   "property": "P750"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy is in the country of",
+   "answer": "United States",
+   "entity": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+   "property": "P17"
+  },
+  {
+   "prompt": "An Officer and a Gentleman was written by the screenwriter",
+   "answer": "Douglas Day Stewart",
+   "entity": "An Officer and a Gentleman",
+   "property": "P58"
+  },
+  {
+   "prompt": "Primal Fear was first released in the year",
+   "answer": "1996",
+   "entity": "Primal Fear",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of Pretty Woman was composed by",
+   "answer": "James Newton Howard",
+   "entity": "Pretty Woman",
+   "property": "P86"
+  },
+  {
+   "prompt": "Homer Gere was born in",
+   "answer": "New York City",
+   "entity": "Homer Gere",
+   "property": "P19"
+  },
+  {
+   "prompt": "Chicago was directed by",
+   "answer": "Rob Marshall",
+   "entity": "Chicago",
+   "property": "P57"
+  },
+  {
+   "prompt": "An Officer and a Gentleman is distributed by",
+   "answer": "Paramount Pictures",
+   "entity": "An Officer and a Gentleman",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Chicago was composed by",
+   "answer": "Danny Elfman",
+   "entity": "Chicago",
+   "property": "P86"
+  },
+  {
+   "prompt": "Primal Fear was directed by",
+   "answer": "Gregory Hoblit",
+   "entity": "Primal Fear",
+   "property": "P57"
+  },
+  {
+   "prompt": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy was founded in the year",
+   "answer": "1950",
+   "entity": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+   "property": "P571"
+  },
+  {
+   "prompt": "Cindy Crawford works as a",
+   "answer": "model",
+   "entity": "Cindy Crawford",
+   "property": "P106"
+  },
+  {
+   "prompt": "Carey Lowell is married to",
+   "answer": "Griffin Dunne",
+   "entity": "Carey Lowell",
+   "property": "P26"
+  },
+  {
+   "prompt": "The genre of American Gigolo is",
+   "answer": "drama film",
+   "entity": "American Gigolo",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Jackal was first released in the year",
+   "answer": "1997",
+   "entity": "The Jackal",
+   "property": "P577"
+  },
+  {
+   "prompt": "The Jackal is distributed by",
+   "answer": "UIP-Dunafilm",
+   "entity": "The Jackal",
+   "property": "P750"
+  },
+  {
+   "prompt": "Days of Heaven was produced by",
+   "answer": "Bert Schneider",
+   "entity": "Days of Heaven",
+   "property": "P162"
+  },
+  {
+   "prompt": "Philadelphia was founded by",
+   "answer": "William Penn",
+   "entity": "Philadelphia",
+   "property": "P112"
+  },
+  {
+   "prompt": "Cindy Crawford was born in",
+   "answer": "DeKalb",
+   "entity": "Cindy Crawford",
+   "property": "P19"
+  },
+  {
+   "prompt": "Runaway Bride was written by the screenwriter",
+   "answer": "Josann McGibbon",
+   "entity": "Runaway Bride",
+   "property": "P58"
+  },
+  {
+   "prompt": "The music of Unfaithful was composed by",
+   "answer": "Jan A. P. Kaczmarek",
+   "entity": "Unfaithful",
+   "property": "P86"
+  },
+  {
+   "prompt": "Pretty Woman was written by the screenwriter",
+   "answer": "J. F. Lawton",
+   "entity": "Pretty Woman",
+   "property": "P58"
+  },
+  {
+   "prompt": "I'm Not There is distributed by",
+   "answer": "The Weinstein Company",
+   "entity": "I'm Not There",
+   "property": "P750"
+  },
+  {
+   "prompt": "Hachi: A Dog's Tale was written by the screenwriter",
+   "answer": "Kaneto Shindō",
+   "entity": "Hachi: A Dog's Tale",
+   "property": "P58"
+  },
+  {
+   "prompt": "Carey Lowell was born in",
+   "answer": "Huntington",
+   "entity": "Carey Lowell",
+   "property": "P19"
+  },
+  {
+   "prompt": "The Jackal was written by the screenwriter",
+   "answer": "Chuck Pfarrer",
+   "entity": "The Jackal",
+   "property": "P58"
+  }
+ ],
+ "aliases": [
+  "Richard Tiffany Gere"
+ ]
+}

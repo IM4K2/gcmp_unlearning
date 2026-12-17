@@ -1,0 +1,317 @@
+{
+ "target": "Patrick Stewart",
+ "qid": "Q16296",
+ "neighbours": [
+  "South Park",
+  "Robin Hood",
+  "Futurama",
+  "The Prince of Egypt",
+  "X-Men",
+  "Chicken Little",
+  "Sunny Ozell",
+  "Wendy Neuss",
+  "Sheila Falconer",
+  "Daniel Stewart",
+  "Los Angeles",
+  "University of Oxford",
+  "Labour Party",
+  "X-Men: Days of Future Past",
+  "X2",
+  "Logan",
+  "Doctor Strange in the Multiverse of Madness",
+  "Dune",
+  "X-Men: The Last Stand",
+  "Ice Age: Continental Drift"
+ ],
+ "facts": [
+  {
+   "prompt": "The Prince of Egypt was first released in the year",
+   "answer": "1998",
+   "entity": "The Prince of Egypt",
+   "property": "P577"
+  },
+  {
+   "prompt": "The music of X-Men: The Last Stand was composed by",
+   "answer": "John Powell",
+   "entity": "X-Men: The Last Stand",
+   "property": "P86"
+  },
+  {
+   "prompt": "Doctor Strange in the Multiverse of Madness was first released in the year",
+   "answer": "2021",
+   "entity": "Doctor Strange in the Multiverse of Madness",
+   "property": "P577"
+  },
+  {
+   "prompt": "Wendy Neuss was educated at",
+   "answer": "University of Pennsylvania",
+   "entity": "Wendy Neuss",
+   "property": "P69"
+  },
+  {
+   "prompt": "University of Oxford is headquartered in",
+   "answer": "Oxford",
+   "entity": "University of Oxford",
+   "property": "P159"
+  },
+  {
+   "prompt": "Chicken Little is distributed by",
+   "answer": "Walt Disney Studios Motion Pictures",
+   "entity": "Chicken Little",
+   "property": "P750"
+  },
+  {
+   "prompt": "University of Oxford is located in",
+   "answer": "Oxford",
+   "entity": "University of Oxford",
+   "property": "P131"
+  },
+  {
+   "prompt": "South Park was directed by",
+   "answer": "Trey Parker",
+   "entity": "South Park",
+   "property": "P57"
+  },
+  {
+   "prompt": "Labour Party is headquartered in",
+   "answer": "City of Westminster",
+   "entity": "Labour Party",
+   "property": "P159"
+  },
+  {
+   "prompt": "Robin Hood was performed by",
+   "answer": "William Russell",
+   "entity": "Robin Hood",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Sunny Ozell is",
+   "answer": "country music",
+   "entity": "Sunny Ozell",
+   "property": "P136"
+  },
+  {
+   "prompt": "Ice Age: Continental Drift was produced by",
+   "answer": "Michael Berg",
+   "entity": "Ice Age: Continental Drift",
+   "property": "P162"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "Robin Hood is married to",
+   "answer": "Maid Marian",
+   "entity": "Robin Hood",
+   "property": "P26"
+  },
+  {
+   "prompt": "Daniel Stewart was born in the year",
+   "answer": "1967",
+   "entity": "Daniel Stewart",
+   "property": "P569"
+  },
+  {
+   "prompt": "Sunny Ozell works as a",
+   "answer": "composer",
+   "entity": "Sunny Ozell",
+   "property": "P106"
+  },
+  {
+   "prompt": "Sheila Falconer was born in",
+   "answer": "United Kingdom",
+   "entity": "Sheila Falconer",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of X-Men is",
+   "answer": "action film",
+   "entity": "X-Men",
+   "property": "P136"
+  },
+  {
+   "prompt": "X-Men: Days of Future Past was first released in the year",
+   "answer": "2014",
+   "entity": "X-Men: Days of Future Past",
+   "property": "P577"
+  },
+  {
+   "prompt": "Dune was produced by",
+   "answer": "Raffaella De Laurentiis",
+   "entity": "Dune",
+   "property": "P162"
+  },
+  {
+   "prompt": "Sheila Falconer works as a",
+   "answer": "choreographer",
+   "entity": "Sheila Falconer",
+   "property": "P106"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "Wendy Neuss works as a",
+   "answer": "television producer",
+   "entity": "Wendy Neuss",
+   "property": "P106"
+  },
+  {
+   "prompt": "The genre of Logan is",
+   "answer": "superhero film",
+   "entity": "Logan",
+   "property": "P136"
+  },
+  {
+   "prompt": "The Prince of Egypt is distributed by",
+   "answer": "DreamWorks",
+   "entity": "The Prince of Egypt",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Futurama was composed by",
+   "answer": "Christopher Tyng",
+   "entity": "Futurama",
+   "property": "P86"
+  },
+  {
+   "prompt": "The genre of X-Men: Days of Future Past is",
+   "answer": "action film",
+   "entity": "X-Men: Days of Future Past",
+   "property": "P136"
+  },
+  {
+   "prompt": "Sunny Ozell was born in",
+   "answer": "Reno",
+   "entity": "Sunny Ozell",
+   "property": "P19"
+  },
+  {
+   "prompt": "South Park was originally broadcast on",
+   "answer": "Comedy Central",
+   "entity": "South Park",
+   "property": "P449"
+  },
+  {
+   "prompt": "The genre of Ice Age: Continental Drift is",
+   "answer": "fantasy film",
+   "entity": "Ice Age: Continental Drift",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Futurama is",
+   "answer": "action television series",
+   "entity": "Futurama",
+   "property": "P136"
+  },
+  {
+   "prompt": "Logan was directed by",
+   "answer": "James Mangold",
+   "entity": "Logan",
+   "property": "P57"
+  },
+  {
+   "prompt": "The Prince of Egypt was written by the screenwriter",
+   "answer": "Philip LaZebnik",
+   "entity": "The Prince of Egypt",
+   "property": "P58"
+  },
+  {
+   "prompt": "Chicken Little was written by the screenwriter",
+   "answer": "Steve Bencich",
+   "entity": "Chicken Little",
+   "property": "P58"
+  },
+  {
+   "prompt": "Chicken Little was produced by",
+   "answer": "Randy Fullmer",
+   "entity": "Chicken Little",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Dune was composed by",
+   "answer": "Toto",
+   "entity": "Dune",
+   "property": "P86"
+  },
+  {
+   "prompt": "Labour Party was founded in the year",
+   "answer": "1900",
+   "entity": "Labour Party",
+   "property": "P571"
+  },
+  {
+   "prompt": "Wendy Neuss was born in the year",
+   "answer": "1954",
+   "entity": "Wendy Neuss",
+   "property": "P569"
+  },
+  {
+   "prompt": "Robin Hood was founded in the year",
+   "answer": "1370",
+   "entity": "Robin Hood",
+   "property": "P571"
+  },
+  {
+   "prompt": "X-Men was directed by",
+   "answer": "Bryan Singer",
+   "entity": "X-Men",
+   "property": "P57"
+  },
+  {
+   "prompt": "X-Men: The Last Stand was produced by",
+   "answer": "Lauren Shuler Donner",
+   "entity": "X-Men: The Last Stand",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of X2 is",
+   "answer": "action film",
+   "entity": "X2",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of South Park is",
+   "answer": "comedy television series",
+   "entity": "South Park",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of Doctor Strange in the Multiverse of Madness is",
+   "answer": "action film",
+   "entity": "Doctor Strange in the Multiverse of Madness",
+   "property": "P136"
+  },
+  {
+   "prompt": "Futurama was originally broadcast on",
+   "answer": "Fox Broadcasting Company",
+   "entity": "Futurama",
+   "property": "P449"
+  },
+  {
+   "prompt": "X2 was directed by",
+   "answer": "Bryan Singer",
+   "entity": "X2",
+   "property": "P57"
+  },
+  {
+   "prompt": "X-Men was first released in the year",
+   "answer": "2000",
+   "entity": "X-Men",
+   "property": "P577"
+  },
+  {
+   "prompt": "Daniel Stewart was born in",
+   "answer": "England",
+   "entity": "Daniel Stewart",
+   "property": "P19"
+  }
+ ],
+ "aliases": []
+}

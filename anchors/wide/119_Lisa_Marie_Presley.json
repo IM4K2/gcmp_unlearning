@@ -1,0 +1,317 @@
+{
+ "target": "Lisa Marie Presley",
+ "qid": "Q237324",
+ "neighbours": [
+  "To Whom It May Concern",
+  "Now What",
+  "Storm & Grace",
+  "You Ain't Seen Nothin' Yet",
+  "From Here to the Great Unknown",
+  "Michael Jackson",
+  "Elvis Presley",
+  "Nicolas Cage",
+  "Priscilla Presley",
+  "Los Angeles",
+  "Memphis",
+  "Capitol Records",
+  "Riley Keough",
+  "West Hills",
+  "Michael Lockwood",
+  "Navarone Garibaldi",
+  "Danny Keough",
+  "Benjamin Keough",
+  "Besant Hill School",
+  "John Thomas Dye School"
+ ],
+ "facts": [
+  {
+   "prompt": "Storm & Grace was produced by",
+   "answer": "T Bone Burnett",
+   "entity": "Storm & Grace",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of From Here to the Great Unknown is",
+   "answer": "memoir",
+   "entity": "From Here to the Great Unknown",
+   "property": "P136"
+  },
+  {
+   "prompt": "Michael Lockwood was born in",
+   "answer": "Hawthorne",
+   "entity": "Michael Lockwood",
+   "property": "P19"
+  },
+  {
+   "prompt": "Memphis is located in",
+   "answer": "Shelby County",
+   "entity": "Memphis",
+   "property": "P131"
+  },
+  {
+   "prompt": "Michael Jackson was educated at",
+   "answer": "Montclair College Preparatory School",
+   "entity": "Michael Jackson",
+   "property": "P69"
+  },
+  {
+   "prompt": "Nicolas Cage was born in the year",
+   "answer": "1964",
+   "entity": "Nicolas Cage",
+   "property": "P569"
+  },
+  {
+   "prompt": "Nicolas Cage was born in",
+   "answer": "Long Beach",
+   "entity": "Nicolas Cage",
+   "property": "P19"
+  },
+  {
+   "prompt": "The genre of Now What is",
+   "answer": "alternative rock",
+   "entity": "Now What",
+   "property": "P136"
+  },
+  {
+   "prompt": "From Here to the Great Unknown is in the language",
+   "answer": "English",
+   "entity": "From Here to the Great Unknown",
+   "property": "P407"
+  },
+  {
+   "prompt": "To Whom It May Concern was first released in the year",
+   "answer": "2003",
+   "entity": "To Whom It May Concern",
+   "property": "P577"
+  },
+  {
+   "prompt": "John Thomas Dye School was founded in the year",
+   "answer": "1929",
+   "entity": "John Thomas Dye School",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Storm & Grace is",
+   "answer": "rock music",
+   "entity": "Storm & Grace",
+   "property": "P136"
+  },
+  {
+   "prompt": "Navarone Garibaldi was born in the year",
+   "answer": "1987",
+   "entity": "Navarone Garibaldi",
+   "property": "P569"
+  },
+  {
+   "prompt": "West Hills was founded in the year",
+   "answer": "1987",
+   "entity": "West Hills",
+   "property": "P571"
+  },
+  {
+   "prompt": "Benjamin Keough died in the year",
+   "answer": "2020",
+   "entity": "Benjamin Keough",
+   "property": "P570"
+  },
+  {
+   "prompt": "Now What was first released in the year",
+   "answer": "2005",
+   "entity": "Now What",
+   "property": "P577"
+  },
+  {
+   "prompt": "You Ain't Seen Nothin' Yet was first released in the year",
+   "answer": "2012",
+   "entity": "You Ain't Seen Nothin' Yet",
+   "property": "P577"
+  },
+  {
+   "prompt": "Memphis was founded in the year",
+   "answer": "1819",
+   "entity": "Memphis",
+   "property": "P571"
+  },
+  {
+   "prompt": "Danny Keough was born in the year",
+   "answer": "1964",
+   "entity": "Danny Keough",
+   "property": "P569"
+  },
+  {
+   "prompt": "Elvis Presley died in",
+   "answer": "Memphis",
+   "entity": "Elvis Presley",
+   "property": "P20"
+  },
+  {
+   "prompt": "The genre of To Whom It May Concern is",
+   "answer": "alternative rock",
+   "entity": "To Whom It May Concern",
+   "property": "P136"
+  },
+  {
+   "prompt": "Riley Keough was born in the year",
+   "answer": "1989",
+   "entity": "Riley Keough",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Michael Lockwood is",
+   "answer": "new wave",
+   "entity": "Michael Lockwood",
+   "property": "P136"
+  },
+  {
+   "prompt": "Besant Hill School was founded in the year",
+   "answer": "1946",
+   "entity": "Besant Hill School",
+   "property": "P571"
+  },
+  {
+   "prompt": "Nicolas Cage works as a",
+   "answer": "actor",
+   "entity": "Nicolas Cage",
+   "property": "P106"
+  },
+  {
+   "prompt": "West Hills is located in",
+   "answer": "Los Angeles County",
+   "entity": "West Hills",
+   "property": "P131"
+  },
+  {
+   "prompt": "Los Angeles is on the continent of",
+   "answer": "North America",
+   "entity": "Los Angeles",
+   "property": "P30"
+  },
+  {
+   "prompt": "Now What was produced by",
+   "answer": "Eric Rosse",
+   "entity": "Now What",
+   "property": "P162"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "The genre of Elvis Presley is",
+   "answer": "rock and roll",
+   "entity": "Elvis Presley",
+   "property": "P136"
+  },
+  {
+   "prompt": "Priscilla Presley was born in",
+   "answer": "Brooklyn",
+   "entity": "Priscilla Presley",
+   "property": "P19"
+  },
+  {
+   "prompt": "Navarone Garibaldi was born in",
+   "answer": "Santa Monica",
+   "entity": "Navarone Garibaldi",
+   "property": "P19"
+  },
+  {
+   "prompt": "Benjamin Keough was born in the year",
+   "answer": "1992",
+   "entity": "Benjamin Keough",
+   "property": "P569"
+  },
+  {
+   "prompt": "Elvis Presley was born in the year",
+   "answer": "1935",
+   "entity": "Elvis Presley",
+   "property": "P569"
+  },
+  {
+   "prompt": "John Thomas Dye School is located in",
+   "answer": "Bel Air",
+   "entity": "John Thomas Dye School",
+   "property": "P131"
+  },
+  {
+   "prompt": "Michael Jackson was born in the year",
+   "answer": "1958",
+   "entity": "Michael Jackson",
+   "property": "P569"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "Priscilla Presley works as a",
+   "answer": "actor",
+   "entity": "Priscilla Presley",
+   "property": "P106"
+  },
+  {
+   "prompt": "The religion of Michael Jackson is",
+   "answer": "Jehovah's Witnesses",
+   "entity": "Michael Jackson",
+   "property": "P140"
+  },
+  {
+   "prompt": "From Here to the Great Unknown was written by",
+   "answer": "Riley Keough",
+   "entity": "From Here to the Great Unknown",
+   "property": "P50"
+  },
+  {
+   "prompt": "Capitol Records is distributed by",
+   "answer": "Capitol Music Group",
+   "entity": "Capitol Records",
+   "property": "P750"
+  },
+  {
+   "prompt": "Danny Keough was born in",
+   "answer": "Chicago",
+   "entity": "Danny Keough",
+   "property": "P19"
+  },
+  {
+   "prompt": "To Whom It May Concern was produced by",
+   "answer": "Eric Rosse",
+   "entity": "To Whom It May Concern",
+   "property": "P162"
+  },
+  {
+   "prompt": "Storm & Grace was first released in the year",
+   "answer": "2012",
+   "entity": "Storm & Grace",
+   "property": "P577"
+  },
+  {
+   "prompt": "The religion of Priscilla Presley is",
+   "answer": "Scientology",
+   "entity": "Priscilla Presley",
+   "property": "P140"
+  },
+  {
+   "prompt": "Riley Keough works as a",
+   "answer": "model",
+   "entity": "Riley Keough",
+   "property": "P106"
+  },
+  {
+   "prompt": "Capitol Records was founded in the year",
+   "answer": "1942",
+   "entity": "Capitol Records",
+   "property": "P571"
+  },
+  {
+   "prompt": "Besant Hill School is located in",
+   "answer": "Ojai",
+   "entity": "Besant Hill School",
+   "property": "P131"
+  }
+ ],
+ "aliases": []
+}

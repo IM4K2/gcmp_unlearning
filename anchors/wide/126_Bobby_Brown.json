@@ -1,0 +1,321 @@
+{
+ "target": "Bobby Brown",
+ "qid": "Q311241",
+ "neighbours": [
+  "My Prerogative",
+  "Panther",
+  "Don't Be Cruel",
+  "Whatchulookinat",
+  "B. Brown Posse",
+  "Bobby",
+  "Whitney Houston",
+  "Bobbi Kristina Brown",
+  "Boston",
+  "Interscope Records",
+  "MCA Records",
+  "MCA Inc.",
+  "New Edition",
+  "Roxbury",
+  "Dance!...Ya Know It!",
+  "Forever",
+  "King of Stage",
+  "Remixes in the Key of B",
+  "Something in Common",
+  "Thug Lovin'"
+ ],
+ "facts": [
+  {
+   "prompt": "Bobby was first released in the year",
+   "answer": "1992",
+   "entity": "Bobby",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Bobby is",
+   "answer": "new jack swing",
+   "entity": "Bobby",
+   "property": "P136"
+  },
+  {
+   "prompt": "My Prerogative was performed by",
+   "answer": "Britney Spears",
+   "entity": "My Prerogative",
+   "property": "P175"
+  },
+  {
+   "prompt": "The genre of Thug Lovin' is",
+   "answer": "hip-hop",
+   "entity": "Thug Lovin'",
+   "property": "P136"
+  },
+  {
+   "prompt": "Interscope Records was founded by",
+   "answer": "Jimmy Iovine",
+   "entity": "Interscope Records",
+   "property": "P112"
+  },
+  {
+   "prompt": "King of Stage was produced by",
+   "answer": "Larry Blackmon",
+   "entity": "King of Stage",
+   "property": "P162"
+  },
+  {
+   "prompt": "Whatchulookinat was performed by",
+   "answer": "Whitney Houston",
+   "entity": "Whatchulookinat",
+   "property": "P175"
+  },
+  {
+   "prompt": "New Edition was founded in the year",
+   "answer": "1978",
+   "entity": "New Edition",
+   "property": "P571"
+  },
+  {
+   "prompt": "My Prerogative was first released in the year",
+   "answer": "2004",
+   "entity": "My Prerogative",
+   "property": "P577"
+  },
+  {
+   "prompt": "Panther was directed by",
+   "answer": "Mario Van Peebles",
+   "entity": "Panther",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Forever is",
+   "answer": "contemporary R&B",
+   "entity": "Forever",
+   "property": "P136"
+  },
+  {
+   "prompt": "Whatchulookinat was first released in the year",
+   "answer": "2002",
+   "entity": "Whatchulookinat",
+   "property": "P577"
+  },
+  {
+   "prompt": "MCA Records was founded in the year",
+   "answer": "1962",
+   "entity": "MCA Records",
+   "property": "P571"
+  },
+  {
+   "prompt": "Dance!...Ya Know It! was first released in the year",
+   "answer": "1989",
+   "entity": "Dance!...Ya Know It!",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of Whatchulookinat is",
+   "answer": "pop music",
+   "entity": "Whatchulookinat",
+   "property": "P136"
+  },
+  {
+   "prompt": "The religion of Bobbi Kristina Brown is",
+   "answer": "Methodism",
+   "entity": "Bobbi Kristina Brown",
+   "property": "P140"
+  },
+  {
+   "prompt": "Roxbury is located in",
+   "answer": "Boston",
+   "entity": "Roxbury",
+   "property": "P131"
+  },
+  {
+   "prompt": "Whitney Houston is known for the work",
+   "answer": "I Wanna Dance with Somebody",
+   "entity": "Whitney Houston",
+   "property": "P800"
+  },
+  {
+   "prompt": "Bobbi Kristina Brown was born in the year",
+   "answer": "1993",
+   "entity": "Bobbi Kristina Brown",
+   "property": "P569"
+  },
+  {
+   "prompt": "Boston is associated with the sport",
+   "answer": "basketball",
+   "entity": "Boston",
+   "property": "P641"
+  },
+  {
+   "prompt": "Roxbury was founded in the year",
+   "answer": "1630",
+   "entity": "Roxbury",
+   "property": "P571"
+  },
+  {
+   "prompt": "Something in Common was first released in the year",
+   "answer": "1993",
+   "entity": "Something in Common",
+   "property": "P577"
+  },
+  {
+   "prompt": "Bobbi Kristina Brown was born in",
+   "answer": "Livingston",
+   "entity": "Bobbi Kristina Brown",
+   "property": "P19"
+  },
+  {
+   "prompt": "Panther was produced by",
+   "answer": "Mario Van Peebles",
+   "entity": "Panther",
+   "property": "P162"
+  },
+  {
+   "prompt": "Panther was first released in the year",
+   "answer": "1995",
+   "entity": "Panther",
+   "property": "P577"
+  },
+  {
+   "prompt": "Remixes in the Key of B was produced by",
+   "answer": "Louil Silas, Jr.",
+   "entity": "Remixes in the Key of B",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Whitney Houston is",
+   "answer": "pop music",
+   "entity": "Whitney Houston",
+   "property": "P136"
+  },
+  {
+   "prompt": "Don't Be Cruel was first released in the year",
+   "answer": "1988",
+   "entity": "Don't Be Cruel",
+   "property": "P577"
+  },
+  {
+   "prompt": "Boston was founded in the year",
+   "answer": "1630",
+   "entity": "Boston",
+   "property": "P571"
+  },
+  {
+   "prompt": "MCA Inc. is in the industry of",
+   "answer": "entertainment industry",
+   "entity": "MCA Inc.",
+   "property": "P452"
+  },
+  {
+   "prompt": "Whitney Houston was educated at",
+   "answer": "Mount Saint Dominic Academy",
+   "entity": "Whitney Houston",
+   "property": "P69"
+  },
+  {
+   "prompt": "Interscope Records was founded in the year",
+   "answer": "1989",
+   "entity": "Interscope Records",
+   "property": "P571"
+  },
+  {
+   "prompt": "The genre of Interscope Records is",
+   "answer": "hip-hop",
+   "entity": "Interscope Records",
+   "property": "P136"
+  },
+  {
+   "prompt": "Boston is located in",
+   "answer": "Suffolk County",
+   "entity": "Boston",
+   "property": "P131"
+  },
+  {
+   "prompt": "Bobby was produced by",
+   "answer": "Teddy Riley",
+   "entity": "Bobby",
+   "property": "P162"
+  },
+  {
+   "prompt": "B. Brown Posse was first released in the year",
+   "answer": "1993",
+   "entity": "B. Brown Posse",
+   "property": "P577"
+  },
+  {
+   "prompt": "MCA Records is in the country of",
+   "answer": "United States",
+   "entity": "MCA Records",
+   "property": "P17"
+  },
+  {
+   "prompt": "The genre of King of Stage is",
+   "answer": "contemporary R&B",
+   "entity": "King of Stage",
+   "property": "P136"
+  },
+  {
+   "prompt": "Don't Be Cruel was produced by",
+   "answer": "Babyface",
+   "entity": "Don't Be Cruel",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of Don't Be Cruel is",
+   "answer": "new jack swing",
+   "entity": "Don't Be Cruel",
+   "property": "P136"
+  },
+  {
+   "prompt": "The genre of New Edition is",
+   "answer": "contemporary R&B",
+   "entity": "New Edition",
+   "property": "P136"
+  },
+  {
+   "prompt": "MCA Inc. is headquartered in",
+   "answer": "Chicago",
+   "entity": "MCA Inc.",
+   "property": "P159"
+  },
+  {
+   "prompt": "Something in Common was produced by",
+   "answer": "Teddy Riley",
+   "entity": "Something in Common",
+   "property": "P162"
+  },
+  {
+   "prompt": "Forever was first released in the year",
+   "answer": "1997",
+   "entity": "Forever",
+   "property": "P577"
+  },
+  {
+   "prompt": "Remixes in the Key of B was first released in the year",
+   "answer": "1993",
+   "entity": "Remixes in the Key of B",
+   "property": "P577"
+  },
+  {
+   "prompt": "My Prerogative was produced by",
+   "answer": "Bloodshy & Avant",
+   "entity": "My Prerogative",
+   "property": "P162"
+  },
+  {
+   "prompt": "The genre of B. Brown Posse is",
+   "answer": "hip-hop",
+   "entity": "B. Brown Posse",
+   "property": "P136"
+  },
+  {
+   "prompt": "Thug Lovin' was first released in the year",
+   "answer": "2002",
+   "entity": "Thug Lovin'",
+   "property": "P577"
+  }
+ ],
+ "aliases": [
+  "Robert Barisford \"Bobby\" Brown",
+  "Robert Barisford Bobby Brown",
+  "Robert Barisford Brown"
+ ]
+}

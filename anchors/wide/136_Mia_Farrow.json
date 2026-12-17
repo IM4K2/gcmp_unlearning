@@ -1,0 +1,319 @@
+{
+ "target": "Mia Farrow",
+ "qid": "Q202725",
+ "neighbours": [
+  "Rosemary's Baby",
+  "Hannah and Her Sisters",
+  "Snow White and the Huntsman",
+  "The Purple Rose of Cairo",
+  "Death on the Nile",
+  "Crimes and Misdemeanors",
+  "Woody Allen",
+  "Frank Sinatra",
+  "Maureen O'Sullivan",
+  "André Previn",
+  "Los Angeles",
+  "UNICEF",
+  "Golden Globes",
+  "Arthur and the Minimoys",
+  "Zelig",
+  "John Farrow",
+  "Radio Days",
+  "Broadway Danny Rose",
+  "The Great Gatsby",
+  "Screen Actors Guild"
+ ],
+ "facts": [
+  {
+   "prompt": "The Purple Rose of Cairo was first released in the year",
+   "answer": "1985",
+   "entity": "The Purple Rose of Cairo",
+   "property": "P577"
+  },
+  {
+   "prompt": "Crimes and Misdemeanors was produced by",
+   "answer": "Robert Greenhut",
+   "entity": "Crimes and Misdemeanors",
+   "property": "P162"
+  },
+  {
+   "prompt": "Maureen O'Sullivan was born in the year",
+   "answer": "1911",
+   "entity": "Maureen O'Sullivan",
+   "property": "P569"
+  },
+  {
+   "prompt": "The genre of Rosemary's Baby is",
+   "answer": "horror film",
+   "entity": "Rosemary's Baby",
+   "property": "P136"
+  },
+  {
+   "prompt": "Woody Allen is married to",
+   "answer": "Harlene Susan Rosen",
+   "entity": "Woody Allen",
+   "property": "P26"
+  },
+  {
+   "prompt": "The genre of Death on the Nile is",
+   "answer": "crime film",
+   "entity": "Death on the Nile",
+   "property": "P136"
+  },
+  {
+   "prompt": "André Previn died in",
+   "answer": "Manhattan",
+   "entity": "André Previn",
+   "property": "P20"
+  },
+  {
+   "prompt": "The Great Gatsby was produced by",
+   "answer": "David Merrick",
+   "entity": "The Great Gatsby",
+   "property": "P162"
+  },
+  {
+   "prompt": "The music of Rosemary's Baby was composed by",
+   "answer": "Krzysztof Komeda",
+   "entity": "Rosemary's Baby",
+   "property": "P86"
+  },
+  {
+   "prompt": "Rosemary's Baby was directed by",
+   "answer": "Roman Polanski",
+   "entity": "Rosemary's Baby",
+   "property": "P57"
+  },
+  {
+   "prompt": "Broadway Danny Rose was directed by",
+   "answer": "Woody Allen",
+   "entity": "Broadway Danny Rose",
+   "property": "P57"
+  },
+  {
+   "prompt": "UNICEF was founded by",
+   "answer": "United Nations General Assembly",
+   "entity": "UNICEF",
+   "property": "P112"
+  },
+  {
+   "prompt": "Snow White and the Huntsman was written by the screenwriter",
+   "answer": "Hossein Amini",
+   "entity": "Snow White and the Huntsman",
+   "property": "P58"
+  },
+  {
+   "prompt": "Los Angeles was founded in the year",
+   "answer": "1781",
+   "entity": "Los Angeles",
+   "property": "P571"
+  },
+  {
+   "prompt": "The Purple Rose of Cairo was written by the screenwriter",
+   "answer": "Woody Allen",
+   "entity": "The Purple Rose of Cairo",
+   "property": "P58"
+  },
+  {
+   "prompt": "Woody Allen is known for the work",
+   "answer": "Take the Money and Run",
+   "entity": "Woody Allen",
+   "property": "P800"
+  },
+  {
+   "prompt": "Hannah and Her Sisters was first released in the year",
+   "answer": "1986",
+   "entity": "Hannah and Her Sisters",
+   "property": "P577"
+  },
+  {
+   "prompt": "Death on the Nile was first released in the year",
+   "answer": "1978",
+   "entity": "Death on the Nile",
+   "property": "P577"
+  },
+  {
+   "prompt": "John Farrow died in",
+   "answer": "Beverly Hills",
+   "entity": "John Farrow",
+   "property": "P20"
+  },
+  {
+   "prompt": "The genre of Frank Sinatra is",
+   "answer": "vocal jazz",
+   "entity": "Frank Sinatra",
+   "property": "P136"
+  },
+  {
+   "prompt": "Maureen O'Sullivan died in",
+   "answer": "Scottsdale",
+   "entity": "Maureen O'Sullivan",
+   "property": "P20"
+  },
+  {
+   "prompt": "The genre of The Great Gatsby is",
+   "answer": "romance film",
+   "entity": "The Great Gatsby",
+   "property": "P136"
+  },
+  {
+   "prompt": "Golden Globes was founded in the year",
+   "answer": "1944",
+   "entity": "Golden Globes",
+   "property": "P571"
+  },
+  {
+   "prompt": "Golden Globes is headquartered in",
+   "answer": "Beverly Hills",
+   "entity": "Golden Globes",
+   "property": "P159"
+  },
+  {
+   "prompt": "The music of Snow White and the Huntsman was composed by",
+   "answer": "James Newton Howard",
+   "entity": "Snow White and the Huntsman",
+   "property": "P86"
+  },
+  {
+   "prompt": "Arthur and the Minimoys was first released in the year",
+   "answer": "2006",
+   "entity": "Arthur and the Minimoys",
+   "property": "P577"
+  },
+  {
+   "prompt": "The genre of André Previn is",
+   "answer": "jazz",
+   "entity": "André Previn",
+   "property": "P136"
+  },
+  {
+   "prompt": "John Farrow was born in",
+   "answer": "Marrickville",
+   "entity": "John Farrow",
+   "property": "P19"
+  },
+  {
+   "prompt": "Broadway Danny Rose is distributed by",
+   "answer": "Orion Pictures",
+   "entity": "Broadway Danny Rose",
+   "property": "P750"
+  },
+  {
+   "prompt": "The music of Hannah and Her Sisters was composed by",
+   "answer": "Johann Sebastian Bach",
+   "entity": "Hannah and Her Sisters",
+   "property": "P86"
+  },
+  {
+   "prompt": "Crimes and Misdemeanors was written by the screenwriter",
+   "answer": "Woody Allen",
+   "entity": "Crimes and Misdemeanors",
+   "property": "P58"
+  },
+  {
+   "prompt": "Screen Actors Guild is in the country of",
+   "answer": "United States",
+   "entity": "Screen Actors Guild",
+   "property": "P17"
+  },
+  {
+   "prompt": "Snow White and the Huntsman was first released in the year",
+   "answer": "2012",
+   "entity": "Snow White and the Huntsman",
+   "property": "P577"
+  },
+  {
+   "prompt": "Screen Actors Guild was founded in the year",
+   "answer": "1933",
+   "entity": "Screen Actors Guild",
+   "property": "P571"
+  },
+  {
+   "prompt": "Radio Days was produced by",
+   "answer": "Robert Greenhut",
+   "entity": "Radio Days",
+   "property": "P162"
+  },
+  {
+   "prompt": "Zelig was created by",
+   "answer": "Woody Allen",
+   "entity": "Zelig",
+   "property": "P170"
+  },
+  {
+   "prompt": "Death on the Nile was directed by",
+   "answer": "John Guillermin",
+   "entity": "Death on the Nile",
+   "property": "P57"
+  },
+  {
+   "prompt": "The genre of Radio Days is",
+   "answer": "comedy drama",
+   "entity": "Radio Days",
+   "property": "P136"
+  },
+  {
+   "prompt": "Woody Allen was born in the year",
+   "answer": "1935",
+   "entity": "Woody Allen",
+   "property": "P569"
+  },
+  {
+   "prompt": "Frank Sinatra died in",
+   "answer": "Los Angeles",
+   "entity": "Frank Sinatra",
+   "property": "P20"
+  },
+  {
+   "prompt": "Zelig was directed by",
+   "answer": "Woody Allen",
+   "entity": "Zelig",
+   "property": "P57"
+  },
+  {
+   "prompt": "Hannah and Her Sisters was written by the screenwriter",
+   "answer": "Woody Allen",
+   "entity": "Hannah and Her Sisters",
+   "property": "P58"
+  },
+  {
+   "prompt": "The Purple Rose of Cairo is distributed by",
+   "answer": "Orion Pictures",
+   "entity": "The Purple Rose of Cairo",
+   "property": "P750"
+  },
+  {
+   "prompt": "Arthur and the Minimoys is distributed by",
+   "answer": "The Weinstein Company",
+   "entity": "Arthur and the Minimoys",
+   "property": "P750"
+  },
+  {
+   "prompt": "Los Angeles is located in",
+   "answer": "Los Angeles County",
+   "entity": "Los Angeles",
+   "property": "P131"
+  },
+  {
+   "prompt": "Frank Sinatra was educated at",
+   "answer": "Hoboken High School",
+   "entity": "Frank Sinatra",
+   "property": "P69"
+  },
+  {
+   "prompt": "Crimes and Misdemeanors is distributed by",
+   "answer": "Orion Pictures",
+   "entity": "Crimes and Misdemeanors",
+   "property": "P750"
+  },
+  {
+   "prompt": "UNICEF was founded in the year",
+   "answer": "1946",
+   "entity": "UNICEF",
+   "property": "P571"
+  }
+ ],
+ "aliases": [
+  "Maria de Lourdes Villiers-Farrow"
+ ]
+}
