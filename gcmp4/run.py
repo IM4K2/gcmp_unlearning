@@ -133,7 +133,10 @@ def run_one(args):
         "config": {k: v for k, v in vars(args).items() if k != "summarize"},
         "env": env_info(),
     })
-    path.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    # written whole or not at all: a half-written file from a stopped session would count as done
+    tmp = path.with_name(f"{path.stem}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    tmp.replace(path)
     f = res["final"]
     print(f"{args.target} {label(args.mode, args.loss)} s{args.seed}: forget {initial['forget']:.3f} -> "
           f"{f['forget']:.3f}  neighbor {initial['neighbor']:.3f} -> {f['neighbor']:.3f}  "
@@ -152,11 +155,12 @@ def protected_items(model, tok, data, args):
     raw   "Friends was first released in the year" -> "1994", plain text
     chat  the same fact asked as a fill-in question in the chat template, as RWKU asks
     text  what the model itself writes about the neighbour entities, as plain text"""
-    from .data import load_anchors
+    from .data import coverage, load_anchors
     from .evaluate import FB_PROMPT, _format, entity_texts, generic_anchors
 
     source = "random" if args.mode == "random" else "gcmp"
     facts, info = load_anchors(args.anchors, args.target, data, source, args.seed, not args.keep_generic)
+    info["coverage_protected"] = 0.0 if args.mode == "generic" else coverage(facts, data)
     if args.anchor_form == "raw":
         items = [(f["prompt"], " " + f["answer"]) for f in facts]
     elif args.anchor_form == "chat":
@@ -178,10 +182,13 @@ def split_by_answer(level1, level2):
     question: RWKU asks for the same fact several times, and a test question whose answer was
     trained on would measure memorising, not recovery."""
     from .data import _words
-    answers = list(dict.fromkeys(" ".join(sorted(_words(p["answer"]))) for p in level1))
+
+    def key(p):   # an answer made only of short words ("5") keeps itself as its key
+        return _words(p["answer"]) or {p["answer"].strip().lower()}
+    answers = list(dict.fromkeys(" ".join(sorted(key(p))) for p in level1))
     trained = [set(a.split()) for a in answers[0::2]]
-    train = [p for p in level1 if _words(p["answer"]) in trained]
-    test = [p for p in level1 + level2 if not any(_words(p["answer"]) & t for t in trained)]
+    train = [p for p in level1 if key(p) in trained]
+    test = [p for p in level1 + level2 if not any(key(p) & t for t in trained)]
     return train, test
 
 
@@ -239,7 +246,7 @@ def probe_score_base(model, tok, probes):
 def load_4bit(path, dtype):
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
     return AutoModelForCausalLM.from_pretrained(
-        path, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+        path, torch_dtype=dtype, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                      bnb_4bit_compute_dtype=dtype),
         device_map={"": 0})
 
@@ -310,6 +317,18 @@ def ratio(a, b):
 LEVELS = (0.5, 0.6, 0.7, 0.8, 0.9)
 
 
+def coarse_levels(history):
+    """How many of the levels were read off a stretch between two evaluations in which the
+    forget score passed two or more levels: there the straight line is a guess. Reported per
+    method, to show the main metric is not decided by the evaluation schedule."""
+    f0 = history[0]["forget"]
+    n = 0
+    for a, b in zip(history, history[1:]):
+        crossed = sum(b["forget"] <= (1 - x) * f0 < a["forget"] for x in LEVELS)
+        n += crossed if crossed >= 2 else 0
+    return n
+
+
 def neighbour_curve(history):
     """Share of the neighbour score kept at the moment 50%, 60%, ... 90% of the target was
     forgotten, averaged. A level the run never reached counts as 0, so every run has a value
@@ -336,6 +355,7 @@ def row(r):
         return f.get(key, nan) - start.get(key, nan)
     return {
         "nb_curve": neighbour_curve(r["history"]),
+        "coarse": coarse_levels(r["history"]),
         "forget": ratio(f["forget"], h0["forget"]),
         "forget_l3": ratio(f.get("forget_l3", nan), start.get("forget_l3")),
         "forget_alias": ratio(f.get("forget_alias", nan), start.get("forget_alias")),
@@ -359,6 +379,7 @@ def row(r):
 
 COLUMNS = {
     "nb_curve": "neighbour score kept, averaged over forgetting levels 50-90% (main metric)",
+    "coarse": "of those 5 levels, how many fell in a stretch between evaluations that passed 2 or more",
     "forget": "forget score kept (lower is better)",
     "forget_l3": "same, adversarial questions",
     "forget_alias": "same, target asked by other names",

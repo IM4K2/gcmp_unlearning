@@ -86,6 +86,37 @@ def dev_jobs():
     return jobs
 
 
+def weight_jobs(form):
+    """The penalty weight was tuned with the facts as plain text. If another form was chosen,
+    kgloss gets that form too, so its weight is tuned again in it, the same way."""
+    lr = DEFAULTS["lr"]["simnpo"]
+    return [job(p, "kgloss", "simnpo", RES / "dev" / f"weight_{w}_{form}", lr, "--quick",
+                "--anchor-form", form, "--anchor-weight", w) for p in TUNE for w in WEIGHTS]
+
+
+def choose_weight(choices):
+    """Run after choose() when the chosen form is not raw; returns False while runs are missing."""
+    if choices["form"] == "raw" or choices.get("weight_form") == choices["form"]:
+        return True
+    jobs = weight_jobs(choices["form"])
+    if not all(result_file(j).exists() for j in jobs):
+        return False
+    from gcmp4.run import row
+    table = {}
+    for w in WEIGHTS:
+        files = [result_file(j) for j in jobs if j["extra"][-1] == w]
+        table[w] = np.mean([row(json.loads(f.read_text(encoding="utf-8")))["nb_curve"] for f in files])
+    choices.update(weight=max(table, key=table.get), weight_form=choices["form"])
+    line = (f"penalty weight kgloss in form {choices['form']}: " + "  ".join(f"{x}: {v:.3f}" for x, v in table.items())
+            + f"  -> {choices['weight']}")
+    print(line)
+    dev = RES / "dev"
+    (dev / "choices.json").write_text(json.dumps(choices, indent=1), encoding="utf-8")
+    with open(dev / "summary.txt", "a", encoding="utf-8") as f:
+        f.write("\n" + line + "\n")
+    return True
+
+
 def full_jobs(choices):
     jobs = []
     for p in PEOPLE:
@@ -313,6 +344,14 @@ def main():
         if not path.exists():
             sys.exit("results/dev/choices.json is missing: the settings come from the dev stage, run that first")
         choices = json.loads(path.read_text(encoding="utf-8"))
+        if not choose_weight(choices):
+            print(f"first, the kgloss weight in form {choices['form']} (9 short runs)", flush=True)
+            t = time.time()
+            run_all(weight_jobs(choices["form"]), args.hours)
+            if not choose_weight(choices):
+                sys.exit("NOT FINISHED: the kgloss weight runs are not all done. Start the same stage again.")
+            if args.hours:
+                args.hours -= (time.time() - t) / 3600
         print(f"settings from the dev people: {choices}", flush=True)
         left = run_all(full_jobs(choices), args.hours)
         text = subprocess.run([sys.executable, "-m", "gcmp4.run", "--summarize", str(RES / "full")], cwd=ROOT,
